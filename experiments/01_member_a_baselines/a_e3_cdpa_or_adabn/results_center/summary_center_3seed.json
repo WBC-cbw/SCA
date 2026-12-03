@@ -1,0 +1,54 @@
+{
+  "desync50": {
+    "center_cmmd_oracle": {
+      "n": 3,
+      "ntge_first_mean": 4366.666666666667,
+      "ntge_first_sd": 1026.3202878893767,
+      "ntge_stable_mean": 4733.333333333333,
+      "ntge_stable_sd": 929.1573243177569,
+      "stable_rate": "3/3",
+      "ge10_mean": 0.0,
+      "ge10_sd": 0.0,
+      "acc": 0.004233333333333333,
+      "sec": 33.57755679448446
+    },
+    "cdpa_mmd_base": {
+      "n": 3,
+      "ntge_first_mean": 5700.0,
+      "ntge_first_sd": 624.4997998398399,
+      "ntge_stable_mean": 6333.333333333333,
+      "ntge_stable_sd": 1443.3756729740644,
+      "stable_rate": "3/3",
+      "ge10_mean": 0.0,
+      "ge10_sd": 0.0,
+      "acc": 0.0043,
+      "sec": 25.323709025912816
+    }
+  },
+  "desync100": {
+    "center_cmmd_oracle": {
+      "n": 3,
+      "ntge_first_mean": 1433.3333333333333,
+      "ntge_first_sd": 1550.268793897798,
+      "ntge_stable_mean": 6800.0,
+      "ntge_stable_sd": 3417.6014981270123,
+      "stable_rate": "2/3",
+      "ge10_mean": 0.3333333333333333,
+      "ge10_sd": 0.5773502691896258,
+      "acc": 0.0047,
+      "sec": 30.958703337775336
+    },
+    "cdpa_mmd_base": {
+      "n": 3,
+      "ntge_first_mean": 3700.0,
+      "ntge_first_sd": 5461.68472176855,
+      "ntge_stable_mean": 9233.333333333334,
+      "ntge_stable_sd": 1327.9056191361392,
+      "stable_rate": "1/3",
+      "ge10_mean": 4.0,
+      "ge10_sd": 4.58257569495584,
+      "acc": 0.004,
+      "sec": 24.62655899153815
+    }
+  }
+}
