@@ -4,7 +4,7 @@
 - 实验级别：formal（主结果 6 次微调训练；Source Only / DANN / CDAN 复用前序预测）
 - 归档目录：experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/
 - 主干：Official CNN（B-E1 同 seed 权重做预训练初始化）
-- 本报告由 README.md 的 8.1.1–8.1.13 自动生成，内容与 README 一致。
+- 本报告由 README.md 的 8.1.1–8.1.14 自动生成，内容与 README 一致（8.1.14 为 Center-CMMD pilot）。
 
 本目录把侧信道领域的强基线 CDPA-MMD（Cross-Device Profiled Attack 的 MMD 变体）移植到
 本项目冻结的 Official CNN 与官方训练配方上，与 Source Only / DANN / CDAN 在同一数据划分、
@@ -317,3 +317,118 @@ ASCAD v1 fixed-key → desync50/100）；CDPA 的成本口径依赖“适应轨�
    不用 attack），看 ECE/confident-wrong 改善是否能转化为 GE 尾部改善。
 5. **跨数据集验证**：在 CDPA 官方 ASCAD_desync100 或 ASCAD variable-key 上复跑
    CDPA-MMD 与 Source Only，确认“中等偏移强、强偏移打平”的结论是否可迁移。
+
+#### 8.1.14 Center-CMMD：去公共分量的类条件对齐（oracle 上限测试）
+
+##### 8.1.14.1 实验级别与动机
+
+级别：**pilot**（1 seed × 2 偏移，oracle 类标签）。目的不是刷榜，而是回答 8.1.12/8.1.15
+留下的唯一未验证分支：**类条件对齐到底该在哪个特征空间做**。
+
+8.1.15 的 P-CMMD 把类原型项加在原始归一化特征空间，结果在 desync50 上 NTGE 6233
+（2/3 稳定）、desync100 上 6733（0/3），都差于 base CDPA-MMD（5700 3/3、3700 2/3）。
+8.1.15-2 给出了一个几何解释：256 个源类原型两两余弦 **0.977**（几乎共线），去全局
+均值后降到 **-0.004**（正交），而源/目标同类原型去均值后仍有 0.309/0.185 的相关——
+类信息存在，但被一个公共分量淹没了。因此在原始空间里，
+`||f - mu_c^S||^2` 实际退化成「把目标样本拉向源域全局均值」，与全局 MMD 的分布
+匹配目标互相拆台。
+
+##### 8.1.14.2 假设
+
+- **H1（值得对齐）**：在去掉公共分量的残差空间里做类条件对齐，类原型项才有独立于
+  全局 MMD 的作用，NTGE 应低于 P-CMMD-oracle（d50 6667、d100 6733）。
+- **H0（无事可做）**：类信息本来就由公共分量承载，去掉公共分量后两域同类残差方向
+  已经一致，类条件项恒为常数，NTGE 与 base 持平或更差。
+
+判定门槛沿用 8.1.12：d50 stable NTGE ≤ 5000 且 d100 GE@10k ≤ 8 才算 H1 成立、
+才值得扩到 3 seeds。
+
+##### 8.1.14.3 方法：Center-CMMD
+
+只改一处几何处理，其余（主干、MMD、优化器、数据、epoch）与 P-CMMD 完全相同：
+
+1. 按原 `compute_prototypes` 算归一化类原型 `mu_s_n`、`mu_t_n`（256 × 4096）；
+2. `center = mean_c mu_s_n[c]`（256 个源类原型的平均方向 ≈ 公共分量）；
+3. 残差原型 `mu_c = normalize(mu_s_n - center)`、`mu_t^c = normalize(mu_t_n - center)`；
+4. 训练时目标特征 `f_c = normalize(normalize(f) - center)`，损失仍为
+   `L_proto = mean_j sum_c Q_jc (2 - 2 <f_c^j, mu_c^c>)`。
+
+第 3/4 步的重新单位化是必要的：残差只占约 2% 的能量，不归一化时 `d2` 会缩到
+1e-4 量级，`beta=0.05` 的实际梯度比 P-CMMD 弱两个数量级，就不是单变量对照了。
+实现见 `scripts/train_cdpa_center.py`（`compute_prototypes_centered`）。
+
+##### 8.1.14.4 协议与成本
+
+| 项 | 值 |
+|---|---|
+| run | `cdpa_center_{desync50,desync100}_s42` |
+| 类标签 | **oracle**（目标侧 Q 用真实标签 one-hot）——只测上限，不进主表 |
+| 其余 | Official CNN、RMSprop 1e-5、batch 200、75 epoch、原始 int8、lambda_mmd=0.1、beta=0.05（warmup 12）、tau=0.1、proto_layer=fc2 |
+| 初始化 | B-E1 同 seed checkpoint |
+| 数据 | 与 A-E3 完全一致（target_adapt 45000 不参与攻击成本，N_total 单列） |
+| 排除 | `cdpa_center_desync50_s42_smoke` / `_smoke2` 两个 1-epoch 自检 run（`center_space` 与损失量级校验），ckpt 保留在 `outputs/models/a_e3_center/`、manifest 标 `center_cmmd_smoke`，不进结果表 |
+| 成本 | 实测 60.9（d50）/ 41.2（d100）s/epoch（比 P-CMMD 的 25 s 多出 Sinkhorn + 每 epoch 全量原型），2 run 合计 7658 s = 2.13 GPU·h |
+
+
+##### 8.1.14.5 结果（oracle 类标签，1 seed）
+
+| 偏移 | NTGE first | NTGE stable | GE@1k | GE@2k | GE@5k | GE@10k | 零点数 | N_attack@GE=1 | N_total@GE=1 | attack acc | 训练时长 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| desync50 | **4100** | **5000** | 6 | 2 | 0 | 0 | 56 | 4100 | 49100 | 0.0045 | 4566 s（60.9 s/ep）|
+| desync100 | **300** | **7200** | 0 | 2 | 0 | 0 | 82 | 300 | 45300 | 0.0046 | 3092 s（41.2 s/ep）|
+
+曲线形态：
+
+- **desync50**：4100 首次触 0，之后 4500/4600/4700/4900 各有零星回升到 1，**5000 起一直保持 0**（到 10000 共 56 个零点）。前段的抖动（0–2000 在 3–35 之间反复）说明 75 epoch 结束时模型仍在「快要恢复、偶尔失手」的边缘，而不是像 8.1.6 的 base 那样在 8000 才勉强压住。
+- **desync100**：300 就触 0 并保持到 6500，6600–7100 回升到 1，**7200 起稳定 0**（82 个零点）。这个「早触底—中段反弹—尾段再压住」的形状与 A-E3 base CDPA-MMD 在 d100 的问题同类，差别只是反弹段更短。
+
+##### 8.1.14.6 同 seed 严格对照（只比 s42，不拿 3 seed 均值比 1 seed）
+
+| 偏移 | 方法 | NTGE first | NTGE stable | GE@10k | 相对 base 的 stable 差 |
+|---|---|---|---|---|---|
+| desync50 | base CDPA-MMD（A-E3 s42）| 6400 | 8000 | 0 | — |
+| desync50 | P-CMMD + oracle（s42）| 5700 | 7400 | 0 | −600 |
+| desync50 | **Center-CMMD + oracle（s42）** | **4100** | **5000** | 0 | **−3000** |
+| desync100 | base CDPA-MMD（A-E3 s42）| 300 | 7700 | 0 | — |
+| desync100 | P-CMMD + oracle（s42）| 200 | 3900 | 0 | −3800 |
+| desync100 | **Center-CMMD + oracle（s42）** | **300** | **7200** | 0 | **−500** |
+
+对照组还有 P-CMMD oracle 的另外两个 seed（`04_server_overnight/results_oracle/summary_overnight.json`）：d50 s43 10000/10000（GE@10k=1）、s44 4300/4500；d100 s43 10000/10000（GE@10k=29）、s44 10000/10000（GE@10k=4）。即 P-CMMD oracle 在 d50 是 6667/7300（2/3 稳定）、d100 是 6733/7967（1/3 稳定）——**同一方法换 seed 能差出 5700 条**，所以上面逐 seed 的对照必须配这句话读，不能只看均值。
+
+##### 8.1.14.7 图
+
+- `figures/center_cmmd_ge_desync50.png` / `.pdf`（线性）、`figures/center_cmmd_ge_desync50_log.png` / `.pdf`（对数）
+- `figures/center_cmmd_ge_desync100.png` / `.pdf`、`figures/center_cmmd_ge_desync100_log.png` / `.pdf`
+- `figures/center_cmmd_ntge.png` / `.pdf`（stable NTGE 柱图，d50 8000/7400/5000、d100 7700/3900/7200）
+
+图规格沿用论文标准（3.5 in 单栏、300 dpi、serif、Y 轴 0–256、对数版 rank=0 映射 0.5）。GE 图只画 base 与 Center 两条完整曲线、并用竖虚线标各自 stable NTGE：P-CMMD oracle 在 `summary_overnight.json` 里只有 6 个稀疏采样点（0/100/500/1000/2000/5000/10000），连成曲线会造成「它比 base 好」的视觉误导（实际 stable 7400），因此只在柱图里出现。
+
+##### 8.1.14.8 结论、机制与限制
+
+**门槛判定**：d50 stable 5000 ≤ 5000 且 d100 GE@10k 0 ≤ 8，**形式上 H1 成立**。但拆开看：
+
+- **desync50 是实质改善**：stable 8000 → 5000（−3000 条，−37.5%），首次触底 6400 → 4100，而且优于同 seed 的 P-CMMD oracle（7400）——这是「去公共分量」唯一真正兑现证据的场景。
+- **desync100 只是持平**：stable 7700 → 7200（−500，在 seed 方差内），GE@10k 两边都是 0；同 seed 下还比 P-CMMD oracle 的 3900 差 3300 条。
+
+因此 H1 的正确表述是：**「去公共分量」只在中偏移（d50）把类条件项从无效变成有效；在强偏移（d100）不解决域崩溃本身的问题。** 不能写成「Center-CMMD 全面优于 P-CMMD」。
+
+**机制证据（`proto_diag.json`）**：
+
+| 量 | d50 | d100 | 读法 |
+|---|---|---|---|
+| `center_norm` | 0.9730 | 0.9731 | 公共分量占归一化原型的 97%，与 8.1.15-2 的 0.977 共线一致 |
+| `inter_class_cos`（去中心后）| −0.0039 | −0.0039 | 类原型在残差空间两两正交，类信息确实被释放 |
+| `proto_dist_mean`（源/目标同类原型 d2）| 3.31e-4 | 3.69e-4 | cos > 0.9998：**类原型层面对齐已经完成** |
+| `final_proto_loss` | 1.955 | 1.966 | 但单个样本到原型的 d2 ≈ 1.95（cos ≈ 0.02）：**样本层面完全没拉紧** |
+| `pseudo_acc` / `q_entropy` | 1.0 / 0 | 1.0 / 0 | oracle 标签，Sinkhorn 退化为硬分配 |
+
+这个组合给出一个干净的诊断：**去中心后，源域和目标域的「类均值」在残差空间几乎重合，但目标样本围着类均值散得很开（cos ≈ 0.02）。** 类条件项于是只在类原型这一层「无事可做」，真正作用的是对每个样本的残差方向施加一个弱而持续的拉力——这解释了为什么 d50 只是把触底从 8000 提前到 5000（量级有限），而不是直接压到几十条。
+
+**限制**：
+
+1. **1 seed**。P-CMMD oracle 在同样两档上的 seed 间极差是 5700（d50）/ 9700（d100），Center-CMMD 的 3000 条改善是否超过 seed 噪声，必须补 s43/s44 才能断言（约 2.1 GPU·h/run）。
+2. **oracle 类标签**。这里用目标真实标签算 Q，只测几何上限，不能与无监督的 P-CMMD（伪标签）直接并列进主表。若上限都拿不到稳定优势，无监督版更不值得做。
+3. **d100 的 7200 是尾部稳定点**，曲线在 6600–7100 有反弹，和 A-E3 base 在 d100 的震荡同源，不是干净收敛。
+4. 训练成本比 P-CMMD 高 2.4 倍（60.9 / 41.2 s vs 25 s 每 epoch，Sinkhorn + 每 epoch 全量原型），若没有稳定收益，工程上不划算。
+
+**异常（F14）**：`train_cdpa_center.py` 生成时 `protocol_note` 字符串被截断成 `本次在去公共分量的残差空间计算该??`（U+FFFD 替换字符，源码第 290 行）。已修源码并回写两个 `run_meta.json` 的该字段；不影响训练与评估数值，仅影响元数据可读性。

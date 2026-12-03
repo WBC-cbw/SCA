@@ -15,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 REPO = HERE.parents[2]
 MODELS = REPO / "outputs/models/a_e3"
+MODELS_CENTER = REPO / "outputs/models/a_e3_center"
 B1_MANIFEST = REPO / "experiments/02_member_b_method/b_e1_architecture_same_domain/manifests/manifest.json"
 DATASETS = {
     "fixed": Path("D:/sca_project/ASCAD_data/ASCAD.h5"),
@@ -56,11 +57,17 @@ def main():
              for rel, p in iter_files(HERE)]
 
     archived = []
-    if MODELS.exists():
-        for run_dir in sorted(p for p in MODELS.iterdir() if p.is_dir()):
+    for root, family in [(MODELS, "main"), (MODELS_CENTER, "center_cmmd_pilot")]:
+        if not root.exists():
+            continue
+        for run_dir in sorted(p for p in root.iterdir() if p.is_dir()):
             ck = run_dir / "ckpt.pt"
             if ck.exists():
-                archived.append({"run": run_dir.name, "path": ck.relative_to(REPO).as_posix(),
+                fam = family
+                if "smoke" in run_dir.name:
+                    fam = family + "_smoke"
+                archived.append({"run": run_dir.name, "family": fam,
+                                 "path": ck.relative_to(REPO).as_posix(),
                                  "bytes": ck.stat().st_size, "sha256": sha256(ck)})
 
     reused = []
@@ -102,6 +109,10 @@ def main():
             "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/evaluate_a_e3.py",
             "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/aggregate_a_e3.py",
             "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/plot_a_e3.py",
+            "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa_center.py "
+            "--shift {desync50,desync100} --seed 42 --center --oracle-class-labels (x2 via scripts/run_center_queue.bat)",
+            "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/evaluate_center.py",
+            "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/plot_center_cmmd.py",
             "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/make_manifest.py",
         ],
         "hardware": {"gpu": gpu, "os": platform.platform()},
@@ -133,7 +144,8 @@ def main():
         "diagnostic_runs": {
             "level": "pilot / debug (excluded from the 6-run main matrix)",
             "runs": ["cdpa_desync50_s42_smoke", "cdpa_desync50_s42_lam0", "cdpa_desync50_s42_lr0",
-                    "A-E2: dann_desync50_s42_diag_lam0"],
+                    "A-E2: dann_desync50_s42_diag_lam0",
+                    "results_center: cdpa_center_desync50_s42 / cdpa_center_desync100_s42 (oracle pilot)"],
             "purpose": "check MMD implementation stability, lambda=0 behaviour, and first-epoch "
                        "RMSprop transient before starting the formal queue",
         },
@@ -148,6 +160,10 @@ def main():
             "baselines": "Source Only / DANN / CDAN 的预测直接复用 B-E2 与 A-E2，未在本实验重训；"
                          "评估脚本只读这些预测，因此四方法在同一 GE 实现下可比",
             "diagnostics": "诊断 run 的预测与 history 保留在 results/<run>/ 下，不计入主表",
+            "center_cmmd": "8.1.14 的 Center-CMMD pilot（1 seed x 2 偏移，oracle 类标签）："
+                           "results_center/ 下产物、outputs/models/a_e3_center/ 下 checkpoint；"
+                           "只因 8.1.14 的机制消融而存在，不与主表 6 run 混算；P-CMMD oracle 的 3 seed "
+                           "对照数据在 04_server_overnight/results_oracle/summary_overnight.json",
         },
     }
     out = HERE / "manifests/manifest.json"

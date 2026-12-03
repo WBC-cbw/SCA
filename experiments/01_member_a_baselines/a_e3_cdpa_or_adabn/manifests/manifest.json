@@ -1,15 +1,18 @@
 {
   "experiment_id": "A-E3",
-  "experiment_name": "CDPA-MMD 领域强基线：ASCAD fixed -> desync50/desync100",
+  "experiment_name": "CDPA-MMD \u9886\u57df\u5f3a\u57fa\u7ebf\uff1aASCAD fixed -> desync50/desync100",
   "owner": "WBC-cbw",
-  "created_utc": "2026-11-11T12:54:40+00:00",
-  "git_commit": "45a2572a6e06c887d16a2a2667321da0bd629d6c",
+  "created_utc": "2026-12-03T14:04:49+00:00",
+  "git_commit": "870cdcd038b2f316e6e266a37957ae92f67adda8",
   "git_branch": "main",
   "run_commands": [
     "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa.py --shift desync50 --seed 42  (x6 via scripts/run_cdpa_queue.bat)",
     "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/evaluate_a_e3.py",
     "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/aggregate_a_e3.py",
     "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/plot_a_e3.py",
+    "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa_center.py --shift {desync50,desync100} --seed 42 --center --oracle-class-labels (x2 via scripts/run_center_queue.bat)",
+    "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/evaluate_center.py",
+    "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/plot_center_cmmd.py",
     "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/make_manifest.py"
   ],
   "hardware": {
@@ -83,7 +86,8 @@
       "cdpa_desync50_s42_smoke",
       "cdpa_desync50_s42_lam0",
       "cdpa_desync50_s42_lr0",
-      "A-E2: dann_desync50_s42_diag_lam0"
+      "A-E2: dann_desync50_s42_diag_lam0",
+      "results_center: cdpa_center_desync50_s42 / cdpa_center_desync100_s42 (oracle pilot)"
     ],
     "purpose": "check MMD implementation stability, lambda=0 behaviour, and first-epoch RMSprop transient before starting the formal queue"
   },
@@ -96,20 +100,20 @@
           "label": "Source Only",
           "shift": "desync50",
           "ntge_first_values": [
-            10000,
-            10000,
-            10000
+            10000.0,
+            10000.0,
+            10000.0
           ],
-          "ntge_first_mean": 10000,
-          "ntge_first_std": 0,
+          "ntge_first_mean": 10000.0,
+          "ntge_first_std": 0.0,
           "ntge_first_reached": 0,
           "ntge_stable_values": [
-            10000,
-            10000,
-            10000
+            10000.0,
+            10000.0,
+            10000.0
           ],
-          "ntge_stable_mean": 10000,
-          "ntge_stable_std": 0,
+          "ntge_stable_mean": 10000.0,
+          "ntge_stable_std": 0.0,
           "ntge_stable_reached": 0,
           "transient_runs": 0,
           "ge_at_1000_mean": 96.33333333333333,
@@ -121,17 +125,17 @@
           ],
           "ge_at_10000_mean": 22.666666666666668,
           "ge_at_10000_std": 11.372481406154654,
-          "sr_at_1000_mean": 0,
-          "sr_at_10000_mean": 0,
+          "sr_at_1000_mean": 0.0,
+          "sr_at_10000_mean": 0.0,
           "attack_accuracy_mean": 0.003966666666666666,
           "attack_accuracy_std": 0.0005033222956847165,
           "mean_max_softmax_mean": 0.560399,
           "mean_entropy_mean": 1.6216276666666667,
           "n_adapt": 0,
-          "n_total_at_ge1_mean": 10000,
-          "n_total_at_ge1_std": 0,
+          "n_total_at_ge1_mean": 10000.0,
+          "n_total_at_ge1_std": 0.0,
           "train_seconds_mean": null,
-          "train_seconds_total": 0
+          "train_seconds_total": 0.0
         },
         "desync100": {
           "n_runs": 3,
@@ -139,42 +143,42 @@
           "label": "Source Only",
           "shift": "desync100",
           "ntge_first_values": [
-            800,
-            300,
-            10000
+            800.0,
+            300.0,
+            10000.0
           ],
-          "ntge_first_mean": 3700,
+          "ntge_first_mean": 3700.0,
           "ntge_first_std": 5461.68472176855,
           "ntge_first_reached": 2,
           "ntge_stable_values": [
-            10000,
-            10000,
-            10000
+            10000.0,
+            10000.0,
+            10000.0
           ],
-          "ntge_stable_mean": 10000,
-          "ntge_stable_std": 0,
+          "ntge_stable_mean": 10000.0,
+          "ntge_stable_std": 0.0,
           "ntge_stable_reached": 0,
           "transient_runs": 2,
-          "ge_at_1000_mean": 3,
+          "ge_at_1000_mean": 3.0,
           "ge_at_1000_std": 2.6457513110645907,
           "ge_at_10000_values": [
             15,
             19,
             35
           ],
-          "ge_at_10000_mean": 23,
+          "ge_at_10000_mean": 23.0,
           "ge_at_10000_std": 10.583005244258363,
           "sr_at_1000_mean": 0.3333333333333333,
-          "sr_at_10000_mean": 0,
+          "sr_at_10000_mean": 0.0,
           "attack_accuracy_mean": 0.004666666666666666,
           "attack_accuracy_std": 0.0005507570547286099,
           "mean_max_softmax_mean": 0.7084006666666666,
           "mean_entropy_mean": 1.000136,
           "n_adapt": 0,
-          "n_total_at_ge1_mean": 3700,
+          "n_total_at_ge1_mean": 3700.0,
           "n_total_at_ge1_std": 5461.68472176855,
           "train_seconds_mean": null,
-          "train_seconds_total": 0
+          "train_seconds_total": 0.0
         }
       },
       "dann": {
@@ -184,17 +188,17 @@
           "label": "DANN",
           "shift": "desync50",
           "ntge_first_values": [
-            7500,
-            10000,
-            10000
+            7500.0,
+            10000.0,
+            10000.0
           ],
           "ntge_first_mean": 9166.666666666666,
           "ntge_first_std": 1443.3756729740644,
           "ntge_first_reached": 1,
           "ntge_stable_values": [
-            7500,
-            10000,
-            10000
+            7500.0,
+            10000.0,
+            10000.0
           ],
           "ntge_stable_mean": 9166.666666666666,
           "ntge_stable_std": 1443.3756729740644,
@@ -207,9 +211,9 @@
             10,
             2
           ],
-          "ge_at_10000_mean": 4,
+          "ge_at_10000_mean": 4.0,
           "ge_at_10000_std": 5.291502622129181,
-          "sr_at_1000_mean": 0,
+          "sr_at_1000_mean": 0.0,
           "sr_at_10000_mean": 0.3333333333333333,
           "attack_accuracy_mean": 0.005066666666666666,
           "attack_accuracy_std": 0.0004041451884327378,
@@ -227,39 +231,39 @@
           "label": "DANN",
           "shift": "desync100",
           "ntge_first_values": [
-            4900,
-            10000,
-            10000
+            4900.0,
+            10000.0,
+            10000.0
           ],
-          "ntge_first_mean": 8300,
+          "ntge_first_mean": 8300.0,
           "ntge_first_std": 2944.486372867091,
           "ntge_first_reached": 1,
           "ntge_stable_values": [
-            10000,
-            10000,
-            10000
+            10000.0,
+            10000.0,
+            10000.0
           ],
-          "ntge_stable_mean": 10000,
-          "ntge_stable_std": 0,
+          "ntge_stable_mean": 10000.0,
+          "ntge_stable_std": 0.0,
           "ntge_stable_reached": 0,
           "transient_runs": 1,
-          "ge_at_1000_mean": 19,
+          "ge_at_1000_mean": 19.0,
           "ge_at_1000_std": 14.730919862656235,
           "ge_at_10000_values": [
             7,
             8,
             18
           ],
-          "ge_at_10000_mean": 11,
+          "ge_at_10000_mean": 11.0,
           "ge_at_10000_std": 6.082762530298219,
-          "sr_at_1000_mean": 0,
-          "sr_at_10000_mean": 0,
+          "sr_at_1000_mean": 0.0,
+          "sr_at_10000_mean": 0.0,
           "attack_accuracy_mean": 0.004166666666666667,
           "attack_accuracy_std": 0.0004725815626252609,
           "mean_max_softmax_mean": 0.892669,
           "mean_entropy_mean": 0.29397466666666666,
           "n_adapt": 45000,
-          "n_total_at_ge1_mean": 53300,
+          "n_total_at_ge1_mean": 53300.0,
           "n_total_at_ge1_std": 2944.486372867091,
           "train_seconds_mean": 1946.2393272717793,
           "train_seconds_total": 5838.717981815338
@@ -272,23 +276,23 @@
           "label": "CDAN",
           "shift": "desync50",
           "ntge_first_values": [
-            10000,
-            10000,
-            10000
+            10000.0,
+            10000.0,
+            10000.0
           ],
-          "ntge_first_mean": 10000,
-          "ntge_first_std": 0,
+          "ntge_first_mean": 10000.0,
+          "ntge_first_std": 0.0,
           "ntge_first_reached": 0,
           "ntge_stable_values": [
-            10000,
-            10000,
-            10000
+            10000.0,
+            10000.0,
+            10000.0
           ],
-          "ntge_stable_mean": 10000,
-          "ntge_stable_std": 0,
+          "ntge_stable_mean": 10000.0,
+          "ntge_stable_std": 0.0,
           "ntge_stable_reached": 0,
           "transient_runs": 0,
-          "ge_at_1000_mean": 15,
+          "ge_at_1000_mean": 15.0,
           "ge_at_1000_std": 6.557438524302,
           "ge_at_10000_values": [
             2,
@@ -297,15 +301,15 @@
           ],
           "ge_at_10000_mean": 9.333333333333334,
           "ge_at_10000_std": 6.3508529610858835,
-          "sr_at_1000_mean": 0,
-          "sr_at_10000_mean": 0,
+          "sr_at_1000_mean": 0.0,
+          "sr_at_10000_mean": 0.0,
           "attack_accuracy_mean": 0.004233333333333333,
           "attack_accuracy_std": 0.00041633319989322666,
           "mean_max_softmax_mean": 0.850318,
           "mean_entropy_mean": 0.4245916666666667,
           "n_adapt": 45000,
-          "n_total_at_ge1_mean": 55000,
-          "n_total_at_ge1_std": 0,
+          "n_total_at_ge1_mean": 55000.0,
+          "n_total_at_ge1_std": 0.0,
           "train_seconds_mean": 1869.9906901518505,
           "train_seconds_total": 5609.972070455551
         },
@@ -315,17 +319,17 @@
           "label": "CDAN",
           "shift": "desync100",
           "ntge_first_values": [
-            9000,
-            700,
-            10000
+            9000.0,
+            700.0,
+            10000.0
           ],
           "ntge_first_mean": 6566.666666666667,
           "ntge_first_std": 5105.226080530943,
           "ntge_first_reached": 2,
           "ntge_stable_values": [
-            9000,
-            10000,
-            10000
+            9000.0,
+            10000.0,
+            10000.0
           ],
           "ntge_stable_mean": 9666.666666666666,
           "ntge_stable_std": 577.3502691896257,
@@ -360,17 +364,17 @@
           "label": "CDPA-MMD",
           "shift": "desync50",
           "ntge_first_values": [
-            6400,
-            5200,
-            5500
+            6400.0,
+            5200.0,
+            5500.0
           ],
-          "ntge_first_mean": 5700,
+          "ntge_first_mean": 5700.0,
           "ntge_first_std": 624.4997998398399,
           "ntge_first_reached": 3,
           "ntge_stable_values": [
-            8000,
-            5500,
-            5500
+            8000.0,
+            5500.0,
+            5500.0
           ],
           "ntge_stable_mean": 6333.333333333333,
           "ntge_stable_std": 1443.3756729740644,
@@ -383,16 +387,16 @@
             0,
             0
           ],
-          "ge_at_10000_mean": 0,
-          "ge_at_10000_std": 0,
-          "sr_at_1000_mean": 0,
-          "sr_at_10000_mean": 1,
+          "ge_at_10000_mean": 0.0,
+          "ge_at_10000_std": 0.0,
+          "sr_at_1000_mean": 0.0,
+          "sr_at_10000_mean": 1.0,
           "attack_accuracy_mean": 0.0043,
           "attack_accuracy_std": 0.000519615242270663,
           "mean_max_softmax_mean": 0.7223769999999999,
           "mean_entropy_mean": 0.8507296666666667,
           "n_adapt": 45000,
-          "n_total_at_ge1_mean": 50700,
+          "n_total_at_ge1_mean": 50700.0,
           "n_total_at_ge1_std": 624.4997998398399,
           "train_seconds_mean": 1899.2781769434612,
           "train_seconds_total": 5697.834530830383
@@ -403,17 +407,17 @@
           "label": "CDPA-MMD",
           "shift": "desync100",
           "ntge_first_values": [
-            300,
-            800,
-            10000
+            300.0,
+            800.0,
+            10000.0
           ],
-          "ntge_first_mean": 3700,
+          "ntge_first_mean": 3700.0,
           "ntge_first_std": 5461.68472176855,
           "ntge_first_reached": 2,
           "ntge_stable_values": [
-            7700,
-            10000,
-            10000
+            7700.0,
+            10000.0,
+            10000.0
           ],
           "ntge_stable_mean": 9233.333333333334,
           "ntge_stable_std": 1327.9056191361394,
@@ -426,7 +430,7 @@
             9,
             3
           ],
-          "ge_at_10000_mean": 4,
+          "ge_at_10000_mean": 4.0,
           "ge_at_10000_std": 4.58257569495584,
           "sr_at_1000_mean": 0.6666666666666666,
           "sr_at_10000_mean": 0.3333333333333333,
@@ -435,7 +439,7 @@
           "mean_max_softmax_mean": 0.7362813333333333,
           "mean_entropy_mean": 0.7996296666666667,
           "n_adapt": 45000,
-          "n_total_at_ge1_mean": 48700,
+          "n_total_at_ge1_mean": 48700.0,
           "n_total_at_ge1_std": 5461.68472176855,
           "train_seconds_mean": 1846.9919243653615,
           "train_seconds_total": 5540.975773096085
@@ -445,9 +449,9 @@
     "paired": {
       "dann_vs_source_only@desync50": {
         "delta_ntge_values": [
-          -2500,
-          0,
-          0
+          -2500.0,
+          0.0,
+          0.0
         ],
         "delta_ntge_mean": -833.3333333333334,
         "delta_ge10k_values": [
@@ -459,11 +463,11 @@
       },
       "cdan_vs_source_only@desync50": {
         "delta_ntge_values": [
-          0,
-          0,
-          0
+          0.0,
+          0.0,
+          0.0
         ],
-        "delta_ntge_mean": 0,
+        "delta_ntge_mean": 0.0,
         "delta_ge10k_values": [
           -30,
           3,
@@ -473,11 +477,11 @@
       },
       "cdpa_mmd_vs_source_only@desync50": {
         "delta_ntge_values": [
-          -3600,
-          -4800,
-          -4500
+          -3600.0,
+          -4800.0,
+          -4500.0
         ],
-        "delta_ntge_mean": -4300,
+        "delta_ntge_mean": -4300.0,
         "delta_ge10k_values": [
           -32,
           -10,
@@ -488,22 +492,22 @@
       "dann_vs_source_only@desync100": {
         "delta_ntge_values": [
           4100,
-          9700,
-          0
+          9700.0,
+          0.0
         ],
-        "delta_ntge_mean": 4600,
+        "delta_ntge_mean": 4600.0,
         "delta_ge10k_values": [
           -8,
           -11,
           -17
         ],
-        "delta_ge10k_mean": -12
+        "delta_ge10k_mean": -12.0
       },
       "cdan_vs_source_only@desync100": {
         "delta_ntge_values": [
           8200,
           400,
-          0
+          0.0
         ],
         "delta_ntge_mean": 2866.6666666666665,
         "delta_ge10k_values": [
@@ -517,15 +521,15 @@
         "delta_ntge_values": [
           -500,
           500,
-          0
+          0.0
         ],
-        "delta_ntge_mean": 0,
+        "delta_ntge_mean": 0.0,
         "delta_ge10k_values": [
           -15,
           -10,
           -32
         ],
-        "delta_ge10k_mean": -19
+        "delta_ge10k_mean": -19.0
       },
       "cdpa_vs_dann@desync50": {
         "wins": 3,
@@ -548,63 +552,100 @@
         "losses": 1
       }
     },
-    "censor": 10000,
+    "censor": 10000.0,
     "n_adapt": 45000
   },
   "archived_models": [
     {
       "run": "cdpa_desync100_s42",
+      "family": "main",
       "path": "outputs/models/a_e3/cdpa_desync100_s42/ckpt.pt",
       "bytes": 533238705,
       "sha256": "072a932d526dd565906c9d5ffb189d1521415ce2eb0284d00d03785cc31b171d"
     },
     {
       "run": "cdpa_desync100_s43",
+      "family": "main",
       "path": "outputs/models/a_e3/cdpa_desync100_s43/ckpt.pt",
       "bytes": 533238705,
       "sha256": "4198f99b5879448162539cb9326d3bc6c85f79489819bb944b86e6d7209414a4"
     },
     {
       "run": "cdpa_desync100_s44",
+      "family": "main",
       "path": "outputs/models/a_e3/cdpa_desync100_s44/ckpt.pt",
       "bytes": 533238705,
       "sha256": "7f30a9d27690de710051f0df0acbe28f6a977bf26691902af7e599b03a998d87"
     },
     {
       "run": "cdpa_desync50_s42",
+      "family": "main",
       "path": "outputs/models/a_e3/cdpa_desync50_s42/ckpt.pt",
       "bytes": 533238705,
       "sha256": "9fe3c67978c46ab1e18b51284fffd8a4f9bf770d642db68fd7aba8a991819bd4"
     },
     {
       "run": "cdpa_desync50_s42_lam0",
+      "family": "main",
       "path": "outputs/models/a_e3/cdpa_desync50_s42_lam0/ckpt.pt",
       "bytes": 533233585,
       "sha256": "fbe68da7d62777be7aab7b345593b8fe978b86ab97caec44747ffc1ffbe477b5"
     },
     {
       "run": "cdpa_desync50_s42_lr0",
+      "family": "main",
       "path": "outputs/models/a_e3/cdpa_desync50_s42_lr0/ckpt.pt",
       "bytes": 533233585,
       "sha256": "67e7a08cae3855cb44136ebc2c80053362537e39e88488f0c0a1736d95d9d8b3"
     },
     {
       "run": "cdpa_desync50_s42_smoke",
+      "family": "main_smoke",
       "path": "outputs/models/a_e3/cdpa_desync50_s42_smoke/ckpt.pt",
       "bytes": 533233713,
       "sha256": "7686a7c90037b626900af8f0d0624a9b7dd087af764a59cb3af140cf2fbf8c5e"
     },
     {
       "run": "cdpa_desync50_s43",
+      "family": "main",
       "path": "outputs/models/a_e3/cdpa_desync50_s43/ckpt.pt",
       "bytes": 533238705,
       "sha256": "b972c53fae4006dcb01a387f0bbe4718ddebab78bf2ef162dda6c3aec531a4ee"
     },
     {
       "run": "cdpa_desync50_s44",
+      "family": "main",
       "path": "outputs/models/a_e3/cdpa_desync50_s44/ckpt.pt",
       "bytes": 533238705,
       "sha256": "7c3ac0af0eaa52d6d5d3087a40398541c1ce4626980a2b5dbf54243a51a70fdd"
+    },
+    {
+      "run": "cdpa_center_desync100_s42",
+      "family": "center_cmmd_pilot",
+      "path": "outputs/models/a_e3_center/cdpa_center_desync100_s42/ckpt.pt",
+      "bytes": 533241521,
+      "sha256": "c2825066252a77db9b157af4b3498d54f3393e8d419629eebbd3c836a326d7ac"
+    },
+    {
+      "run": "cdpa_center_desync50_s42",
+      "family": "center_cmmd_pilot",
+      "path": "outputs/models/a_e3_center/cdpa_center_desync50_s42/ckpt.pt",
+      "bytes": 533241521,
+      "sha256": "0742c874c7634545874a82c306cce9e8aeeed0a8f229496fbe9c794b5dd58d5e"
+    },
+    {
+      "run": "cdpa_center_desync50_s42_smoke",
+      "family": "center_cmmd_pilot_smoke",
+      "path": "outputs/models/a_e3_center/cdpa_center_desync50_s42_smoke/ckpt.pt",
+      "bytes": 533233777,
+      "sha256": "03414c6f55b9355ef78ababbc7b4a6c5b36a054bbb094dee33ea850312c12f63"
+    },
+    {
+      "run": "cdpa_center_desync50_s42_smoke2",
+      "family": "center_cmmd_pilot_smoke",
+      "path": "outputs/models/a_e3_center/cdpa_center_desync50_s42_smoke2/ckpt.pt",
+      "bytes": 533233777,
+      "sha256": "80cf8e5c8e96b5cf75123573279400fcc958ff95f0f36f35e19299ff302b0e73"
     }
   ],
   "reused_checkpoints": [
@@ -707,6 +748,56 @@
       "sha256": "8fb0d6a6e15c0c3f687435c8ad36460ae28524e4d01e65e4e3f9954aade6b0b7"
     },
     {
+      "path": "figures/center_cmmd_ge_desync100.pdf",
+      "bytes": 15375,
+      "sha256": "85fa08decbe1b75429a5275eb035c8394d83f172c6118acf54d3923ddbd44663"
+    },
+    {
+      "path": "figures/center_cmmd_ge_desync100.png",
+      "bytes": 53885,
+      "sha256": "cf199634038f6715f13756d93e6d56129a173fa77ff08768f6de2d6a001f2d5d"
+    },
+    {
+      "path": "figures/center_cmmd_ge_desync100_log.pdf",
+      "bytes": 15149,
+      "sha256": "011423020bc71fa2e8a3619680257c208d870e56e41d22b37b58a198d1d9c678"
+    },
+    {
+      "path": "figures/center_cmmd_ge_desync100_log.png",
+      "bytes": 53634,
+      "sha256": "d3d5af5778a031e710b560695718f5e92ce04e4261103374298925eba40c3a79"
+    },
+    {
+      "path": "figures/center_cmmd_ge_desync50.pdf",
+      "bytes": 15917,
+      "sha256": "327975a91475878112b1e25a004952c09ea9830964c2cba0a8da50a90256c1d3"
+    },
+    {
+      "path": "figures/center_cmmd_ge_desync50.png",
+      "bytes": 56671,
+      "sha256": "c606c367fc30b1572ffab71976096aa902ac891bf35cd2483ce9eb5573da8afe"
+    },
+    {
+      "path": "figures/center_cmmd_ge_desync50_log.pdf",
+      "bytes": 15681,
+      "sha256": "571280b42584d1200562a5d0cb3298c7106fb6c95cb3c8089abe1a24f7df3ab3"
+    },
+    {
+      "path": "figures/center_cmmd_ge_desync50_log.png",
+      "bytes": 57397,
+      "sha256": "7db3a68517731bf4201994d963773332f394e636dca03325106ea0acbba07322"
+    },
+    {
+      "path": "figures/center_cmmd_ntge.pdf",
+      "bytes": 14733,
+      "sha256": "e9bdb9ae526fb97bfdce26b3dfae6c7d5121eb07fcd2a9dd27b5ff2eff13557e"
+    },
+    {
+      "path": "figures/center_cmmd_ntge.png",
+      "bytes": 44782,
+      "sha256": "833b3a2f2d54669b150eb83db1718ae0c60a1dcfdf01dcd0a488d464e4f11d10"
+    },
+    {
       "path": "logs/cdpa_desync100_s42.log",
       "bytes": 9701,
       "sha256": "9ba6a01537e631fdeab5abeef8e24f985dccdcadc1b90c97c0fa252631de81f8"
@@ -737,6 +828,26 @@
       "sha256": "a5a547ebb6d99c1bcbe3a438b5901d289e5868ba672f3217eeb24b9acbff29b0"
     },
     {
+      "path": "logs/center_desync100_s42.log",
+      "bytes": 15626,
+      "sha256": "c13837e88c81443a4d47e2cc8d4dc404cf76a1457f93151a2796fddedf41e398"
+    },
+    {
+      "path": "logs/center_desync50_s42.log",
+      "bytes": 15691,
+      "sha256": "171c5c3eaf443f88d6788042bf587bd21b5ecedd78fe36066104272268f5bd63"
+    },
+    {
+      "path": "logs/CENTER_DONE.txt",
+      "bytes": 7,
+      "sha256": "9a25234ae91ada142892f61bb4a52640d8854872909068b7b1c307a8e16591ed"
+    },
+    {
+      "path": "logs/center_queue.log",
+      "bytes": 202,
+      "sha256": "5ad154024601e82235e1fb36d5379f53ff9f6ca04d88d529c7e03c0cd0970b63"
+    },
+    {
       "path": "logs/finalize.log",
       "bytes": 5875,
       "sha256": "32189d24879b25702c8b6151e1ff2bcc99ccedcd89e9110d9f0dc459e6436825"
@@ -763,13 +874,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 22673,
-      "sha256": "586024e775438acbb56c658dcf00f7642486ce8c1254d112ca08402953aad59d"
+      "bytes": 31880,
+      "sha256": "2367ab63868359a7bbf2fa49ef231c25a2d33ca23ed01fdb253f72d2f02e4aab"
     },
     {
       "path": "reports/a_e3_report.md",
-      "bytes": 23075,
-      "sha256": "0af155829732deb4923c6405b353f39bbcbbe0d64650b8b91044b78e7e288930"
+      "bytes": 32334,
+      "sha256": "5927599095dbae2bfdaadae99c316c74029d5222a83e565b230cd4215a5f1bfb"
     },
     {
       "path": "results/cdpa_desync100_s42/grad_probe.json",
@@ -1222,6 +1333,121 @@
       "sha256": "84920f356bc264715f34d8c531047e3ed587e9970e7d08d221d9cfd2c0aad7e6"
     },
     {
+      "path": "results_center/cdpa_center_desync100_s42/history.json",
+      "bytes": 18540,
+      "sha256": "b69977ad7b3037ee7d9b2b2ff1ba422b6bf1efe9033220b400d5dc2c677f407f"
+    },
+    {
+      "path": "results_center/cdpa_center_desync100_s42/predictions_attack.npy",
+      "bytes": 10240128,
+      "sha256": "98359ecfc0caaa246cbd1206ed5bc364b8ac8dc91c01b037e30873a12f37dc02"
+    },
+    {
+      "path": "results_center/cdpa_center_desync100_s42/proto_diag.json",
+      "bytes": 10636,
+      "sha256": "3b0c14ef54f9f70c5ac50c77696c5ddd7c917b384136a316193091d03cdf4550"
+    },
+    {
+      "path": "results_center/cdpa_center_desync100_s42/run_meta.json",
+      "bytes": 1854,
+      "sha256": "1449ead5df1f39e24af2b0e80f2ea174bcd7b587bb7523f76ceb4bf0e42b2007"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42/history.json",
+      "bytes": 18613,
+      "sha256": "4730a5fb2481ffa385f5758577c5cb1e78013c2223db9dacab029dc3127a0246"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42/predictions_attack.npy",
+      "bytes": 10240128,
+      "sha256": "fcf813eb78c4d66faea5ae6c005183a37f7815f5e19fabda4b67b2e325ced818"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42/proto_diag.json",
+      "bytes": 10642,
+      "sha256": "da460060240d7fe933b06d7bf3799db0e4a3728ffc0e46a001c037b999f81eb3"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42/run_meta.json",
+      "bytes": 1847,
+      "sha256": "1f8a55f6d3672136188fbec45f23ecbe5b99d8242e5912c695f4b74bd75f8206"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42_smoke/history.json",
+      "bytes": 584,
+      "sha256": "f721e5a59dd5b9b5f8d8ead26cef2ca1b19c352d80f75314267b8c0c6dd58796"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42_smoke/predictions_attack.npy",
+      "bytes": 10240128,
+      "sha256": "104960b4af49171417724ea2f669de6cd1dc0f4d79bc0812fa3ecdd7dd36aa21"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42_smoke/proto_diag.json",
+      "bytes": 10708,
+      "sha256": "1efad320b697488feb3e9c11023ccfb6cd789ffc93680859801c0c8d4b4aa8f7"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42_smoke/run_meta.json",
+      "bytes": 2031,
+      "sha256": "0244afaa1de38a0e8f29e6ff5b95ac932f3dd336b512cda2c2928aec17eada48"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42_smoke2/history.json",
+      "bytes": 585,
+      "sha256": "c5da50736b00cbe05157c1236bf221876bb0f077d618599e4d2c37f04ad3b6d2"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42_smoke2/predictions_attack.npy",
+      "bytes": 10240128,
+      "sha256": "91cf26cb901a84f9057262fe957ca9c888bc19e9fdcfdcbb4f9feb82bb28f9b8"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42_smoke2/proto_diag.json",
+      "bytes": 10578,
+      "sha256": "0da32a0345dc826283f557afd910ac566337808a44cdeb8e36d446fe8e515161"
+    },
+    {
+      "path": "results_center/cdpa_center_desync50_s42_smoke2/run_meta.json",
+      "bytes": 2032,
+      "sha256": "f1b65bceaf7c593675bef4e3c5648587c8116a062a34c18c361b91e8d48bde68"
+    },
+    {
+      "path": "results_center/eval/cdpa_center_desync100_s42_ge.csv",
+      "bytes": 803,
+      "sha256": "e624d35fe3a0482918007535e1e6b45c2ef2ba4cf657cff695a9c36b5ff75faa"
+    },
+    {
+      "path": "results_center/eval/cdpa_center_desync50_s42_ge.csv",
+      "bytes": 809,
+      "sha256": "97ad319a7c0f1d209cae8291304fbd131c7efc86975c5be8295af482c8ffb16f"
+    },
+    {
+      "path": "results_center/eval/desync100/cdpa_center_desync100_s42.json",
+      "bytes": 6466,
+      "sha256": "22b9c33525305d0da361b6b3b979c4381c1df8066b0b28f53794ba123cc423f8"
+    },
+    {
+      "path": "results_center/eval/desync50/cdpa_center_desync50_s42.json",
+      "bytes": 6468,
+      "sha256": "384c65d8e00bad0befcbd4eaa3a9daa1107db4f87a676dab2f937e3e65bac67b"
+    },
+    {
+      "path": "results_center/eval/eval_all.json",
+      "bytes": 2457,
+      "sha256": "b6af22bd1f9cb11e8aa804207fbbc5633135581c99abeb0c11e55a5959c06e6e"
+    },
+    {
+      "path": "results_center/eval/summary.csv",
+      "bytes": 714,
+      "sha256": "9d92f05e2c29c3beb9349c58f838ca62240b908de9e737a9797b923c4c819f24"
+    },
+    {
+      "path": "results_center/eval/table_center_vs_baselines.csv",
+      "bytes": 813,
+      "sha256": "21935bbf3958176f8b8e13a55cd6e19ea8a25515d2ed163db774fb206156813b"
+    },
+    {
       "path": "scripts/_diag.py",
       "bytes": 850,
       "sha256": "e43256d5d41303adf4a23e92f9c8dc4f20ff3f72e9a918509b5947affe2029d4"
@@ -1252,19 +1478,24 @@
       "sha256": "7d9c959b363d3f64f1eb490a1d2c8b69c27778549694e92be2782656a652107e"
     },
     {
+      "path": "scripts/evaluate_center.py",
+      "bytes": 7333,
+      "sha256": "7f6ca68062a0d282bb0a9201711547796ab36575ccf020be2c75c4e46e9a3d04"
+    },
+    {
       "path": "scripts/finalize_after_queue.bat",
       "bytes": 636,
       "sha256": "1e907a623332c59055b757be12f969b76c7a5020ef92198322a3db6f5d0111b8"
     },
     {
       "path": "scripts/make_manifest.py",
-      "bytes": 7814,
-      "sha256": "30e5b2cefd9b13bc5a26aa56c82628afc66237d266e2d5de2615047cf5075a24"
+      "bytes": 9111,
+      "sha256": "8a0461fe33892d56dc5551f04526c7a89c1a3d05b1001dd5c7f127386a00d481"
     },
     {
       "path": "scripts/make_report.py",
-      "bytes": 1499,
-      "sha256": "cfffb55a6b32c87fc3ae649bce225674a76958c6f9f39318ce0d45b139525953"
+      "bytes": 1533,
+      "sha256": "054e170396d2ee5c5cf59ed2aba224ddeb4143af83ec789d5cd3aae42da0993d"
     },
     {
       "path": "scripts/plot_a_e3.py",
@@ -1277,9 +1508,19 @@
       "sha256": "4fdf5835d28fdd3adc5c4692e1ea3d9fa9934a2c156254676bd81a75bd506df6"
     },
     {
+      "path": "scripts/plot_center_cmmd.py",
+      "bytes": 4929,
+      "sha256": "f921290c5fac9d55419892f8ffc021ec9e51af90eab4e0829670cd03b7842494"
+    },
+    {
       "path": "scripts/run_cdpa_queue.bat",
       "bytes": 1731,
       "sha256": "1b33db3ad5a71e316d697f62acf00b205037e410304c84b20ada3916fcf0ed6e"
+    },
+    {
+      "path": "scripts/run_center_queue.bat",
+      "bytes": 1199,
+      "sha256": "a565b782a05c64eb1e35c2cc2b9d0212d77cf04b69b89be4823c9494551ffe27"
     },
     {
       "path": "scripts/serve_monitor.bat",
@@ -1293,16 +1534,26 @@
     },
     {
       "path": "scripts/train_cdpa.py",
-      "bytes": 13362,
-      "sha256": "a83fc4c199c41cab1a0ad30e3b93db86253483f66182ecbec855bf1b23c0bfbb"
+      "bytes": 18460,
+      "sha256": "ed3ae07ee8f4e0756f8b500cd1f08fb84c844388c4cca5537c4c6270032c02d5"
+    },
+    {
+      "path": "scripts/train_cdpa_center.py",
+      "bytes": 23131,
+      "sha256": "2f64f8e4f04a8ff4f17ed3fe2e73dd04d1b0a9261596444c93b79ed4194b583e"
+    },
+    {
+      "path": "scripts/train_cdpa_cw.py",
+      "bytes": 19044,
+      "sha256": "aef2c63d6ac82d3e68c415fa9ec9f12fcf95bf3c0630f192cd869fcd73619c89"
     }
   ],
-  "total_bytes": 94102595,
+  "total_bytes": 135625568,
   "notes": {
-    "checkpoints": "ckpt.pt 存在 outputs/models/a_e3/<run>/（每 5 epoch 覆盖写，含 model/optimizer/epoch/history）",
-    "predictions": "results/<run>/predictions_attack.npy 被 .gitignore 忽略（*.npy），manifest 仍记录路径与哈希",
-    "baselines": "Source Only / DANN / CDAN 的预测直接复用 B-E2 与 A-E2，未在本实验重训；评估脚本只读这些预测，因此四方法在同一 GE 实现下可比",
-    "diagnostics": "诊断 run 的预测与 history 保留在 results/<run>/ 下，不计入主表",
-    "git_commit": "git_commit 是 manifest 生成时的 HEAD（45a2572，A-E3 提交之前），A-E3 的实际提交为紧随其后的 a1249fd（本 manifest 随该提交入库，故哈希不能自指）。"
+    "checkpoints": "ckpt.pt \u5b58\u5728 outputs/models/a_e3/<run>/\uff08\u6bcf 5 epoch \u8986\u76d6\u5199\uff0c\u542b model/optimizer/epoch/history\uff09",
+    "predictions": "results/<run>/predictions_attack.npy \u88ab .gitignore \u5ffd\u7565\uff08*.npy\uff09\uff0cmanifest \u4ecd\u8bb0\u5f55\u8def\u5f84\u4e0e\u54c8\u5e0c",
+    "baselines": "Source Only / DANN / CDAN \u7684\u9884\u6d4b\u76f4\u63a5\u590d\u7528 B-E2 \u4e0e A-E2\uff0c\u672a\u5728\u672c\u5b9e\u9a8c\u91cd\u8bad\uff1b\u8bc4\u4f30\u811a\u672c\u53ea\u8bfb\u8fd9\u4e9b\u9884\u6d4b\uff0c\u56e0\u6b64\u56db\u65b9\u6cd5\u5728\u540c\u4e00 GE \u5b9e\u73b0\u4e0b\u53ef\u6bd4",
+    "diagnostics": "\u8bca\u65ad run \u7684\u9884\u6d4b\u4e0e history \u4fdd\u7559\u5728 results/<run>/ \u4e0b\uff0c\u4e0d\u8ba1\u5165\u4e3b\u8868",
+    "center_cmmd": "8.1.14 \u7684 Center-CMMD pilot\uff081 seed x 2 \u504f\u79fb\uff0coracle \u7c7b\u6807\u7b7e\uff09\uff1aresults_center/ \u4e0b\u4ea7\u7269\u3001outputs/models/a_e3_center/ \u4e0b checkpoint\uff1b\u53ea\u56e0 8.1.14 \u7684\u673a\u5236\u6d88\u878d\u800c\u5b58\u5728\uff0c\u4e0d\u4e0e\u4e3b\u8868 6 run \u6df7\u7b97\uff1bP-CMMD oracle \u7684 3 seed \u5bf9\u7167\u6570\u636e\u5728 04_server_overnight/results_oracle/summary_overnight.json"
   }
 }

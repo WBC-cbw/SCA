@@ -1,0 +1,3 @@
+shift,method,run,seed,ntge_first,ntge_stable,ge_at_1000,ge_at_2000,ge_at_5000,ge_at_10000,min_ge,final_ge,n_zero_points,transient_only,sr_at_1000,sr_at_10000,n_attack_at_ge1,n_total_at_ge1,n_attack_at_stable_ge0,n_total_at_stable_ge0,attack_accuracy,mean_max_softmax,mean_entropy_nats,train_seconds,sec_per_epoch_mean,oracle_class_labels,beta
+desync50,cdpa_center_oracle,cdpa_center_desync50_s42,42,4100,5000,6,2,0,0,0,0,56,False,0,1,4100,49100,5000,50000,0.0045,0.724296,0.844374,4565.74547290802,60.87660630544027,True,0.05
+desync100,cdpa_center_oracle,cdpa_center_desync100_s42,42,300,7200,0,2,0,0,0,0,82,False,1,1,300,45300,7200,52200,0.0046,0.737505,0.791833,3092.4271404743195,41.23236187299093,True,0.05
