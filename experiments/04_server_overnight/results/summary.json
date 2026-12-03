@@ -1,0 +1,277 @@
+{
+ "desync50|source_only": {
+  "shift": "desync50",
+  "method": "source_only",
+  "n_runs": 3,
+  "ntge_first_mean": 10000.0,
+  "ntge_first_sd": 0.0,
+  "ntge_stable_mean": 10000.0,
+  "stable_rate": 0.0,
+  "ge@1000_mean": 96.33333333333333,
+  "ge@10000_mean": 22.666666666666668,
+  "ge@10000_sd": 11.372481406154654,
+  "sr@1000": 0.0,
+  "n_attack@ge1": 10000.0,
+  "n_total@ge1": 55000,
+  "attack_acc_mean": 0.003966666666666666,
+  "per_seed_ntge": [
+   10000,
+   10000,
+   10000
+  ]
+ },
+ "desync50|dann": {
+  "shift": "desync50",
+  "method": "dann",
+  "n_runs": 3,
+  "ntge_first_mean": 9166.666666666666,
+  "ntge_first_sd": 1443.3756729740644,
+  "ntge_stable_mean": 9166.666666666666,
+  "stable_rate": 0.3333333333333333,
+  "ge@1000_mean": 68.66666666666667,
+  "ge@10000_mean": 4.0,
+  "ge@10000_sd": 5.291502622129181,
+  "sr@1000": 0.0,
+  "n_attack@ge1": 9166.666666666666,
+  "n_total@ge1": 54166.666666666664,
+  "attack_acc_mean": 0.005066666666666666,
+  "per_seed_ntge": [
+   7500,
+   10000,
+   10000
+  ]
+ },
+ "desync50|cdpa_mmd": {
+  "shift": "desync50",
+  "method": "cdpa_mmd",
+  "n_runs": 3,
+  "ntge_first_mean": 5700.0,
+  "ntge_first_sd": 624.4997998398399,
+  "ntge_stable_mean": 6333.333333333333,
+  "stable_rate": 1.0,
+  "ge@1000_mean": 30.666666666666668,
+  "ge@10000_mean": 0.0,
+  "ge@10000_sd": 0.0,
+  "sr@1000": 0.0,
+  "n_attack@ge1": 5700.0,
+  "n_total@ge1": 50700.0,
+  "attack_acc_mean": 0.0043,
+  "per_seed_ntge": [
+   6400,
+   5200,
+   5500
+  ]
+ },
+ "desync50|p_cmmd": {
+  "shift": "desync50",
+  "method": "p_cmmd",
+  "n_runs": 3,
+  "ntge_first_mean": 6233.333333333333,
+  "ntge_first_sd": 3280.7519463277517,
+  "ntge_stable_mean": 6633.333333333333,
+  "stable_rate": 0.6666666666666666,
+  "ge@1000_mean": 36.333333333333336,
+  "ge@10000_mean": 0.3333333333333333,
+  "ge@10000_sd": 0.5773502691896258,
+  "sr@1000": 0.0,
+  "n_attack@ge1": 6233.333333333333,
+  "n_total@ge1": 51233.333333333336,
+  "attack_acc_mean": 0.004166666666666667,
+  "per_seed_ntge": [
+   4000,
+   10000,
+   4700
+  ]
+ },
+ "desync50|cdpa_aug": {
+  "shift": "desync50",
+  "method": "cdpa_aug",
+  "n_runs": 3,
+  "ntge_first_mean": 633.3333333333334,
+  "ntge_first_sd": 923.7604307034012,
+  "ntge_stable_mean": 1933.3333333333333,
+  "stable_rate": 1.0,
+  "ge@1000_mean": 4.0,
+  "ge@10000_mean": 0.0,
+  "ge@10000_sd": 0.0,
+  "sr@1000": 0.3333333333333333,
+  "n_attack@ge1": 633.3333333333334,
+  "n_total@ge1": 45633.333333333336,
+  "attack_acc_mean": 0.006366666666666666,
+  "per_seed_ntge": [
+   100,
+   100,
+   1700
+  ]
+ },
+ "desync100|source_only": {
+  "shift": "desync100",
+  "method": "source_only",
+  "n_runs": 3,
+  "ntge_first_mean": 3700.0,
+  "ntge_first_sd": 5461.68472176855,
+  "ntge_stable_mean": 10000.0,
+  "stable_rate": 0.0,
+  "ge@1000_mean": 3.0,
+  "ge@10000_mean": 23.0,
+  "ge@10000_sd": 10.583005244258363,
+  "sr@1000": 0.3333333333333333,
+  "n_attack@ge1": 3700.0,
+  "n_total@ge1": 48700.0,
+  "attack_acc_mean": 0.004666666666666666,
+  "per_seed_ntge": [
+   800,
+   300,
+   10000
+  ]
+ },
+ "desync100|dann": {
+  "shift": "desync100",
+  "method": "dann",
+  "n_runs": 3,
+  "ntge_first_mean": 8300.0,
+  "ntge_first_sd": 2944.486372867091,
+  "ntge_stable_mean": 10000.0,
+  "stable_rate": 0.0,
+  "ge@1000_mean": 19.0,
+  "ge@10000_mean": 11.0,
+  "ge@10000_sd": 6.082762530298219,
+  "sr@1000": 0.0,
+  "n_attack@ge1": 8300.0,
+  "n_total@ge1": 53300.0,
+  "attack_acc_mean": 0.004166666666666667,
+  "per_seed_ntge": [
+   4900,
+   10000,
+   10000
+  ]
+ },
+ "desync100|cdpa_mmd": {
+  "shift": "desync100",
+  "method": "cdpa_mmd",
+  "n_runs": 3,
+  "ntge_first_mean": 3700.0,
+  "ntge_first_sd": 5461.68472176855,
+  "ntge_stable_mean": 9233.333333333334,
+  "stable_rate": 0.3333333333333333,
+  "ge@1000_mean": 12.666666666666666,
+  "ge@10000_mean": 4.0,
+  "ge@10000_sd": 4.58257569495584,
+  "sr@1000": 0.6666666666666666,
+  "n_attack@ge1": 3700.0,
+  "n_total@ge1": 48700.0,
+  "attack_acc_mean": 0.004,
+  "per_seed_ntge": [
+   300,
+   800,
+   10000
+  ]
+ },
+ "desync100|p_cmmd": {
+  "shift": "desync100",
+  "method": "p_cmmd",
+  "n_runs": 3,
+  "ntge_first_mean": 6733.333333333333,
+  "ntge_first_sd": 5658.032638058332,
+  "ntge_stable_mean": 10000.0,
+  "stable_rate": 0.0,
+  "ge@1000_mean": 46.666666666666664,
+  "ge@10000_mean": 10.0,
+  "ge@10000_sd": 11.532562594670797,
+  "sr@1000": 0.3333333333333333,
+  "n_attack@ge1": 6733.333333333333,
+  "n_total@ge1": 51733.333333333336,
+  "attack_acc_mean": 0.003966666666666667,
+  "per_seed_ntge": [
+   200,
+   10000,
+   10000
+  ]
+ },
+ "desync100|cdpa_aug": {
+  "shift": "desync100",
+  "method": "cdpa_aug",
+  "n_runs": 3,
+  "ntge_first_mean": 1166.6666666666667,
+  "ntge_first_sd": 1159.0225767142474,
+  "ntge_stable_mean": 1333.3333333333333,
+  "stable_rate": 1.0,
+  "ge@1000_mean": 4.0,
+  "ge@10000_mean": 0.0,
+  "ge@10000_sd": 0.0,
+  "sr@1000": 0.3333333333333333,
+  "n_attack@ge1": 1166.6666666666667,
+  "n_total@ge1": 46166.666666666664,
+  "attack_acc_mean": 0.0062,
+  "per_seed_ntge": [
+   400,
+   600,
+   2500
+  ]
+ },
+ "_dann_audit_desync50": {
+  "dann_a": {
+   "n": 3,
+   "ntge_mean": 9200.0,
+   "ntge_sd": 1385.6406460551018,
+   "per_seed": [
+    7600,
+    10000,
+    10000
+   ],
+   "ge@10000_mean": 4.0,
+   "ge@10000_sd": 3.4641016151377544,
+   "stable_rate": 0.3333333333333333
+  },
+  "dann_base": {
+   "n": 1,
+   "ntge_mean": 3500.0,
+   "ntge_sd": 0.0,
+   "per_seed": [
+    3500
+   ],
+   "ge@10000_mean": 0.0,
+   "ge@10000_sd": 0.0,
+   "stable_rate": 1.0
+  },
+  "dann_c": {
+   "n": 3,
+   "ntge_mean": 10000.0,
+   "ntge_sd": 0.0,
+   "per_seed": [
+    10000,
+    10000,
+    10000
+   ],
+   "ge@10000_mean": 13.333333333333334,
+   "ge@10000_sd": 13.650396819628847,
+   "stable_rate": 0.0
+  },
+  "dann_b": {
+   "n": 3,
+   "ntge_mean": 10000.0,
+   "ntge_sd": 0.0,
+   "per_seed": [
+    10000,
+    10000,
+    10000
+   ],
+   "ge@10000_mean": 17.0,
+   "ge@10000_sd": 7.810249675906654,
+   "stable_rate": 0.0
+  },
+  "dann_base(A-E2,3 seeds)": {
+   "n": 3,
+   "ntge_mean": 9166.666666666666,
+   "ntge_sd": 1443.3756729740644,
+   "per_seed": [
+    7500,
+    10000,
+    10000
+   ],
+   "ge@10000_mean": 4.0,
+   "ge@10000_sd": 5.291502622129181,
+   "stable_rate": 0.3333333333333333
+  }
+ }
+}

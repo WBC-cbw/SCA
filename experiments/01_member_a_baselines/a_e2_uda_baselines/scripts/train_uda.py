@@ -37,6 +37,27 @@ SHIFT_FILES = {
 }
 
 
+def shift_augment(x, max_shift, mode="zero", frac=1.0):
+    """对 (B,1,L) 源域轨迹做随机整数平移（与 train_cdpa.py 同一实现，保证可比）。
+
+    mode=zero 越界补 0，mode=edge 用端点值填充；frac<1 时按比例只平移一部分样本。
+    """
+    if max_shift <= 0:
+        return x
+    b, _, length = x.shape
+    shifts = torch.randint(-max_shift, max_shift + 1, (b,), device=x.device)
+    if frac < 1.0:
+        keep = torch.rand(b, device=x.device) < frac
+        shifts = torch.where(keep, shifts, torch.zeros_like(shifts))
+    idx = torch.arange(length, device=x.device).unsqueeze(0) - shifts.unsqueeze(1)
+    if mode == "edge":
+        out = x.gather(2, idx.clamp(0, length - 1).unsqueeze(1))
+    else:
+        valid = ((idx >= 0) & (idx < length)).unsqueeze(1).to(x.dtype)
+        out = x.gather(2, idx.clamp(0, length - 1).unsqueeze(1)) * valid
+    return out
+
+
 def ge_curve(probs, plaintext, key, byte, step=100):
     """与 evaluate_ascad.py 同一个 ranks 口径；返回 [(traces, rank)]。"""
     from importlib.util import module_from_spec, spec_from_file_location
@@ -67,6 +88,11 @@ def main():
     ap.add_argument("--init-ckpt", default="")
     ap.add_argument("--out-root", default=str(HERE / "results"))
     ap.add_argument("--models-root", default=str(ROOT / "outputs/models/a_e2"))
+    ap.add_argument("--shift-aug-max", type=int, default=0,
+                    help="源域训练 batch 的随机平移上限 S（0=关闭，保证 A-E2 可复现）")
+    ap.add_argument("--shift-aug-mode", default="zero", choices=("zero", "edge"))
+    ap.add_argument("--shift-aug-warmup", type=int, default=0)
+    ap.add_argument("--shift-aug-frac", type=float, default=1.0)
     ap.add_argument("--no-tf32", action="store_true", help="关闭 TF32（默认开启，记录在 run_meta）")
     ap.add_argument("--save-every", type=int, default=5, help="每 N 个 epoch 写一次 checkpoint（末轮必写）")
     ap.add_argument("--tag", default="")
@@ -140,6 +166,13 @@ def main():
         "loss": "L_cls(source) + L_domain(GRL(lambda_adv))",
         "proj_dim": args.proj_dim if args.method == "cdan" else None,
         "entropy_weighting": False,
+        "shift_aug_max": args.shift_aug_max,
+        "shift_aug_mode": args.shift_aug_mode if args.shift_aug_max > 0 else None,
+        "shift_aug_warmup": args.shift_aug_warmup,
+        "shift_aug_frac": args.shift_aug_frac,
+        "shift_aug_note": ("仅对 source_train batch 做 [-S,+S] 随机平移，标签不变；"
+                           "target_adapt / val / attack 不做增广")
+                          if args.shift_aug_max > 0 else "off",
         "normalize": "none",
         "disc_input_norm": "L2-unit * sqrt(4096)（DANN）/ 条件表示 T=(Rf^T f_unit*sqrt(d))⊙(Rg^T g)（CDAN）",
         "init_ckpt": str(init_ckpt), "init_keys_loaded": n_loaded,
@@ -166,6 +199,11 @@ def main():
     t_start = time.time()
     for epoch in range(start_epoch + 1, args.epochs + 1):
         model.train()
+        if args.shift_aug_max > 0:
+            ramp = 1.0 if args.shift_aug_warmup <= 0 else min(1.0, epoch / args.shift_aug_warmup)
+            aug_max_eff = int(round(args.shift_aug_max * ramp))
+        else:
+            aug_max_eff = 0
         t0 = time.time()
         perm = np.random.permutation(n)
         tgt_perm = np.random.permutation(nt)
@@ -181,6 +219,8 @@ def main():
             tgt_ptr += k
 
             xb = torch.from_numpy(xs[idx]).to(device)
+            if aug_max_eff > 0:
+                xb = shift_augment(xb, aug_max_eff, args.shift_aug_mode, args.shift_aug_frac)
             yb = torch.from_numpy(ys[idx]).to(device)
             tb = torch.from_numpy(xt[tix]).to(device)
 

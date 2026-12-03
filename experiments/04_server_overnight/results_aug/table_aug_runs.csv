@@ -1,0 +1,7 @@
+shift,seed,run,ntge_first,ntge_stable,ge@1000,ge@2000,ge@5000,ge@10000,attack_acc,train_seconds
+desync100,42,cdpa_desync100_s42_aug100w15,400,400,0,0,0,0,0.0062,787.5
+desync100,43,cdpa_desync100_s43_aug100w15,600,1100,1,0,0,0,0.0067,573.5
+desync100,44,cdpa_desync100_s44_aug100w15,2500,2500,11,2,0,0,0.0057,1277.0
+desync50,42,cdpa_desync50_s42_aug100w15,100,1200,0,0,0,0,0.0059,993.1
+desync50,43,cdpa_desync50_s43_aug100w15,100,2100,1,1,0,0,0.0069,1896.0
+desync50,44,cdpa_desync50_s44_aug100w15,1700,2500,11,3,0,0,0.0063,1568.5

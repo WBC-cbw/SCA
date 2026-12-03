@@ -1,0 +1,32 @@
+method,shift,seed,run,source,ntge_first,ntge_stable,stable_hit,ge@100,ge@1000,ge@2000,ge@5000,ge@10000,min_ge,attack_acc,train_seconds,n_total_ge1
+source_only,desync100,42,source_only_desync100_s42,A-E3 archive,800,10000,False,,0,14,21,15,0,0.0041,,800
+source_only,desync100,43,source_only_desync100_s43,A-E3 archive,300,10000,False,,5,22,49,19,0,0.0052,,300
+source_only,desync100,44,source_only_desync100_s44,A-E3 archive,10000,10000,False,,4,31,85,35,1,0.0047,,
+dann,desync100,42,dann_desync100_s42,A-E3 archive,4900,10000,False,,2,2,0,7,0,0.0047,2013.5620064735413,49900
+dann,desync100,43,dann_desync100_s43,A-E3 archive,10000,10000,False,,27,48,9,8,2,0.004,1954.9279375076294,
+dann,desync100,44,dann_desync100_s44,A-E3 archive,10000,10000,False,,28,12,19,18,7,0.0038,1870.2280378341675,
+cdpa_mmd,desync100,42,cdpa_desync100_s42,A-E3 archive,300,7700,True,,0,1,0,0,0,0.0034,1950.9031174182892,45300
+cdpa_mmd,desync100,43,cdpa_desync100_s43,A-E3 archive,800,10000,False,,0,18,3,9,0,0.0043,1864.146183013916,45800
+cdpa_mmd,desync100,44,cdpa_desync100_s44,A-E3 archive,10000,10000,False,,38,19,4,3,1,0.0043,1725.9264726638794,
+p_cmmd,desync100,42,cdpa_cw_desync100_s42,server,200,10000,False,21,0,7,0,1,0,0.0033,1497.4085087776184,45200
+p_cmmd,desync100,43,cdpa_cw_desync100_s43,server,10000,10000,False,73,1,35,17,23,1,0.0044,1368.411405324936,
+p_cmmd,desync100,44,cdpa_cw_desync100_s44,server,10000,10000,False,171,139,69,9,6,4,0.0042,1078.0146024227142,
+cdpa_aug,desync100,42,cdpa_desync100_s42_aug100w15,server,400,400,True,35,0,0,0,0,0,0.0062,787.4590175151825,45400
+cdpa_aug,desync100,43,cdpa_desync100_s43_aug100w15,server,600,1100,True,73,1,0,0,0,0,0.0067,573.4687533378601,45600
+cdpa_aug,desync100,44,cdpa_desync100_s44_aug100w15,server,2500,2500,True,185,11,2,0,0,0,0.0057,1276.9807851314545,47500
+source_only,desync50,42,source_only_desync50_s42,A-E3 archive,10000,10000,False,,109,71,54,32,21,0.0039,,
+source_only,desync50,43,source_only_desync50_s43,A-E3 archive,10000,10000,False,,117,96,37,10,8,0.0045,,
+source_only,desync50,44,source_only_desync50_s44,A-E3 archive,10000,10000,False,,63,46,22,26,22,0.0035,,
+dann,desync50,42,dann_desync50_s42,A-E3 archive,7500,7500,True,,30,18,6,0,0,0.005,1961.4777784347534,52500
+dann,desync50,42,dann_abbase_desync50_s42_v2,server,3500,9500,True,108,79,23,3,0,0,0.0051,1178.8403947353363,48500
+dann,desync50,43,dann_desync50_s43,A-E3 archive,10000,10000,False,,127,55,46,10,10,0.0055,1994.1780035495758,
+dann,desync50,44,dann_desync50_s44,A-E3 archive,10000,10000,False,,49,51,21,2,2,0.0047,1969.2668387889862,
+cdpa_mmd,desync50,42,cdpa_desync50_s42,A-E3 archive,6400,8000,True,,25,7,2,0,0,0.0046,1932.1879105567932,51400
+cdpa_mmd,desync50,43,cdpa_desync50_s43,A-E3 archive,5200,5500,True,,17,10,1,0,0,0.0046,1866.7149682044983,50200
+cdpa_mmd,desync50,44,cdpa_desync50_s44,A-E3 archive,5500,5500,True,,50,37,1,0,0,0.0037,1898.9316520690918,50500
+p_cmmd,desync50,42,cdpa_cw_desync50_s42,server,4000,5000,True,26,7,4,0,0,0,0.0043,1113.1099376678467,49000
+p_cmmd,desync50,43,cdpa_cw_desync50_s43,server,10000,10000,False,104,68,46,5,1,1,0.0048,1715.4340670108795,
+p_cmmd,desync50,44,cdpa_cw_desync50_s44,server,4700,4900,True,58,34,18,0,0,0,0.0034,1934.3507325649261,49700
+cdpa_aug,desync50,42,cdpa_desync50_s42_aug100w15,server,100,1200,True,0,0,0,0,0,0,0.0059,993.0655298233032,45100
+cdpa_aug,desync50,43,cdpa_desync50_s43_aug100w15,server,100,2100,True,0,1,1,0,0,0,0.0069,1895.9708366394043,45100
+cdpa_aug,desync50,44,cdpa_desync50_s44_aug100w15,server,1700,2500,True,21,11,3,0,0,0,0.0063,1568.5241167545319,46700

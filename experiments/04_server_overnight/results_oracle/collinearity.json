@@ -1,0 +1,82 @@
+{
+ "runs": [
+  {
+   "run": "cdpa_cw_desync50_s42_oracle",
+   "shift": "desync50",
+   "sample_cos_src": 0.26814892888069153,
+   "sample_cos_tgt": 0.4289885461330414,
+   "sample_cos_src_centered": 0.0034058927558362484,
+   "sample_cos_tgt_centered": 0.16038104891777039,
+   "proto_cos_src": 0.9771451950073242,
+   "proto_cos_tgt": 0.9765269160270691,
+   "proto_cos_src_centered": -0.0038509538862854242,
+   "cross_proto_cos_raw": 0.979164719581604,
+   "cross_proto_cos_centered": 0.27681806683540344
+  },
+  {
+   "run": "cdpa_cw_desync50_s43_oracle",
+   "shift": "desync50",
+   "sample_cos_src": 0.26900598406791687,
+   "sample_cos_tgt": 0.4325297474861145,
+   "sample_cos_src_centered": 0.0035332513507455587,
+   "sample_cos_tgt_centered": 0.14204677939414978,
+   "proto_cos_src": 0.9770590662956238,
+   "proto_cos_tgt": 0.9769033789634705,
+   "proto_cos_src_centered": -0.003850428620353341,
+   "cross_proto_cos_raw": 0.9797654151916504,
+   "cross_proto_cos_centered": 0.2866734266281128
+  },
+  {
+   "run": "cdpa_cw_desync50_s44_oracle",
+   "shift": "desync50",
+   "sample_cos_src": 0.26762843132019043,
+   "sample_cos_tgt": 0.4394450783729553,
+   "sample_cos_src_centered": 0.005548478104174137,
+   "sample_cos_tgt_centered": 0.19577765464782715,
+   "proto_cos_src": 0.9754829406738281,
+   "proto_cos_tgt": 0.9775503277778625,
+   "proto_cos_src_centered": -0.0038372098933905363,
+   "cross_proto_cos_raw": 0.9812564253807068,
+   "cross_proto_cos_centered": 0.362135648727417
+  },
+  {
+   "run": "cdpa_cw_desync100_s42_oracle",
+   "shift": "desync100",
+   "sample_cos_src": 0.26890599727630615,
+   "sample_cos_tgt": 0.5265370607376099,
+   "sample_cos_src_centered": 0.003348814556375146,
+   "sample_cos_tgt_centered": 0.2813662886619568,
+   "proto_cos_src": 0.9772158265113831,
+   "proto_cos_tgt": 0.9846631288528442,
+   "proto_cos_src_centered": -0.003850263310596347,
+   "cross_proto_cos_raw": 0.9799607396125793,
+   "cross_proto_cos_centered": 0.15704676508903503
+  },
+  {
+   "run": "cdpa_cw_desync100_s43_oracle",
+   "shift": "desync100",
+   "sample_cos_src": 0.26837024092674255,
+   "sample_cos_tgt": 0.5063639879226685,
+   "sample_cos_src_centered": 0.003482864936813712,
+   "sample_cos_tgt_centered": 0.19849468767642975,
+   "proto_cos_src": 0.9769858717918396,
+   "proto_cos_tgt": 0.9832966327667236,
+   "proto_cos_src_centered": -0.0038506430573761463,
+   "cross_proto_cos_raw": 0.9800633788108826,
+   "cross_proto_cos_centered": 0.16609343886375427
+  },
+  {
+   "run": "cdpa_cw_desync100_s44_oracle",
+   "shift": "desync100",
+   "sample_cos_src": 0.2667232155799866,
+   "sample_cos_tgt": 0.5573550462722778,
+   "sample_cos_src_centered": 0.005542628467082977,
+   "sample_cos_tgt_centered": 0.27517497539520264,
+   "proto_cos_src": 0.9753433465957642,
+   "proto_cos_tgt": 0.9862183332443237,
+   "proto_cos_src_centered": -0.0038377675227820873,
+   "cross_proto_cos_raw": 0.9802417755126953,
+   "cross_proto_cos_centered": 0.23246696591377258
+  }
+ ]
+}

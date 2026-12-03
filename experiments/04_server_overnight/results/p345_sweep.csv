@@ -1,0 +1,13 @@
+arm,S,shift,n,ntge_first_mean,ntge_first_sd,ntge_stable_mean,stable_rate,ge10k_mean
+cdpa_mmd,0,desync100,5,4400,5117.128100800292,9540,0.2,19.4
+sweep_aug50w15,50,desync100,1,4600,0.0,5900,1.0,0
+cdpa_aug,100,desync100,5,840,934.3446901438463,940,1.0,0
+sweep_aug150w15,150,desync100,1,400,0.0,400,1.0,0
+sweep_aug250w15,250,desync100,1,200,0.0,200,1.0,0
+curriculum,250,desync100,3,400,200.0,800,1.0,0
+cdpa_mmd,0,desync50,5,5120,1089.495295997188,6820,0.8,0.4
+sweep_aug50w15,50,desync50,1,900,0.0,900,1.0,0
+cdpa_aug,100,desync50,5,520,679.7058187186572,1960,1.0,0
+sweep_aug150w15,150,desync50,1,400,0.0,800,1.0,0
+sweep_aug250w15,250,desync50,1,200,0.0,600,1.0,0
+curriculum,250,desync50,3,433.3333333333333,351.1884584284246,1066.6666666666667,1.0,0
