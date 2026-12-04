@@ -1,0 +1,439 @@
+{
+  "ntge_first": 2300,
+  "ntge_stable": 2800,
+  "ge_at_1000": 7,
+  "ge_at_2000": 4,
+  "ge_at_5000": 0,
+  "ge_at_10000": 0,
+  "min_ge": 0,
+  "final_ge": 0,
+  "n_zero_points": 76,
+  "transient_only": false,
+  "sr_at_1000": 0,
+  "sr_at_10000": 1,
+  "n_attack_at_ge1": 2300,
+  "n_total_at_ge1": 47300,
+  "n_attack_at_stable_ge0": 2800,
+  "n_total_at_stable_ge0": 47800,
+  "n_adapt": 45000,
+  "adapt_included_in_n_total": true,
+  "shift": "desync50",
+  "method": "center_cmmd",
+  "run": "cdpa_center_desync50_s46",
+  "seed": 46,
+  "dataset": "D:/sca_project/ASCAD_data/ASCAD_desync50.h5",
+  "predictions": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/results_center/cdpa_center_desync50_s46/predictions_attack.npy",
+  "n_attack_traces": 10000,
+  "step": 100,
+  "target_byte": 2,
+  "real_key_byte": 224,
+  "attack_accuracy": 0.0054,
+  "mean_max_softmax": 0.720365,
+  "mean_entropy_nats": 0.860861,
+  "train_seconds": 1316.4221386909485,
+  "sec_per_epoch_mean": 17.55229518254598,
+  "oracle_class_labels": true,
+  "beta": 0.05,
+  "ge_curve": [
+    {
+      "traces": 100,
+      "ge": 18
+    },
+    {
+      "traces": 200,
+      "ge": 43
+    },
+    {
+      "traces": 300,
+      "ge": 65
+    },
+    {
+      "traces": 400,
+      "ge": 16
+    },
+    {
+      "traces": 500,
+      "ge": 6
+    },
+    {
+      "traces": 600,
+      "ge": 12
+    },
+    {
+      "traces": 700,
+      "ge": 13
+    },
+    {
+      "traces": 800,
+      "ge": 5
+    },
+    {
+      "traces": 900,
+      "ge": 7
+    },
+    {
+      "traces": 1000,
+      "ge": 7
+    },
+    {
+      "traces": 1100,
+      "ge": 8
+    },
+    {
+      "traces": 1200,
+      "ge": 8
+    },
+    {
+      "traces": 1300,
+      "ge": 4
+    },
+    {
+      "traces": 1400,
+      "ge": 4
+    },
+    {
+      "traces": 1500,
+      "ge": 8
+    },
+    {
+      "traces": 1600,
+      "ge": 12
+    },
+    {
+      "traces": 1700,
+      "ge": 9
+    },
+    {
+      "traces": 1800,
+      "ge": 6
+    },
+    {
+      "traces": 1900,
+      "ge": 6
+    },
+    {
+      "traces": 2000,
+      "ge": 4
+    },
+    {
+      "traces": 2100,
+      "ge": 4
+    },
+    {
+      "traces": 2200,
+      "ge": 1
+    },
+    {
+      "traces": 2300,
+      "ge": 0
+    },
+    {
+      "traces": 2400,
+      "ge": 0
+    },
+    {
+      "traces": 2500,
+      "ge": 0
+    },
+    {
+      "traces": 2600,
+      "ge": 1
+    },
+    {
+      "traces": 2700,
+      "ge": 1
+    },
+    {
+      "traces": 2800,
+      "ge": 0
+    },
+    {
+      "traces": 2900,
+      "ge": 0
+    },
+    {
+      "traces": 3000,
+      "ge": 0
+    },
+    {
+      "traces": 3100,
+      "ge": 0
+    },
+    {
+      "traces": 3200,
+      "ge": 0
+    },
+    {
+      "traces": 3300,
+      "ge": 0
+    },
+    {
+      "traces": 3400,
+      "ge": 0
+    },
+    {
+      "traces": 3500,
+      "ge": 0
+    },
+    {
+      "traces": 3600,
+      "ge": 0
+    },
+    {
+      "traces": 3700,
+      "ge": 0
+    },
+    {
+      "traces": 3800,
+      "ge": 0
+    },
+    {
+      "traces": 3900,
+      "ge": 0
+    },
+    {
+      "traces": 4000,
+      "ge": 0
+    },
+    {
+      "traces": 4100,
+      "ge": 0
+    },
+    {
+      "traces": 4200,
+      "ge": 0
+    },
+    {
+      "traces": 4300,
+      "ge": 0
+    },
+    {
+      "traces": 4400,
+      "ge": 0
+    },
+    {
+      "traces": 4500,
+      "ge": 0
+    },
+    {
+      "traces": 4600,
+      "ge": 0
+    },
+    {
+      "traces": 4700,
+      "ge": 0
+    },
+    {
+      "traces": 4800,
+      "ge": 0
+    },
+    {
+      "traces": 4900,
+      "ge": 0
+    },
+    {
+      "traces": 5000,
+      "ge": 0
+    },
+    {
+      "traces": 5100,
+      "ge": 0
+    },
+    {
+      "traces": 5200,
+      "ge": 0
+    },
+    {
+      "traces": 5300,
+      "ge": 0
+    },
+    {
+      "traces": 5400,
+      "ge": 0
+    },
+    {
+      "traces": 5500,
+      "ge": 0
+    },
+    {
+      "traces": 5600,
+      "ge": 0
+    },
+    {
+      "traces": 5700,
+      "ge": 0
+    },
+    {
+      "traces": 5800,
+      "ge": 0
+    },
+    {
+      "traces": 5900,
+      "ge": 0
+    },
+    {
+      "traces": 6000,
+      "ge": 0
+    },
+    {
+      "traces": 6100,
+      "ge": 0
+    },
+    {
+      "traces": 6200,
+      "ge": 0
+    },
+    {
+      "traces": 6300,
+      "ge": 0
+    },
+    {
+      "traces": 6400,
+      "ge": 0
+    },
+    {
+      "traces": 6500,
+      "ge": 0
+    },
+    {
+      "traces": 6600,
+      "ge": 0
+    },
+    {
+      "traces": 6700,
+      "ge": 0
+    },
+    {
+      "traces": 6800,
+      "ge": 0
+    },
+    {
+      "traces": 6900,
+      "ge": 0
+    },
+    {
+      "traces": 7000,
+      "ge": 0
+    },
+    {
+      "traces": 7100,
+      "ge": 0
+    },
+    {
+      "traces": 7200,
+      "ge": 0
+    },
+    {
+      "traces": 7300,
+      "ge": 0
+    },
+    {
+      "traces": 7400,
+      "ge": 0
+    },
+    {
+      "traces": 7500,
+      "ge": 0
+    },
+    {
+      "traces": 7600,
+      "ge": 0
+    },
+    {
+      "traces": 7700,
+      "ge": 0
+    },
+    {
+      "traces": 7800,
+      "ge": 0
+    },
+    {
+      "traces": 7900,
+      "ge": 0
+    },
+    {
+      "traces": 8000,
+      "ge": 0
+    },
+    {
+      "traces": 8100,
+      "ge": 0
+    },
+    {
+      "traces": 8200,
+      "ge": 0
+    },
+    {
+      "traces": 8300,
+      "ge": 0
+    },
+    {
+      "traces": 8400,
+      "ge": 0
+    },
+    {
+      "traces": 8500,
+      "ge": 0
+    },
+    {
+      "traces": 8600,
+      "ge": 0
+    },
+    {
+      "traces": 8700,
+      "ge": 0
+    },
+    {
+      "traces": 8800,
+      "ge": 0
+    },
+    {
+      "traces": 8900,
+      "ge": 0
+    },
+    {
+      "traces": 9000,
+      "ge": 0
+    },
+    {
+      "traces": 9100,
+      "ge": 0
+    },
+    {
+      "traces": 9200,
+      "ge": 0
+    },
+    {
+      "traces": 9300,
+      "ge": 0
+    },
+    {
+      "traces": 9400,
+      "ge": 0
+    },
+    {
+      "traces": 9500,
+      "ge": 0
+    },
+    {
+      "traces": 9600,
+      "ge": 0
+    },
+    {
+      "traces": 9700,
+      "ge": 0
+    },
+    {
+      "traces": 9800,
+      "ge": 0
+    },
+    {
+      "traces": 9900,
+      "ge": 0
+    },
+    {
+      "traces": 10000,
+      "ge": 0
+    }
+  ]
+}

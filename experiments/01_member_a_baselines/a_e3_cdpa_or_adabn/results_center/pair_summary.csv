@@ -1,0 +1,9 @@
+shift,method,run,seed,ntge_first,ntge_stable,ge_at_1000,ge_at_2000,ge_at_5000,ge_at_10000,min_ge,final_ge,n_zero_points,transient_only,sr_at_1000,sr_at_10000,n_attack_at_ge1,n_total_at_ge1,n_attack_at_stable_ge0,n_total_at_stable_ge0,attack_accuracy,mean_max_softmax,mean_entropy_nats,train_seconds,sec_per_epoch_mean,oracle_class_labels,beta
+desync50,center_cmmd,cdpa_center_desync50_s43,43,5500,5500,34,22,6,0,0,0,46,False,0,1,5500,50500,5500,50500,0.0039,0.721696,0.851358,1122.613433122635,14.968179108301799,True,0.05
+desync50,center_cmmd,cdpa_center_desync50_s44,44,3500,3700,29,9,0,0,0,0,65,False,0,1,3500,48500,3700,48700,0.0043,0.725048,0.852567,1866.5913727283478,24.887884969711305,True,0.05
+desync50,center_cmmd,cdpa_center_desync50_s45,45,2500,4600,5,18,0,0,0,0,66,False,0,1,2500,47500,4600,49600,0.0053,0.721151,0.854685,1378.6258172988892,18.38167756398519,True,0.05
+desync50,center_cmmd,cdpa_center_desync50_s46,46,2300,2800,7,4,0,0,0,0,76,False,0,1,2300,47300,2800,47800,0.0054,0.720365,0.860861,1316.4221386909485,17.55229518254598,True,0.05
+desync100,center_cmmd,cdpa_center_desync100_s43,43,800,,1,23,3,1,0,1,1,True,0,0,800,45800,,,0.0047,0.738913,0.785684,1955.572738647461,26.074303181966147,True,0.05
+desync100,center_cmmd,cdpa_center_desync100_s44,44,3200,3200,12,6,0,0,0,0,69,False,0,1,3200,48200,3200,48200,0.0048,0.748747,0.761745,1917.7083718776703,25.569444958368937,True,0.05
+desync100,center_cmmd,cdpa_center_desync100_s45,45,700,,0,0,0,2,0,2,32,True,1,0,700,45700,,,0.0051,0.739444,0.790566,1290.1896369457245,17.20252849260966,True,0.05
+desync100,center_cmmd,cdpa_center_desync100_s46,46,,,9,32,4,12,2,12,0,False,0,0,,,,,0.0049,0.738047,0.794634,1306.1605880260468,17.415474507013958,True,0.05

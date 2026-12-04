@@ -1,0 +1,95 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "shifts": [
+    "desync50",
+    "desync100"
+  ],
+  "summary": {
+    "desync50": {
+      "center_cmmd_oracle": {
+        "n": 5,
+        "ntge_first_mean": 3580.0,
+        "ntge_first_sd": 1300.769003320728,
+        "ntge_stable_mean": 4320.0,
+        "ntge_stable_sd": 1075.6393447619885,
+        "stable_rate": "5/5",
+        "ge10_mean": 0.0,
+        "ge10_sd": 0.0,
+        "acc": 0.00468,
+        "sec": 27.33332862599691
+      },
+      "cdpa_mmd_base": {
+        "n": 5,
+        "ntge_first_mean": 5040.0,
+        "ntge_first_sd": 1293.4450123604017,
+        "ntge_stable_mean": 5720.0,
+        "ntge_stable_sd": 1351.6656391282572,
+        "stable_rate": "5/5",
+        "ge10_mean": 0.0,
+        "ge10_sd": 0.0,
+        "acc": 0.004520000000000001,
+        "sec": 18.386846858342487
+      }
+    },
+    "desync100": {
+      "center_cmmd_oracle": {
+        "n": 5,
+        "ntge_first_mean": 3000.0,
+        "ntge_first_sd": 4076.1501444377636,
+        "ntge_stable_mean": 8080.0,
+        "ntge_stable_sd": 2985.2973051272465,
+        "stable_rate": "2/5",
+        "ge10_mean": 3.0,
+        "ge10_sd": 5.0990195135927845,
+        "acc": 0.00482,
+        "sec": 25.498822602589925
+      },
+      "cdpa_mmd_base": {
+        "n": 5,
+        "ntge_first_mean": 4400.0,
+        "ntge_first_sd": 5117.128100800292,
+        "ntge_stable_mean": 9540.0,
+        "ntge_stable_sd": 1028.5912696499033,
+        "stable_rate": "1/5",
+        "ge10_mean": 18.6,
+        "ge10_sd": 22.700220263248546,
+        "acc": 0.004059999999999999,
+        "sec": 17.66043814023336
+      }
+    }
+  },
+  "paired": {
+    "desync50": {
+      "n": 5,
+      "diff_mean": -1400.0,
+      "diff_sd": 1157.5836902790224,
+      "t": -2.704335932501895,
+      "diff_first_mean": -1460.0,
+      "diff_first_sd": 1262.1410380777577,
+      "wins": {
+        "win": 4,
+        "tie": 1,
+        "lose": 0
+      }
+    },
+    "desync100": {
+      "n": 5,
+      "diff_mean": -1460.0,
+      "diff_sd": 2992.9918142220167,
+      "t": -1.0907678502950708,
+      "diff_first_mean": -1400.0,
+      "diff_first_sd": 3019.9337741083,
+      "wins": {
+        "win": 2,
+        "tie": 3,
+        "lose": 0
+      }
+    }
+  }
+}

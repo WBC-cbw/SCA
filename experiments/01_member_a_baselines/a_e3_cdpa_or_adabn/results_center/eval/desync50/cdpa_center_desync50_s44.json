@@ -18,7 +18,7 @@
   "n_adapt": 45000,
   "adapt_included_in_n_total": true,
   "shift": "desync50",
-  "method": "cdpa_center",
+  "method": "center_cmmd",
   "run": "cdpa_center_desync50_s44",
   "seed": 44,
   "dataset": "D:/sca_project/ASCAD_data/ASCAD_desync50.h5",
