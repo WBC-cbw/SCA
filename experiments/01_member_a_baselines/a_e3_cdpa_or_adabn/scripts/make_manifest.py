@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parents[1]
 REPO = HERE.parents[2]
 MODELS = REPO / "outputs/models/a_e3"
 MODELS_CENTER = REPO / "outputs/models/a_e3_center"
+MODELS_GATED = REPO / "outputs/models/a_e3_gated"
 B1_MANIFEST = REPO / "experiments/02_member_b_method/b_e1_architecture_same_domain/manifests/manifest.json"
 DATASETS = {
     "fixed": Path("D:/sca_project/ASCAD_data/ASCAD.h5"),
@@ -47,7 +48,7 @@ def iter_files(root):
             continue
         rel = p.relative_to(root).as_posix()
         parts = p.relative_to(root).parts
-        if rel.startswith("manifests/") or any(part in SKIP_DIRS for part in parts):
+        if rel.startswith("manifests/") or any(part in SKIP_DIRS or part.startswith("matplotlib-") for part in parts):
             continue
         yield rel, p
 
@@ -57,7 +58,8 @@ def main():
              for rel, p in iter_files(HERE)]
 
     archived = []
-    for root, family in [(MODELS, "main"), (MODELS_CENTER, "center_cmmd_pilot")]:
+    for root, family in [(MODELS, "main"), (MODELS_CENTER, "center_cmmd_pilot"),
+                         (MODELS_GATED, "gated_center_cmmd_pilot")]:
         if not root.exists():
             continue
         for run_dir in sorted(p for p in root.iterdir() if p.is_dir()):
@@ -113,6 +115,16 @@ def main():
             "--shift {desync50,desync100} --seed 42 --center --oracle-class-labels (x2 via scripts/run_center_queue.bat)",
             "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/evaluate_center.py",
             "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/plot_center_cmmd.py",
+            "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/diag_gate.py "
+            "--shift {desync50,desync100}  (gate feasibility diagnosis, no training)",
+            "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa_gated.py "
+            "--shift desync50 --seed 42 --epochs 75 --assign hard --tau-gate 0.9 (pseudo-label + consistency gate)",
+            "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa_gated.py "
+            "--shift desync50 --seed 42 --epochs 75 --oracle (oracle-label control)",
+            "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa_gated.py "
+            "--shift desync50 --seed 42 --epochs 75 --gate-shift 10 --tau-gate 0.3 (wide-gate control)",
+            "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/evaluate_gated.py",
+            "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/plot_gated.py",
             "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/make_manifest.py",
         ],
         "hardware": {"gpu": gpu, "os": platform.platform()},
@@ -160,6 +172,11 @@ def main():
             "baselines": "Source Only / DANN / CDAN 的预测直接复用 B-E2 与 A-E2，未在本实验重训；"
                          "评估脚本只读这些预测，因此四方法在同一 GE 实现下可比",
             "diagnostics": "诊断 run 的预测与 history 保留在 results/<run>/ 下，不计入主表",
+            "gated_center_cmmd": "8.1.15 的 Gated Center-CMMD pilot（1 seed，desync50 三个 run："
+                                 "pseudo+gate / oracle+gate / ±10 宽门控）：results_gated/ 下产物、"
+                                 "outputs/models/a_e3_gated/ 下 checkpoint；desync100 的同类 run 在 epoch 11 "
+                                 "被中止，只保留 history 与日志、没有 predictions，图与表中标为 not run；"
+                                 "该 pilot 的结论是「方法层不成立」，因此不作为候选主方法",
             "center_cmmd": "8.1.14 的 Center-CMMD pilot（1 seed x 2 偏移，oracle 类标签）："
                            "results_center/ 下产物、outputs/models/a_e3_center/ 下 checkpoint；"
                            "只因 8.1.14 的机制消融而存在，不与主表 6 run 混算；P-CMMD oracle 的 3 seed "

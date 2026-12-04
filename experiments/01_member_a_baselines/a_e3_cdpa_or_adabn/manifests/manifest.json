@@ -2,8 +2,8 @@
   "experiment_id": "A-E3",
   "experiment_name": "CDPA-MMD \u9886\u57df\u5f3a\u57fa\u7ebf\uff1aASCAD fixed -> desync50/desync100",
   "owner": "WBC-cbw",
-  "created_utc": "2026-12-04T11:31:03+00:00",
-  "git_commit": "e36f3eddf06cb18d453c5f6428dc47ce1155bb38",
+  "created_utc": "2026-12-04T14:36:04+00:00",
+  "git_commit": "07f231426192a5c7ce9741079419f20414d9b67a",
   "git_branch": "main",
   "run_commands": [
     "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa.py --shift desync50 --seed 42  (x6 via scripts/run_cdpa_queue.bat)",
@@ -13,6 +13,12 @@
     "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa_center.py --shift {desync50,desync100} --seed 42 --center --oracle-class-labels (x2 via scripts/run_center_queue.bat)",
     "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/evaluate_center.py",
     "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/plot_center_cmmd.py",
+    "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/diag_gate.py --shift {desync50,desync100}  (gate feasibility diagnosis, no training)",
+    "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa_gated.py --shift desync50 --seed 42 --epochs 75 --assign hard --tau-gate 0.9 (pseudo-label + consistency gate)",
+    "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa_gated.py --shift desync50 --seed 42 --epochs 75 --oracle (oracle-label control)",
+    "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa_gated.py --shift desync50 --seed 42 --epochs 75 --gate-shift 10 --tau-gate 0.3 (wide-gate control)",
+    "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/evaluate_gated.py",
+    "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/plot_gated.py",
     "python experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/make_manifest.py"
   ],
   "hardware": {
@@ -646,6 +652,34 @@
       "path": "outputs/models/a_e3_center/cdpa_center_desync50_s42_smoke2/ckpt.pt",
       "bytes": 533233777,
       "sha256": "80cf8e5c8e96b5cf75123573279400fcc958ff95f0f36f35e19299ff302b0e73"
+    },
+    {
+      "run": "cdpa_gated_hard_desync100_s42",
+      "family": "gated_center_cmmd_pilot",
+      "path": "outputs/models/a_e3_gated/cdpa_gated_hard_desync100_s42/ckpt.pt",
+      "bytes": 533235057,
+      "sha256": "1624433f2565ace0e33f42aa9c5a6f3c3292a24d10f82f3226a2bf228d099b73"
+    },
+    {
+      "run": "cdpa_gated_hard_desync50_s42",
+      "family": "gated_center_cmmd_pilot",
+      "path": "outputs/models/a_e3_gated/cdpa_gated_hard_desync50_s42/ckpt.pt",
+      "bytes": 533243249,
+      "sha256": "53c74754726e89c52d276731b558cd51a05fa1c3cbef7f953c75ea9bcbc7a562"
+    },
+    {
+      "run": "cdpa_gated_hard_desync50_s42_gsh10t30",
+      "family": "gated_center_cmmd_pilot",
+      "path": "outputs/models/a_e3_gated/cdpa_gated_hard_desync50_s42_gsh10t30/ckpt.pt",
+      "bytes": 533243377,
+      "sha256": "7b990ad877a28ec6fb002f296e8bdee039aaa8e1df6d94bc419b5cf83cbcf51d"
+    },
+    {
+      "run": "cdpa_gated_hard_desync50_s42_oracle",
+      "family": "gated_center_cmmd_pilot",
+      "path": "outputs/models/a_e3_gated/cdpa_gated_hard_desync50_s42_oracle/ckpt.pt",
+      "bytes": 533243377,
+      "sha256": "d08a5d1560dfd266a97d5d028a6838629b36a5407b54d9d58da398edd1da9c1d"
     }
   ],
   "reused_checkpoints": [
@@ -908,6 +942,46 @@
       "sha256": "833b3a2f2d54669b150eb83db1718ae0c60a1dcfdf01dcd0a488d464e4f11d10"
     },
     {
+      "path": "figures/gated_diag.pdf",
+      "bytes": 14120,
+      "sha256": "5aad8f0b155b41997f45e3b0a097be7260db3a497059608ed2f6a9d2d04b4480"
+    },
+    {
+      "path": "figures/gated_diag.png",
+      "bytes": 81453,
+      "sha256": "4dd936da68c372a6d3e98b910593e3ef15df79964b37254d8ee8cfdcb8eba519"
+    },
+    {
+      "path": "figures/gated_ge_desync50.pdf",
+      "bytes": 18049,
+      "sha256": "73ac662a46e097a2978146f029cad31d355ae2942856291be296f0bfff8fde64"
+    },
+    {
+      "path": "figures/gated_ge_desync50.png",
+      "bytes": 90931,
+      "sha256": "8b1cf0b3e0ae264032848ae0c0ab955546b1c7718c7035f3f3f06017f8eabe13"
+    },
+    {
+      "path": "figures/gated_ge_desync50_log.pdf",
+      "bytes": 18197,
+      "sha256": "27183bac57b489e8a2f9d7f5784821d58d590f2ff6533c179d8c5e4a1b22ee02"
+    },
+    {
+      "path": "figures/gated_ge_desync50_log.png",
+      "bytes": 132708,
+      "sha256": "04a87353d9878e81df7165b369482353ce817a69b69deea821d84e358125eb8f"
+    },
+    {
+      "path": "figures/gated_ntge.pdf",
+      "bytes": 15894,
+      "sha256": "bf27397c8d5f358f973dcd99c22ed15221bcfbd85b6f328e660ff6db5dbae8cb"
+    },
+    {
+      "path": "figures/gated_ntge.png",
+      "bytes": 62026,
+      "sha256": "a60241935828346586d1916ccbc28d20f4921da8416941c900255e0b4b07f029"
+    },
+    {
       "path": "logs/cdpa_desync100_s42.log",
       "bytes": 9701,
       "sha256": "9ba6a01537e631fdeab5abeef8e24f985dccdcadc1b90c97c0fa252631de81f8"
@@ -984,13 +1058,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 35650,
-      "sha256": "cf828a671b7f31d005cf79645ea7c55207f7485173fe4ea325fe1f083094e375"
+      "bytes": 53770,
+      "sha256": "8e7d1f4695e27cafb3c2439375813d421d02987ebf79c7d20d96d5fa3d63deed"
     },
     {
       "path": "reports/a_e3_report.md",
-      "bytes": 36130,
-      "sha256": "fa1b51478a0ef48497a921ef74a0dba75ef31e21281fe96577b44e69bebcc2f5"
+      "bytes": 53596,
+      "sha256": "cee97edd91c516f4b0f3485b1d9bf27d547a6676588aaa40e4a7b94ef1ac3174"
     },
     {
       "path": "results/cdpa_desync100_s42/grad_probe.json",
@@ -1698,6 +1772,16 @@
       "sha256": "df4fdd43ba325997917d0040c07c98f372b03e7f8824584a314c9b50c03fadfb"
     },
     {
+      "path": "results_center/gate_diag/gate_desync100_cdpa_desync100_s42_base_s42.json",
+      "bytes": 4811,
+      "sha256": "10762bf6a0e02bc8d414537e008d231121e0a4663a0433a289652b45c54f99b6"
+    },
+    {
+      "path": "results_center/gate_diag/gate_desync50_cdpa_desync50_s42_base_s42.json",
+      "bytes": 4841,
+      "sha256": "e4f5810ed12aa92be3119ec970093aaac730fb4e302fe6a0c4d3ea5478840671"
+    },
+    {
       "path": "results_center/pair_summary.csv",
       "bytes": 1736,
       "sha256": "d87dcdbf4a14dfce7d78ff297d65143ce3fcf08dbb8ea249410c1b5468259f61"
@@ -1721,6 +1805,86 @@
       "path": "results_center/table_center_5seed.csv",
       "bytes": 2490,
       "sha256": "f7c35d281c515a6aa1125ade6e1ac936d9340d5c1c7bae049a589a4b3dad5e97"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync100_s42/history.json",
+      "bytes": 4328,
+      "sha256": "196b6157d8b46af93dc1ee6cbc3f36ac418473d94f0a9635d5ea706e2555c5a8"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync100_s42/run_meta.json",
+      "bytes": 1744,
+      "sha256": "0aaf35c8b729c3f8682891b9557f4953cd4992e69ebf436d32a63008b7926450"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42/gate_diag_final.json",
+      "bytes": 250,
+      "sha256": "edfe23ca9ed187afcb24aa45b0a888097da126d02b99ad2c439a6038724b8ff3"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42/history.json",
+      "bytes": 25990,
+      "sha256": "d3be9701556d4bd36d8159beb4a96ee81a51d85d462a3b8c239823fd28ed114a"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42/predictions_attack.npy",
+      "bytes": 10240128,
+      "sha256": "95d816e22357a7b8602f6c869247fb03f8d2c11953453973054ae9f0c3758f3a"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42/run_meta.json",
+      "bytes": 2657,
+      "sha256": "1f8ea1de02fd5150e1b85de835e9a02655ae0cb24d47face1ecd164ac6d660d0"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42_gsh10t30/gate_diag_final.json",
+      "bytes": 251,
+      "sha256": "2bf8ecc5ff5672756704fdd6105e8a955658ed80b169e424b03af15c9c649817"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42_gsh10t30/history.json",
+      "bytes": 27020,
+      "sha256": "df6de2bba55cdf3f4225b1a7cc05e35c877044522825bca423e0bd9e96af5d1b"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42_gsh10t30/predictions_attack.npy",
+      "bytes": 10240128,
+      "sha256": "3a7b97349070b155ac8d0241ac593eac39d540b69901f2653e4cd19842e88db4"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42_gsh10t30/run_meta.json",
+      "bytes": 2727,
+      "sha256": "53aa985ffefa5c03a3991e5ca125b13d2c7b176b0ed69dc49a39b82988bda007"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42_oracle/gate_diag_final.json",
+      "bytes": 247,
+      "sha256": "47aafeb210958131f8c09e0748236d6cac07d3662bdd6ea5d2718e674ad82356"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42_oracle/history.json",
+      "bytes": 23752,
+      "sha256": "eae2ed8f6fa84263f2b781e6515bfde1897a67f60231dfe217c30a96f96ccc15"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42_oracle/predictions_attack.npy",
+      "bytes": 10240128,
+      "sha256": "8708a0e9529f25bd2ae6d6084d252e6d3becea6b505e5dc18bb0cb02e1de8290"
+    },
+    {
+      "path": "results_gated/cdpa_gated_hard_desync50_s42_oracle/run_meta.json",
+      "bytes": 2698,
+      "sha256": "d132136a9b0d8043f194cfbb6f198f92891089ab8a33156c1e4a6f64bd1c0097"
+    },
+    {
+      "path": "results_gated/eval/summary.csv",
+      "bytes": 760,
+      "sha256": "76603141693f5b88e4f59496d5b72d457f3d410c572be359daaedf1701e72921"
+    },
+    {
+      "path": "results_gated/eval/summary.json",
+      "bytes": 2055,
+      "sha256": "71ef205510e97b7e829d21e2557e759cd5bdafafbf098a8062f7453a4b1d434d"
     },
     {
       "path": "scripts/_diag.py",
@@ -1758,6 +1922,11 @@
       "sha256": "5a7861b1a6af6a5856cc90a00be3d0829c7dd48a6bef5450f3ad86be17c71521"
     },
     {
+      "path": "scripts/diag_gate.py",
+      "bytes": 7241,
+      "sha256": "306c6f67e353f6e9bc8cf431408ded6c8c3cb07b06d3f1be9a7adc45dd6af67e"
+    },
+    {
       "path": "scripts/eval_pair_5seed.py",
       "bytes": 5224,
       "sha256": "b89016686cce80c7a811567252d726d86386a119548f81494a3317226a053c51"
@@ -1773,6 +1942,11 @@
       "sha256": "7f6ca68062a0d282bb0a9201711547796ab36575ccf020be2c75c4e46e9a3d04"
     },
     {
+      "path": "scripts/evaluate_gated.py",
+      "bytes": 5815,
+      "sha256": "23d72b6977a5d174220075fccd5582207ec4b9cfa7bb1e26a75bdb75436c0c82"
+    },
+    {
       "path": "scripts/finalize_after_queue.bat",
       "bytes": 636,
       "sha256": "1e907a623332c59055b757be12f969b76c7a5020ef92198322a3db6f5d0111b8"
@@ -1783,14 +1957,44 @@
       "sha256": "855d23d4118d0b3ededf0541d5447b2de5d6d750e426c40a9d6f7b66cd400c70"
     },
     {
+      "path": "scripts/logs/gated_d100_s42.log",
+      "bytes": 2674,
+      "sha256": "f0588be6fa73334c78c76083ab294cab7fd73e55a73e7f352a932ba88a5820d5"
+    },
+    {
+      "path": "scripts/logs/gated_d50_gsh10t30.log",
+      "bytes": 18114,
+      "sha256": "c45b1109d048d696edb7072f8844ab69181d56b61a5a2de83491cd4d95aa18c5"
+    },
+    {
+      "path": "scripts/logs/gated_d50_oracle.log",
+      "bytes": 17445,
+      "sha256": "46d45903f08604e99ba95a42e666c0567e4ac4cb5b33abf200496a10a7bb3e52"
+    },
+    {
+      "path": "scripts/logs/gated_d50_s42.log",
+      "bytes": 17931,
+      "sha256": "f5436cf13e8a15f1d84fa9f59a70e8d71bb0a73be625da010df079cf9cc2c6e5"
+    },
+    {
+      "path": "scripts/logs/GATED_PILOT_DONE.txt",
+      "bytes": 7,
+      "sha256": "9a2899e09ebcfa7316aecd9b9eec07e81a5f6b4a1f5c743d8ef1c4ff692ccdbe"
+    },
+    {
+      "path": "scripts/logs/GATED_ROUND2_DONE.txt",
+      "bytes": 7,
+      "sha256": "9a2899e09ebcfa7316aecd9b9eec07e81a5f6b4a1f5c743d8ef1c4ff692ccdbe"
+    },
+    {
       "path": "scripts/make_manifest.py",
-      "bytes": 9111,
-      "sha256": "8a0461fe33892d56dc5551f04526c7a89c1a3d05b1001dd5c7f127386a00d481"
+      "bytes": 10837,
+      "sha256": "ead3c55ed0a41f1e7785aaa2fed0bf3c43e6809bd32129683f1faf3b6f433e21"
     },
     {
       "path": "scripts/make_report.py",
-      "bytes": 1559,
-      "sha256": "a1d04e032f31fb1018e19983f4fcf5bba2ed0c0256b576fb6ddc6e1dff4f5a14"
+      "bytes": 1713,
+      "sha256": "48b1471b9ba304e3a7c2b23385f90c888645f5ee18f63507ae5b79a8ee8cfa73"
     },
     {
       "path": "scripts/plot_a_e3.py",
@@ -1818,6 +2022,11 @@
       "sha256": "9293bef67d31c201c5215c45a9ad6e4c0b35c3e85c5c83c8ca050c493a095f6a"
     },
     {
+      "path": "scripts/plot_gated.py",
+      "bytes": 8631,
+      "sha256": "4576a5ccb8870ea410ff0724a0b2ef03208e5b6ebd9f271bc69005a8113c9dc5"
+    },
+    {
       "path": "scripts/run_cdpa_queue.bat",
       "bytes": 1731,
       "sha256": "1b33db3ad5a71e316d697f62acf00b205037e410304c84b20ada3916fcf0ed6e"
@@ -1831,6 +2040,16 @@
       "path": "scripts/run_center_queue.bat",
       "bytes": 1199,
       "sha256": "a565b782a05c64eb1e35c2cc2b9d0212d77cf04b69b89be4823c9494551ffe27"
+    },
+    {
+      "path": "scripts/run_gated_pilot.bat",
+      "bytes": 825,
+      "sha256": "ad1496fcc16e8eade719086238eff73cbed3cd1e72a041eb0c5527b46fe7eb16"
+    },
+    {
+      "path": "scripts/run_gated_round2.bat",
+      "bytes": 1039,
+      "sha256": "07edb58bc2fa942db49d4ae5affa2b1d336f4950df65b574991804f152acec97"
     },
     {
       "path": "scripts/run_pair_5seed.sh",
@@ -1863,17 +2082,23 @@
       "sha256": "aef2c63d6ac82d3e68c415fa9ec9f12fcf95bf3c0630f192cd869fcd73619c89"
     },
     {
+      "path": "scripts/train_cdpa_gated.py",
+      "bytes": 23326,
+      "sha256": "276089de68972e5500349c2927428e7fbff589cbd33492fc4a596c00bbfac45f"
+    },
+    {
       "path": "scripts/watch_then_eval.sh",
       "bytes": 708,
       "sha256": "f7125f2c9bccfc5a3686fc644d20b76c121b1dff8f621d6f931cb3efebd35c7f"
     }
   ],
-  "total_bytes": 136695723,
+  "total_bytes": 168094137,
   "notes": {
     "checkpoints": "ckpt.pt \u5b58\u5728 outputs/models/a_e3/<run>/\uff08\u6bcf 5 epoch \u8986\u76d6\u5199\uff0c\u542b model/optimizer/epoch/history\uff09",
     "predictions": "results/<run>/predictions_attack.npy \u88ab .gitignore \u5ffd\u7565\uff08*.npy\uff09\uff0cmanifest \u4ecd\u8bb0\u5f55\u8def\u5f84\u4e0e\u54c8\u5e0c",
     "baselines": "Source Only / DANN / CDAN \u7684\u9884\u6d4b\u76f4\u63a5\u590d\u7528 B-E2 \u4e0e A-E2\uff0c\u672a\u5728\u672c\u5b9e\u9a8c\u91cd\u8bad\uff1b\u8bc4\u4f30\u811a\u672c\u53ea\u8bfb\u8fd9\u4e9b\u9884\u6d4b\uff0c\u56e0\u6b64\u56db\u65b9\u6cd5\u5728\u540c\u4e00 GE \u5b9e\u73b0\u4e0b\u53ef\u6bd4",
     "diagnostics": "\u8bca\u65ad run \u7684\u9884\u6d4b\u4e0e history \u4fdd\u7559\u5728 results/<run>/ \u4e0b\uff0c\u4e0d\u8ba1\u5165\u4e3b\u8868",
+    "gated_center_cmmd": "8.1.15 \u7684 Gated Center-CMMD pilot\uff081 seed\uff0cdesync50 \u4e09\u4e2a run\uff1apseudo+gate / oracle+gate / \u00b110 \u5bbd\u95e8\u63a7\uff09\uff1aresults_gated/ \u4e0b\u4ea7\u7269\u3001outputs/models/a_e3_gated/ \u4e0b checkpoint\uff1bdesync100 \u7684\u540c\u7c7b run \u5728 epoch 11 \u88ab\u4e2d\u6b62\uff0c\u53ea\u4fdd\u7559 history \u4e0e\u65e5\u5fd7\u3001\u6ca1\u6709 predictions\uff0c\u56fe\u4e0e\u8868\u4e2d\u6807\u4e3a not run\uff1b\u8be5 pilot \u7684\u7ed3\u8bba\u662f\u300c\u65b9\u6cd5\u5c42\u4e0d\u6210\u7acb\u300d\uff0c\u56e0\u6b64\u4e0d\u4f5c\u4e3a\u5019\u9009\u4e3b\u65b9\u6cd5",
     "center_cmmd": "8.1.14 \u7684 Center-CMMD pilot\uff081 seed x 2 \u504f\u79fb\uff0coracle \u7c7b\u6807\u7b7e\uff09\uff1aresults_center/ \u4e0b\u4ea7\u7269\u3001outputs/models/a_e3_center/ \u4e0b checkpoint\uff1b\u53ea\u56e0 8.1.14 \u7684\u673a\u5236\u6d88\u878d\u800c\u5b58\u5728\uff0c\u4e0d\u4e0e\u4e3b\u8868 6 run \u6df7\u7b97\uff1bP-CMMD oracle \u7684 3 seed \u5bf9\u7167\u6570\u636e\u5728 04_server_overnight/results_oracle/summary_overnight.json"
   }
 }

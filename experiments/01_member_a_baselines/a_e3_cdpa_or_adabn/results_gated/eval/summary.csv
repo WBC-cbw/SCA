@@ -1,0 +1,4 @@
+run,shift,seed,ntge_first,ntge_stable,ge_at_1000,ge_at_2000,ge_at_5000,ge_at_10000,min_ge,final_ge,n_zero_points,transient_only,sr_at_1000,sr_at_10000,n_attack_at_ge1,n_total_at_ge1,n_attack_at_stable_ge0,n_total_at_stable_ge0,attack_acc,gate_frac_mean,gated_acc_mean,train_seconds
+cdpa_gated_hard_desync50_s42,desync50,42,1300,2600,6,1,0,0,0,0,77,False,0,1,1300,46300,2600,47600,0.005,0.0025028148148148145,0.0385919140144636,2942.378817796707
+cdpa_gated_hard_desync50_s42_gsh10t30,desync50,42,1400,4500,4,4,0,0,0,0,63,False,0,1,1400,46400,4500,49500,0.0056,0.17176088888888888,0.058471935095241366,3412.548654317856
+cdpa_gated_hard_desync50_s42_oracle,desync50,42,2600,2600,9,1,0,0,0,0,75,False,0,1,2600,47600,2600,47600,0.0053,1.0,1.0,3495.399964094162
