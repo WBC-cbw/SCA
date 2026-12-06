@@ -1,0 +1,13 @@
+shift,pair,seed,a,b,delta,winner
+desync50,S=200 vs S=100,42,200,1200,-1000,S=200
+desync50,S=200 vs S=100,43,500,2100,-1600,S=200
+desync50,S=200 vs S=100,44,1200,2500,-1300,S=200
+desync50,S=200 vs curriculum,42,200,400,-200,S=200
+desync50,S=200 vs curriculum,43,500,400,100,curriculum
+desync50,S=200 vs curriculum,44,1200,2400,-1200,S=200
+desync100,S=200 vs S=100,42,600,400,200,S=100
+desync100,S=200 vs S=100,43,500,1100,-600,S=200
+desync100,S=200 vs S=100,44,2200,2500,-300,S=200
+desync100,S=200 vs curriculum,42,600,200,400,curriculum
+desync100,S=200 vs curriculum,43,500,400,100,curriculum
+desync100,S=200 vs curriculum,44,2200,1800,400,curriculum

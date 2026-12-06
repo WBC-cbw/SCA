@@ -1,0 +1,109 @@
+{
+ "experiment": "05_adaptive_augmentation / a_sensitivity_auto_s",
+ "title": "自适应增广强度估计：源域平移敏感度曲线驱动的 S 选择",
+ "date": "2026-12-06",
+ "rule_discipline": "估计规则在看到任何 S=200 训练结果之前确定并写入本文件；训练开始后不再修改规则。若规则失效，只允许一次单变量迭代，且两条规则的全部结果都要报告。",
+ "inputs": {
+  "source_val": "ASCAD.h5 Profiling_traces[45000:50000]（与 E0/B-E1 的 source_val 完全一致，不含 target 数据）",
+  "checkpoints": "outputs/models/b_e1/cnn_s{42,43,44}/ckpt.pt（B-E1 同域 Source Only，官方 CNN，75 epochs）",
+  "shift_grid": [
+   0,
+   5,
+   10,
+   25,
+   50,
+   75,
+   100,
+   150,
+   200,
+   250
+  ],
+  "directions": [
+   "+1（右移，前端补零）",
+   "-1（左移，后端补零）"
+  ]
+ },
+ "rules": {
+  "R1_acc_half": {
+   "definition": "S_est = 2 * min{s : mean_acc(s) <= 0.5 * mean_acc(0)}",
+   "status": "unidentifiable",
+   "evidence": "mean_acc(0)=0.587%，阈值 0.293%；整条曲线在 s=250 仍为 0.407%，逐点噪声（seed 间 0.32–0.42%）大于阈值。规则在 source_val 上不可辨识，不产生 S_est。"
+  },
+  "R2_ce_peak_x2": {
+   "definition": "S_est = 2 * argmax_s mean_ce(s)，mean over 3 seeds x 2 directions",
+   "status": "adopted",
+   "evidence": "CE 均值在 s=100 达峰 47.86（s=50 30.62、s=150 38.18、s=250 26.93），S_est=200。",
+   "rationale": "CE 峰值是模型对平移最不确定的尺度；乘 2 为覆盖真实偏移的安全系数（任务规定的同构规则）。"
+  },
+  "R2b_rank_sat_x2": {
+   "definition": "S_est = 2 * min{s : mean_rank(s) >= rank(0) + 0.95*(128.5 - rank(0))}",
+   "status": "sensitivity-check-only",
+   "evidence": "rank(0)=113.45，目标 127.75，s*=50（128.30），S_est=100。该档已有 5 seed 结果（8.1.16），不重复训练，仅作为规则敏感性下界。"
+  }
+ },
+ "chosen_rule": "R2_ce_peak_x2",
+ "S_est": 200,
+ "training": {
+  "script": "experiments/01_member_a_baselines/a_e3_cdpa_or_adabn/scripts/train_cdpa.py",
+  "recipe": "CDPA-MMD + shift augmentation，S=200，warmup=15，frac=1.0，mode=zero；其余与 A-E3/P345 完全一致（RMSprop 1e-5、batch 200、75 epochs、lambda_mmd=0.1、B-E1 同 seed 初始化）",
+  "runs": [
+   {
+    "shift": "desync50",
+    "seed": 42,
+    "run": "cdpa_desync50_s42_augS200"
+   },
+   {
+    "shift": "desync50",
+    "seed": 43,
+    "run": "cdpa_desync50_s43_augS200"
+   },
+   {
+    "shift": "desync50",
+    "seed": 44,
+    "run": "cdpa_desync50_s44_augS200"
+   },
+   {
+    "shift": "desync100",
+    "seed": 42,
+    "run": "cdpa_desync100_s42_augS200"
+   },
+   {
+    "shift": "desync100",
+    "seed": 43,
+    "run": "cdpa_desync100_s43_augS200"
+   },
+   {
+    "shift": "desync100",
+    "seed": 44,
+    "run": "cdpa_desync100_s44_augS200"
+   }
+  ],
+  "out_root": "experiments/05_adaptive_augmentation/a_sensitivity_auto_s/results",
+  "models_root": "outputs/models/05_adaptive"
+ },
+ "controls": {
+  "S_100_5seed": {
+   "source": "experiments/04_server_overnight/results/p345_5seed.json 的 cdpa_aug",
+   "d50_stable": "1960 ± 737",
+   "d100_stable": "940 ± 929",
+   "seeds": "42–46"
+  },
+  "S_250_1seed": {
+   "source": "P345 S 扫描（seed 42）",
+   "d50_stable": 600,
+   "d100_stable": 200,
+   "note": "单 seed，仅作量级参照"
+  },
+  "curriculum_3seed": {
+   "source": "P345 课程（0→250→退火）",
+   "d50_stable": "1067 ± 1155",
+   "d100_stable": "800 ± 872"
+  }
+ },
+ "acceptance": {
+  "primary": "S_est=200 档位的 stable NTGE 与固定 S=250 / 课程 3 seed 同量级（差异 <1 sd，且不与 S=100 差出 1 sd 以上）",
+  "secondary": "GE@10k 保持 0；10 次轨迹置换后结论不变",
+  "if_fail": "分析敏感度曲线与真实 desync 量级的关系，允许一次规则迭代（仅一条），记录两条规则全部结果"
+ },
+ "status": "rules_fixed_training_pending"
+}

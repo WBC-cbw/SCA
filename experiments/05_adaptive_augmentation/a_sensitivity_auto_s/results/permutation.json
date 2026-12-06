@@ -1,0 +1,132 @@
+{
+  "n_perm": 10,
+  "step": 100,
+  "runs": [
+    {
+      "run": "cdpa_desync50_s42_augS200",
+      "shift": "desync50",
+      "ntge_original": 200,
+      "perm_ntge": [
+        300,
+        400,
+        100,
+        800,
+        300,
+        500,
+        400,
+        500,
+        400,
+        1500
+      ],
+      "perm_mean": 520.0,
+      "perm_std": 388.1580434135903,
+      "perm_min": 100,
+      "perm_max": 1500
+    },
+    {
+      "run": "cdpa_desync50_s43_augS200",
+      "shift": "desync50",
+      "ntge_original": 200,
+      "perm_ntge": [
+        100,
+        400,
+        1600,
+        1200,
+        100,
+        700,
+        200,
+        400,
+        100,
+        300
+      ],
+      "perm_mean": 510.0,
+      "perm_std": 513.0518708885313,
+      "perm_min": 100,
+      "perm_max": 1600
+    },
+    {
+      "run": "cdpa_desync50_s44_augS200",
+      "shift": "desync50",
+      "ntge_original": 200,
+      "perm_ntge": [
+        1300,
+        1900,
+        2000,
+        2400,
+        1000,
+        500,
+        300,
+        600,
+        1100,
+        1000
+      ],
+      "perm_mean": 1210.0,
+      "perm_std": 693.5416353759881,
+      "perm_min": 300,
+      "perm_max": 2400
+    },
+    {
+      "run": "cdpa_desync100_s42_augS200",
+      "shift": "desync100",
+      "ntge_original": 200,
+      "perm_ntge": [
+        400,
+        1200,
+        600,
+        700,
+        100,
+        1000,
+        400,
+        500,
+        100,
+        200
+      ],
+      "perm_mean": 520.0,
+      "perm_std": 367.5746333890726,
+      "perm_min": 100,
+      "perm_max": 1200
+    },
+    {
+      "run": "cdpa_desync100_s43_augS200",
+      "shift": "desync100",
+      "ntge_original": 500,
+      "perm_ntge": [
+        100,
+        400,
+        700,
+        1300,
+        400,
+        300,
+        500,
+        200,
+        400,
+        300
+      ],
+      "perm_mean": 460.0,
+      "perm_std": 337.3096170846271,
+      "perm_min": 100,
+      "perm_max": 1300
+    },
+    {
+      "run": "cdpa_desync100_s44_augS200",
+      "shift": "desync100",
+      "ntge_original": 900,
+      "perm_ntge": [
+        1300,
+        3300,
+        100,
+        700,
+        1000,
+        400,
+        2400,
+        3100,
+        600,
+        1200
+      ],
+      "perm_mean": 1410.0,
+      "perm_std": 1131.812705353673,
+      "perm_min": 100,
+      "perm_max": 3300
+    }
+  ]
+}

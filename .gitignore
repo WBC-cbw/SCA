@@ -59,3 +59,6 @@ __pycache__/
 
 # 批处理变量误展开产生的目录（C-E4 运行期发现）
 %SystemDrive%/
+
+# large summary archives (keep the .md, not the zip)
+outputs/archives/*.zip
