@@ -1,0 +1,17 @@
+label,method,shift,n_seeds,ntge_first,ntge_first_mean,ntge_first_sd,ntge_stable,ntge_stable_mean,ntge_stable_sd,stable_rate,ge10k,sr10k,n_adapt,n_total,train_seconds,verified,source
+Source Only,source_only,desync50,3,10000±0,10000.0,0.0,10000±0,10000.0,0.0,0/3,22.7±11.4,0.00,0,10000,,yes (146-run uniform re-eval),B-E2 (02_member_b_method/b_e2_architecture_shift)
+DANN,dann,desync50,3,9167±1443,9166.7,1443.4,9167±1443,9166.7,1443.4,1/3,4.0±5.3,0.33,45000,54167,1975,yes (146-run uniform re-eval),A-E2 (01_member_a_baselines/a_e2_uda_baselines)
+CDAN,cdan,desync50,3,10000±0,10000.0,0.0,10000±0,10000.0,0.0,0/3,9.3±6.4,0.00,45000,55000,1870,yes (146-run uniform re-eval),A-E2
+CDPA-MMD,cdpa_mmd,desync50,3,5700±624,5700.0,624.5,6333±1443,6333.3,1443.4,3/3,0.0±0.0,1.00,45000,50700,1899,yes (146-run uniform re-eval),A-E3 (01_member_a_baselines/a_e3_cdpa_or_adabn)
+CDAN-SCA full,cdan_sca_full,desync50,3,6000±4716,6000.0,4715.9,7333±4619,7333.3,4618.8,1/3,7.7±10.8,0.33,45000,51000,1814,yes (146-run uniform re-eval),B-E3 (02_member_b_method/b_e3_cdan_sca)
+CDPA-MMD + shift aug,cdpa_aug,desync50,3,633±924,633.3,923.8,1933±666,1933.3,665.8,3/3,0.0±0.0,1.00,45000,45633,1486,yes (146-run uniform re-eval),04_server_overnight/results_aug (predictions fetched to 06/results/server_a5)
+Curriculum 0->250,curriculum,desync50,5,340±279,340.0,279.3,800±894,800.0,894.4,5/5,0.0±0.0,1.00,45000,45340,1200,yes (146-run uniform re-eval),05_adaptive_augmentation/b_curriculum_5seed
+Source Only,source_only,desync100,3,3700±5462,3700.0,5461.7,10000±0,10000.0,0.0,0/3,23.0±10.6,0.00,0,3700,,yes (146-run uniform re-eval),B-E2 (02_member_b_method/b_e2_architecture_shift)
+DANN,dann,desync100,3,8300±2944,8300.0,2944.5,10000±0,10000.0,0.0,0/3,11.0±6.1,0.00,45000,53300,1946,yes (146-run uniform re-eval),A-E2 (01_member_a_baselines/a_e2_uda_baselines)
+CDAN,cdan,desync100,3,6567±5105,6566.7,5105.2,9667±577,9666.7,577.4,1/3,13.7±13.1,0.33,45000,51567,1775,yes (146-run uniform re-eval),A-E2
+CDPA-MMD,cdpa_mmd,desync100,3,3700±5462,3700.0,5461.7,9233±1328,9233.3,1327.9,1/3,4.0±4.6,0.33,45000,48700,1847,yes (146-run uniform re-eval),A-E3 (01_member_a_baselines/a_e3_cdpa_or_adabn)
+CDAN-SCA full,cdan_sca_full,desync100,3,6000±4583,6000.0,4582.6,10000±0,10000.0,0.0,0/3,8.7±5.5,0.00,45000,51000,1886,yes (146-run uniform re-eval),B-E3 (02_member_b_method/b_e3_cdan_sca)
+CDPA-MMD + shift aug,cdpa_aug,desync100,3,1167±1159,1166.7,1159.0,1333±1069,1333.3,1069.3,3/3,0.0±0.0,1.00,45000,46167,879,yes (146-run uniform re-eval),04_server_overnight/results_aug (predictions fetched to 06/results/server_a5)
+Curriculum 0->250,curriculum,desync100,5,320±179,320.0,178.9,560±699,560.0,698.6,5/5,0.0±0.0,1.00,45000,45320,832,yes (146-run uniform re-eval),05_adaptive_augmentation/b_curriculum_5seed
+"P-CMMD (historical, no preds)",p_cmmd,desync50,3,6233±3281,6233.33,3280.75,6633±—,6633.33,,2/3,0.3,—,45000,51233.33,,no (predictions not retained),04_server_overnight/results_aug/table_aug_vs_baselines.csv (historical)
+"P-CMMD (historical, no preds)",p_cmmd,desync100,3,6733±5658,6733.33,5658.03,10000±—,10000.0,,0/3,10.0,—,45000,51733.33,,no (predictions not retained),04_server_overnight/results_aug/table_aug_vs_baselines.csv (historical)

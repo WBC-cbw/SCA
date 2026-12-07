@@ -1,0 +1,731 @@
+{
+ "fig_main_ge_desync50": {
+  "title": "Main GE curves, desync50",
+  "type": "main-ge",
+  "source": "06/results/reeval/curves.json",
+  "x": "attack traces",
+  "y": "GE (rank)",
+  "log": false,
+  "series": [
+   {
+    "method": "Source Only",
+    "runs": [
+     "cnn_s42",
+     "cnn_s43",
+     "cnn_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "DANN",
+    "runs": [
+     "dann_desync50_s42",
+     "dann_desync50_s43",
+     "dann_desync50_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDPA-MMD",
+    "runs": [
+     "cdpa_desync50_s42",
+     "cdpa_desync50_s43",
+     "cdpa_desync50_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDAN-SCA full",
+    "runs": [
+     "cdan_sca_full_desync50_s42",
+     "cdan_sca_full_desync50_s43",
+     "cdan_sca_full_desync50_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDPA-MMD + shift aug",
+    "runs": [
+     "cdpa_desync50_s42_aug100w15",
+     "cdpa_desync50_s43_aug100w15",
+     "cdpa_desync50_s44_aug100w15"
+    ],
+    "n": 3
+   },
+   {
+    "method": "Curriculum 0->250",
+    "runs": [
+     "cdpa_desync50_s42_aug250cur",
+     "cdpa_desync50_s43_aug250cur",
+     "cdpa_desync50_s44_aug250cur",
+     "cdpa_desync50_s45_aug250cur",
+     "cdpa_desync50_s46_aug250cur"
+    ],
+    "n": 5
+   }
+  ],
+  "files": [
+   "fig_main_ge_desync50"
+  ]
+ },
+ "fig_main_ge_desync50_log": {
+  "title": "Main GE curves, desync50",
+  "type": "main-ge",
+  "source": "06/results/reeval/curves.json",
+  "x": "attack traces",
+  "y": "GE (rank)",
+  "log": true,
+  "series": [
+   {
+    "method": "Source Only",
+    "runs": [
+     "cnn_s42",
+     "cnn_s43",
+     "cnn_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "DANN",
+    "runs": [
+     "dann_desync50_s42",
+     "dann_desync50_s43",
+     "dann_desync50_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDPA-MMD",
+    "runs": [
+     "cdpa_desync50_s42",
+     "cdpa_desync50_s43",
+     "cdpa_desync50_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDAN-SCA full",
+    "runs": [
+     "cdan_sca_full_desync50_s42",
+     "cdan_sca_full_desync50_s43",
+     "cdan_sca_full_desync50_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDPA-MMD + shift aug",
+    "runs": [
+     "cdpa_desync50_s42_aug100w15",
+     "cdpa_desync50_s43_aug100w15",
+     "cdpa_desync50_s44_aug100w15"
+    ],
+    "n": 3
+   },
+   {
+    "method": "Curriculum 0->250",
+    "runs": [
+     "cdpa_desync50_s42_aug250cur",
+     "cdpa_desync50_s43_aug250cur",
+     "cdpa_desync50_s44_aug250cur",
+     "cdpa_desync50_s45_aug250cur",
+     "cdpa_desync50_s46_aug250cur"
+    ],
+    "n": 5
+   }
+  ],
+  "files": [
+   "fig_main_ge_desync50_log"
+  ]
+ },
+ "fig_main_ge_desync100": {
+  "title": "Main GE curves, desync100",
+  "type": "main-ge",
+  "source": "06/results/reeval/curves.json",
+  "x": "attack traces",
+  "y": "GE (rank)",
+  "log": false,
+  "series": [
+   {
+    "method": "Source Only",
+    "runs": [
+     "cnn_s42",
+     "cnn_s43",
+     "cnn_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "DANN",
+    "runs": [
+     "dann_desync100_s42",
+     "dann_desync100_s43",
+     "dann_desync100_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDPA-MMD",
+    "runs": [
+     "cdpa_desync100_s42",
+     "cdpa_desync100_s43",
+     "cdpa_desync100_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDAN-SCA full",
+    "runs": [
+     "cdan_sca_full_desync100_s42",
+     "cdan_sca_full_desync100_s43",
+     "cdan_sca_full_desync100_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDPA-MMD + shift aug",
+    "runs": [
+     "cdpa_desync100_s42_aug100w15",
+     "cdpa_desync100_s43_aug100w15",
+     "cdpa_desync100_s44_aug100w15"
+    ],
+    "n": 3
+   },
+   {
+    "method": "Curriculum 0->250",
+    "runs": [
+     "cdpa_desync100_s42_aug250cur",
+     "cdpa_desync100_s43_aug250cur",
+     "cdpa_desync100_s44_aug250cur",
+     "cdpa_desync100_s45_aug250cur",
+     "cdpa_desync100_s46_aug250cur"
+    ],
+    "n": 5
+   }
+  ],
+  "files": [
+   "fig_main_ge_desync100"
+  ]
+ },
+ "fig_main_ge_desync100_log": {
+  "title": "Main GE curves, desync100",
+  "type": "main-ge",
+  "source": "06/results/reeval/curves.json",
+  "x": "attack traces",
+  "y": "GE (rank)",
+  "log": true,
+  "series": [
+   {
+    "method": "Source Only",
+    "runs": [
+     "cnn_s42",
+     "cnn_s43",
+     "cnn_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "DANN",
+    "runs": [
+     "dann_desync100_s42",
+     "dann_desync100_s43",
+     "dann_desync100_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDPA-MMD",
+    "runs": [
+     "cdpa_desync100_s42",
+     "cdpa_desync100_s43",
+     "cdpa_desync100_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDAN-SCA full",
+    "runs": [
+     "cdan_sca_full_desync100_s42",
+     "cdan_sca_full_desync100_s43",
+     "cdan_sca_full_desync100_s44"
+    ],
+    "n": 3
+   },
+   {
+    "method": "CDPA-MMD + shift aug",
+    "runs": [
+     "cdpa_desync100_s42_aug100w15",
+     "cdpa_desync100_s43_aug100w15",
+     "cdpa_desync100_s44_aug100w15"
+    ],
+    "n": 3
+   },
+   {
+    "method": "Curriculum 0->250",
+    "runs": [
+     "cdpa_desync100_s42_aug250cur",
+     "cdpa_desync100_s43_aug250cur",
+     "cdpa_desync100_s44_aug250cur",
+     "cdpa_desync100_s45_aug250cur",
+     "cdpa_desync100_s46_aug250cur"
+    ],
+    "n": 5
+   }
+  ],
+  "files": [
+   "fig_main_ge_desync100_log"
+  ]
+ },
+ "fig_position_sensitivity": {
+  "title": "Shift sensitivity of B-E1 backbones on source validation",
+  "source": "06/results/position_sensitivity.json",
+  "x": "deterministic shift s (samples)",
+  "y": "top-1 accuracy (%) / cross-entropy (nats)",
+  "series": [
+   {
+    "arch": "cnn",
+    "acc_mean": [
+     0.5866666634877522,
+     0.5399999907240272,
+     0.42333333209777874,
+     0.3733333316631615,
+     0.3533333307132125,
+     0.3866666733908156,
+     0.39999999571591616,
+     0.48333333106711507,
+     0.3633333408894638,
+     0.4066666626992325
+    ],
+    "ce_mean": [
+     7.922450065612793,
+     8.50835140546163,
+     11.363834540049234,
+     17.875060240427654,
+     30.58432896931966,
+     38.366067250569664,
+     46.86591402689616,
+     37.76951249440511,
+     33.49750264485677,
+     26.80702018737793
+    ],
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "dirs": [
+     1,
+     -1
+    ]
+   },
+   {
+    "arch": "mlp",
+    "acc_mean": [
+     0.4066666665797432,
+     0.4866666703795393,
+     0.39333333261311054,
+     0.41333333356305957,
+     0.4166666651144624,
+     0.4166666689949731,
+     0.4700000009809931,
+     0.4166666651144624,
+     0.42000000054637593,
+     0.44000000537683565
+    ],
+    "ce_mean": [
+     5.566487471262614,
+     8.047992467880249,
+     9.813771406809488,
+     6.1135397752126055,
+     6.304240624109904,
+     6.812258005142212,
+     7.172716458638509,
+     7.795557816823323,
+     8.087186733881632,
+     8.375765721003214
+    ],
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "dirs": [
+     1,
+     -1
+    ]
+   },
+   {
+    "arch": "resnet1d",
+    "acc_mean": [
+     0.3999999879548947,
+     0.3766666709755858,
+     0.4233333398588002,
+     0.376666667095075,
+     0.4366666660644114,
+     0.3799999986464778,
+     0.4133333374435703,
+     0.40333333890885115,
+     0.3966666719255348,
+     0.3966666719255348
+    ],
+    "ce_mean": [
+     5.549807707468669,
+     5.554009437561035,
+     5.551722288131714,
+     5.553284088770549,
+     5.550446351369222,
+     5.551945130030314,
+     5.548522313435872,
+     5.548256158828735,
+     5.547532161076863,
+     5.546585162480672
+    ],
+    "seeds": [
+     42,
+     43,
+     44
+    ],
+    "dirs": [
+     1,
+     -1
+    ]
+   }
+  ],
+  "files": [
+   "fig_position_sensitivity"
+  ]
+ },
+ "fig_s_sweep": {
+  "title": "Augmentation magnitude vs stable NTGE",
+  "type": "s-sweep",
+  "source": "06/results/reeval/summary.csv",
+  "x": "augmentation magnitude S (samples)",
+  "y": "stable NTGE (tracks, censored at 10k)",
+  "series": [
+   {
+    "shift": "desync50",
+    "S": 50,
+    "n": 3,
+    "values": [
+     900.0,
+     1200.0,
+     2400.0
+    ]
+   },
+   {
+    "shift": "desync50",
+    "S": 100,
+    "n": 3,
+    "values": [
+     1200.0,
+     2100.0,
+     2500.0
+    ]
+   },
+   {
+    "shift": "desync50",
+    "S": 150,
+    "n": 3,
+    "values": [
+     800.0,
+     400.0,
+     1500.0
+    ]
+   },
+   {
+    "shift": "desync50",
+    "S": 200,
+    "n": 3,
+    "values": [
+     200.0,
+     500.0,
+     1200.0
+    ]
+   },
+   {
+    "shift": "desync50",
+    "S": 250,
+    "n": 3,
+    "values": [
+     600.0,
+     600.0,
+     1000.0
+    ]
+   },
+   {
+    "shift": "desync100",
+    "S": 50,
+    "n": 3,
+    "values": [
+     5900.0,
+     2400.0,
+     6300.0
+    ]
+   },
+   {
+    "shift": "desync100",
+    "S": 100,
+    "n": 3,
+    "values": [
+     400.0,
+     1100.0,
+     2500.0
+    ]
+   },
+   {
+    "shift": "desync100",
+    "S": 150,
+    "n": 3,
+    "values": [
+     400.0,
+     400.0,
+     2300.0
+    ]
+   },
+   {
+    "shift": "desync100",
+    "S": 200,
+    "n": 3,
+    "values": [
+     600.0,
+     500.0,
+     2200.0
+    ]
+   },
+   {
+    "shift": "desync100",
+    "S": 250,
+    "n": 3,
+    "values": [
+     200.0,
+     600.0,
+     500.0
+    ]
+   }
+  ],
+  "files": [
+   "fig_s_sweep"
+  ]
+ },
+ "fig_curriculum_paired": {
+  "title": "Curriculum vs fixed S=100 (paired by seed, 5 seeds)",
+  "type": "paired",
+  "source": "06/results/reeval/summary.csv (S=100: c_sweep a8 x3 + a6_seed5 s45/46)",
+  "y": "stable NTGE (tracks, censored at 10k)",
+  "series": [
+   {
+    "shift": "desync50",
+    "seed": 42,
+    "s100": 1200,
+    "curriculum": 400
+   },
+   {
+    "shift": "desync50",
+    "seed": 43,
+    "s100": 2100,
+    "curriculum": 400
+   },
+   {
+    "shift": "desync50",
+    "seed": 44,
+    "s100": 2500,
+    "curriculum": 2400
+   },
+   {
+    "shift": "desync50",
+    "seed": 45,
+    "s100": 2800,
+    "curriculum": 400
+   },
+   {
+    "shift": "desync50",
+    "seed": 46,
+    "s100": 1200,
+    "curriculum": 400
+   },
+   {
+    "shift": "desync100",
+    "seed": 42,
+    "s100": 400,
+    "curriculum": 200
+   },
+   {
+    "shift": "desync100",
+    "seed": 43,
+    "s100": 1100,
+    "curriculum": 400
+   },
+   {
+    "shift": "desync100",
+    "seed": 44,
+    "s100": 2500,
+    "curriculum": 1800
+   },
+   {
+    "shift": "desync100",
+    "seed": 45,
+    "s100": 300,
+    "curriculum": 200
+   },
+   {
+    "shift": "desync100",
+    "seed": 46,
+    "s100": 400,
+    "curriculum": 200
+   }
+  ],
+  "files": [
+   "fig_curriculum_paired"
+  ]
+ },
+ "fig_budget": {
+  "title": "Target adaptation budget vs attack cost",
+  "type": "budget",
+  "source": "06/results/tables_budget.csv (C-E4 + 45k main runs)",
+  "x": "target adaptation traces",
+  "series": [
+   {
+    "method": "CDPA-MMD",
+    "shift": "desync50",
+    "budget": [
+     50,
+     500,
+     5000,
+     45000
+    ],
+    "ntge_stable": [
+     8400.0,
+     7333.3,
+     7533.3,
+     6333.3
+    ],
+    "n_total": [
+     8050.0,
+     5233.0,
+     10167.0,
+     50700.0
+    ]
+   },
+   {
+    "method": "DANN",
+    "shift": "desync50",
+    "budget": [
+     50,
+     500,
+     5000,
+     45000
+    ],
+    "ntge_stable": [
+     10000.0,
+     10000.0,
+     9933.3,
+     9166.7
+    ],
+    "n_total": [
+     10050.0,
+     9533.0,
+     13633.0,
+     54167.0
+    ]
+   },
+   {
+    "method": "CDAN-SCA full",
+    "shift": "desync50",
+    "budget": [
+     50,
+     500,
+     5000,
+     45000
+    ],
+    "ntge_stable": [
+     10000.0,
+     10000.0,
+     9933.3,
+     7333.3
+    ],
+    "n_total": [
+     10050.0,
+     8467.0,
+     12567.0,
+     51000.0
+    ]
+   }
+  ],
+  "files": [
+   "fig_budget"
+  ]
+ },
+ "fig_aug_before_after": {
+  "title": "2x2: shift augmentation x MMD",
+  "type": "ablation",
+  "source": "06/results/aug_2x2_summary.json",
+  "y": "stable NTGE (tracks; censor 10k)",
+  "desync50": {
+   "neither": {
+    "label": "Source Only",
+    "n": 3,
+    "stable_mean": 10000.0,
+    "stable_sd": 0.0,
+    "first_mean": 10000.0,
+    "stable_reached": 0
+   },
+   "mmd_only": {
+    "label": "CDPA-MMD (MMD only)",
+    "n": 3,
+    "stable_mean": 6333.333333333333,
+    "stable_sd": 1443.3756729740644,
+    "first_mean": 5700.0,
+    "stable_reached": 3
+   },
+   "aug_only": {
+    "label": "Aug only (no MMD)",
+    "n": 3,
+    "stable_mean": 3233.3333333333335,
+    "stable_sd": 1550.2687938977979,
+    "first_mean": 2266.6666666666665,
+    "stable_reached": 3
+   },
+   "aug_mmd": {
+    "label": "CDPA-MMD + shift aug",
+    "n": 3,
+    "stable_mean": 1933.3333333333333,
+    "stable_sd": 665.8328118479392,
+    "first_mean": 633.3333333333334,
+    "stable_reached": 3
+   }
+  },
+  "desync100": {
+   "neither": {
+    "label": "Source Only",
+    "n": 3,
+    "stable_mean": 10000.0,
+    "stable_sd": 0.0,
+    "first_mean": 3700.0,
+    "stable_reached": 0
+   },
+   "mmd_only": {
+    "label": "CDPA-MMD (MMD only)",
+    "n": 3,
+    "stable_mean": 9233.333333333334,
+    "stable_sd": 1327.9056191361394,
+    "first_mean": 3700.0,
+    "stable_reached": 1
+   },
+   "aug_only": {
+    "label": "Aug only (no MMD)",
+    "n": 3,
+    "stable_mean": 9966.666666666666,
+    "stable_sd": 57.735026918962575,
+    "first_mean": 6000.0,
+    "stable_reached": 1
+   },
+   "aug_mmd": {
+    "label": "CDPA-MMD + shift aug",
+    "n": 3,
+    "stable_mean": 1333.3333333333333,
+    "stable_sd": 1069.2676621563626,
+    "first_mean": 1166.6666666666667,
+    "stable_reached": 3
+   }
+  }
+ }
+}

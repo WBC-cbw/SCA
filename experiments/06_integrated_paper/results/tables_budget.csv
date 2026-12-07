@@ -1,0 +1,25 @@
+label,method,shift,n_seeds,ntge_first,ntge_first_mean,ntge_first_sd,ntge_stable,ntge_stable_mean,ntge_stable_sd,stable_rate,ge10k,sr10k,n_adapt,n_total,train_seconds,verified,source,budget
+CDPA-MMD,cdpa_b50,desync50,3,8000±3464,8000.0,3464.1,8400±2771,8400.0,2771.3,1/3,2.0±2.0,0.33,50,8050,1949,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),50
+CDPA-MMD,cdpa_b50,desync100,3,3833±5341,3833.3,5340.7,10000±0,10000.0,0.0,0/3,10.3±9.0,0.00,50,3883,1848,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),50
+CDPA-MMD,cdpa_b500,desync50,3,4733±850,4733.3,850.5,7333±2603,7333.3,2602.6,2/3,0.7±1.2,0.67,500,5233,1843,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),500
+CDPA-MMD,cdpa_b500,desync100,3,6733±5658,6733.3,5658.0,10000±0,10000.0,0.0,0/3,14.7±18.6,0.00,500,7233,1906,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),500
+CDPA-MMD,cdpa_b5000,desync50,3,5167±709,5166.7,709.5,7533±2011,7533.3,2010.8,3/3,0.0±0.0,1.00,5000,10167,1774,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),5000
+CDPA-MMD,cdpa_b5000,desync100,3,3733±5431,3733.3,5430.8,9233±1328,9233.3,1327.9,1/3,5.3±4.7,0.33,5000,8733,1848,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),5000
+DANN,dann_b50,desync50,3,10000±0,10000.0,0.0,10000±0,10000.0,0.0,0/3,17.7±9.7,0.00,50,10050,1927,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),50
+DANN,dann_b50,desync100,3,6967±5254,6966.7,5253.9,10000±0,10000.0,0.0,0/3,16.3±18.1,0.00,50,7017,1773,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),50
+DANN,dann_b500,desync50,3,9033±1674,9033.3,1674.3,10000±0,10000.0,0.0,0/3,6.3±3.1,0.00,500,9533,1746,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),500
+DANN,dann_b500,desync100,3,10000±0,10000.0,0.0,10000±0,10000.0,0.0,0/3,23.7±12.6,0.00,500,10500,1784,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),500
+DANN,dann_b5000,desync50,3,8633±2367,8633.3,2367.1,9933±115,9933.3,115.5,1/3,6.7±9.9,0.33,5000,13633,1745,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),5000
+DANN,dann_b5000,desync100,3,3433±5255,3433.3,5254.8,9933±115,9933.3,115.5,1/3,7.3±7.0,0.33,5000,8433,1759,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),5000
+CDAN-SCA full,cdan_sca_b50,desync50,3,10000±0,10000.0,0.0,10000±0,10000.0,0.0,0/3,13.7±11.1,0.00,50,10050,1892,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),50
+CDAN-SCA full,cdan_sca_b50,desync100,3,9333±1155,9333.3,1154.7,9333±1155,9333.3,1154.7,1/3,10.0±10.5,0.33,50,9383,1735,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),50
+CDAN-SCA full,cdan_sca_b500,desync50,3,7967±3522,7966.7,3521.8,10000±0,10000.0,0.0,0/3,6.0±2.6,0.00,500,8467,1754,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),500
+CDAN-SCA full,cdan_sca_b500,desync100,3,7367±3066,7366.7,3066.5,10000±0,10000.0,0.0,0/3,5.3±5.9,0.00,500,7867,1824,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),500
+CDAN-SCA full,cdan_sca_b5000,desync50,3,7567±2676,7566.7,2676.4,9933±115,9933.3,115.5,1/3,1.7±2.1,0.33,5000,12567,1725,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),5000
+CDAN-SCA full,cdan_sca_b5000,desync100,3,6867±5427,6866.7,5427.1,10000±0,10000.0,0.0,0/3,13.0±5.0,0.00,5000,11867,1768,yes (146-run uniform re-eval),C-E4 (03_member_c_robustness/c_e4_target_sample_budget),5000
+CDPA-MMD,cdpa_mmd,desync50,3,5700±624,5700.0,624.5,6333±1443,6333.3,1443.4,3/3,0.0±0.0,1.00,45000,50700,1899,yes (146-run uniform re-eval),full 45k budget (main runs),45000
+CDPA-MMD,cdpa_mmd,desync100,3,3700±5462,3700.0,5461.7,9233±1328,9233.3,1327.9,1/3,4.0±4.6,0.33,45000,48700,1847,yes (146-run uniform re-eval),full 45k budget (main runs),45000
+DANN,dann,desync50,3,9167±1443,9166.7,1443.4,9167±1443,9166.7,1443.4,1/3,4.0±5.3,0.33,45000,54167,1975,yes (146-run uniform re-eval),full 45k budget (main runs),45000
+DANN,dann,desync100,3,8300±2944,8300.0,2944.5,10000±0,10000.0,0.0,0/3,11.0±6.1,0.00,45000,53300,1946,yes (146-run uniform re-eval),full 45k budget (main runs),45000
+CDAN-SCA full,cdan_sca_full,desync50,3,6000±4716,6000.0,4715.9,7333±4619,7333.3,4618.8,1/3,7.7±10.8,0.33,45000,51000,1814,yes (146-run uniform re-eval),full 45k budget (main runs),45000
+CDAN-SCA full,cdan_sca_full,desync100,3,6000±4583,6000.0,4582.6,10000±0,10000.0,0.0,0/3,8.7±5.5,0.00,45000,51000,1886,yes (146-run uniform re-eval),full 45k budget (main runs),45000

@@ -1,0 +1,25 @@
+ntge_first,ntge_stable,ge_at_1000,ge_at_10000,final_ge,shift,cell,label,seed,n_adapt,ntge_stable_censored,ntge_first_censored
+,,109,32,32,desync50,neither,Source Only,42,0,10000.0,10000.0
+,,117,10,10,desync50,neither,Source Only,43,0,10000.0,10000.0
+,,63,26,26,desync50,neither,Source Only,44,0,10000.0,10000.0
+6400,8000,25,0,0,desync50,mmd_only,CDPA-MMD (MMD only),42,45000,8000,6400
+5200,5500,17,0,0,desync50,mmd_only,CDPA-MMD (MMD only),43,45000,5500,5200
+5500,5500,50,0,0,desync50,mmd_only,CDPA-MMD (MMD only),44,45000,5500,5500
+1800,3200,2,0,0,desync50,aug_only,Aug only (no MMD),42,45000,3200,1800
+1300,1700,9,0,0,desync50,aug_only,Aug only (no MMD),43,45000,1700,1300
+3700,4800,11,0,0,desync50,aug_only,Aug only (no MMD),44,45000,4800,3700
+100,1200,0,0,0,desync50,aug_mmd,CDPA-MMD + shift aug,42,45000,1200,100
+100,2100,1,0,0,desync50,aug_mmd,CDPA-MMD + shift aug,43,45000,2100,100
+1700,2500,11,0,0,desync50,aug_mmd,CDPA-MMD + shift aug,44,45000,2500,1700
+800,,0,15,15,desync100,neither,Source Only,42,0,10000.0,800
+300,,5,19,19,desync100,neither,Source Only,43,0,10000.0,300
+,,4,35,35,desync100,neither,Source Only,44,0,10000.0,10000.0
+300,7700,0,0,0,desync100,mmd_only,CDPA-MMD (MMD only),42,45000,7700,300
+800,,0,9,9,desync100,mmd_only,CDPA-MMD (MMD only),43,45000,10000.0,800
+,,38,3,3,desync100,mmd_only,CDPA-MMD (MMD only),44,45000,10000.0,10000.0
+2500,10000,2,0,0,desync100,aug_only,Aug only (no MMD),42,45000,10000,2500
+5600,,55,2,2,desync100,aug_only,Aug only (no MMD),43,45000,10000.0,5600
+9900,9900,41,0,0,desync100,aug_only,Aug only (no MMD),44,45000,9900,9900
+400,400,0,0,0,desync100,aug_mmd,CDPA-MMD + shift aug,42,45000,400,400
+600,1100,1,0,0,desync100,aug_mmd,CDPA-MMD + shift aug,43,45000,1100,600
+2500,2500,11,0,0,desync100,aug_mmd,CDPA-MMD + shift aug,44,45000,2500,2500

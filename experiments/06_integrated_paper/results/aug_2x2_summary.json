@@ -1,0 +1,70 @@
+{
+ "desync50": {
+  "neither": {
+   "label": "Source Only",
+   "n": 3,
+   "stable_mean": 10000.0,
+   "stable_sd": 0.0,
+   "first_mean": 10000.0,
+   "stable_reached": 0
+  },
+  "mmd_only": {
+   "label": "CDPA-MMD (MMD only)",
+   "n": 3,
+   "stable_mean": 6333.333333333333,
+   "stable_sd": 1443.3756729740644,
+   "first_mean": 5700.0,
+   "stable_reached": 3
+  },
+  "aug_only": {
+   "label": "Aug only (no MMD)",
+   "n": 3,
+   "stable_mean": 3233.3333333333335,
+   "stable_sd": 1550.2687938977979,
+   "first_mean": 2266.6666666666665,
+   "stable_reached": 3
+  },
+  "aug_mmd": {
+   "label": "CDPA-MMD + shift aug",
+   "n": 3,
+   "stable_mean": 1933.3333333333333,
+   "stable_sd": 665.8328118479392,
+   "first_mean": 633.3333333333334,
+   "stable_reached": 3
+  }
+ },
+ "desync100": {
+  "neither": {
+   "label": "Source Only",
+   "n": 3,
+   "stable_mean": 10000.0,
+   "stable_sd": 0.0,
+   "first_mean": 3700.0,
+   "stable_reached": 0
+  },
+  "mmd_only": {
+   "label": "CDPA-MMD (MMD only)",
+   "n": 3,
+   "stable_mean": 9233.333333333334,
+   "stable_sd": 1327.9056191361394,
+   "first_mean": 3700.0,
+   "stable_reached": 1
+  },
+  "aug_only": {
+   "label": "Aug only (no MMD)",
+   "n": 3,
+   "stable_mean": 9966.666666666666,
+   "stable_sd": 57.735026918962575,
+   "first_mean": 6000.0,
+   "stable_reached": 1
+  },
+  "aug_mmd": {
+   "label": "CDPA-MMD + shift aug",
+   "n": 3,
+   "stable_mean": 1333.3333333333333,
+   "stable_sd": 1069.2676621563626,
+   "first_mean": 1166.6666666666667,
+   "stable_reached": 3
+  }
+ }
+}
