@@ -1,0 +1,21 @@
+shift,pair,seed,a,b,delta,winner
+desync50,curriculum vs S=100,42,400,1200,-800,curriculum
+desync50,curriculum vs S=100,43,400,2100,-1700,curriculum
+desync50,curriculum vs S=100,44,2400,2500,-100,curriculum
+desync50,curriculum vs S=100,45,400,2800,-2400,curriculum
+desync50,curriculum vs S=100,46,400,1200,-800,curriculum
+desync50,curriculum vs S=0,42,400,8000,-7600,curriculum
+desync50,curriculum vs S=0,43,400,5500,-5100,curriculum
+desync50,curriculum vs S=0,44,2400,5500,-3100,curriculum
+desync50,curriculum vs S=0,45,400,5100,-4700,curriculum
+desync50,curriculum vs S=0,46,400,10000,-9600,curriculum
+desync100,curriculum vs S=100,42,200,400,-200,curriculum
+desync100,curriculum vs S=100,43,400,1100,-700,curriculum
+desync100,curriculum vs S=100,44,1800,2500,-700,curriculum
+desync100,curriculum vs S=100,45,200,300,-100,curriculum
+desync100,curriculum vs S=100,46,200,400,-200,curriculum
+desync100,curriculum vs S=0,42,200,7700,-7500,curriculum
+desync100,curriculum vs S=0,43,400,10000,-9600,curriculum
+desync100,curriculum vs S=0,44,1800,10000,-8200,curriculum
+desync100,curriculum vs S=0,45,200,10000,-9800,curriculum
+desync100,curriculum vs S=0,46,200,10000,-9800,curriculum

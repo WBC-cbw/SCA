@@ -1,0 +1,66 @@
+{
+  "server": "ai4sci4@10.49.38.242",
+  "computed_at": "2026-12-07T16:40:00+08:00",
+  "runs": [
+    {
+      "name": "cdpa_desync50_s42_aug250cur",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a9_curriculum/cdpa_desync50_s42_aug250cur/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "b635bffc872a7d7872b7d609651af6e8186b76777038258477c9d27fe02e95f0"
+    },
+    {
+      "name": "cdpa_desync50_s43_aug250cur",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a9_curriculum/cdpa_desync50_s43_aug250cur/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "6e3253b1016930d9e8accc6f0023d799828b57cfc177a23d995e72dc67e6e7b6"
+    },
+    {
+      "name": "cdpa_desync50_s44_aug250cur",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a9_curriculum/cdpa_desync50_s44_aug250cur/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "2aa0abd7dc775a71fa56b42de9c90ba5206c3e99a17f6d2b80895de4ecde35dd"
+    },
+    {
+      "name": "cdpa_desync50_s45_aug250cur",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a9_curriculum/cdpa_desync50_s45_aug250cur/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "a9634558ca7f29aa10b03e5906d4adb300e8576d00ff02329153dc723a5dcc80"
+    },
+    {
+      "name": "cdpa_desync50_s46_aug250cur",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a9_curriculum/cdpa_desync50_s46_aug250cur/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "891a28bf827c0219ac96d9af4af3b9dedf237fcc50c61ce43bb5a91d1a3248f0"
+    },
+    {
+      "name": "cdpa_desync100_s42_aug250cur",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a9_curriculum/cdpa_desync100_s42_aug250cur/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "72e31541f431704dfa4876d8a83486f6eeaea1322ce7b4b7164d0300b05fc2c6"
+    },
+    {
+      "name": "cdpa_desync100_s43_aug250cur",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a9_curriculum/cdpa_desync100_s43_aug250cur/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "40d57ddc23a627839a0fddfccb6c9aadc83381b4c4145b0859530c8981d60741"
+    },
+    {
+      "name": "cdpa_desync100_s44_aug250cur",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a9_curriculum/cdpa_desync100_s44_aug250cur/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "a15a666bad4282f10c340b5672d075391b79f433be8f6d0a670d3c7ad813dad7"
+    },
+    {
+      "name": "cdpa_desync100_s45_aug250cur",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a9_curriculum/cdpa_desync100_s45_aug250cur/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "1acd6a9453022b6a444d21288c0979a29f5ad839c14d39e947ba4bd1f9960aaf"
+    },
+    {
+      "name": "cdpa_desync100_s46_aug250cur",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a9_curriculum/cdpa_desync100_s46_aug250cur/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "ca46024a9c347c85ccd2b68cf56e80ef5cc4f4bbee11c2c06745524005d0a7c2"
+    }
+  ]
+}

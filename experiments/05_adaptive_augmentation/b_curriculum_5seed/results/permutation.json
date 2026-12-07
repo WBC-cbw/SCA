@@ -1,0 +1,216 @@
+{
+  "n_perm": 10,
+  "step": 100,
+  "runs": [
+    {
+      "run": "cdpa_desync50_s42_aug250cur",
+      "shift": "desync50",
+      "ntge_original": 100,
+      "perm_ntge": [
+        300,
+        300,
+        100,
+        600,
+        700,
+        600,
+        200,
+        300,
+        500,
+        600
+      ],
+      "perm_mean": 420.0,
+      "perm_std": 204.39612955674522,
+      "perm_min": 100,
+      "perm_max": 700
+    },
+    {
+      "run": "cdpa_desync50_s43_aug250cur",
+      "shift": "desync50",
+      "ntge_original": 400,
+      "perm_ntge": [
+        200,
+        100,
+        1200,
+        400,
+        100,
+        700,
+        600,
+        400,
+        100,
+        200
+      ],
+      "perm_mean": 400.0,
+      "perm_std": 352.76684147527874,
+      "perm_min": 100,
+      "perm_max": 1200
+    },
+    {
+      "run": "cdpa_desync50_s44_aug250cur",
+      "shift": "desync50",
+      "ntge_original": 800,
+      "perm_ntge": [
+        1300,
+        2300,
+        1700,
+        2300,
+        1000,
+        200,
+        300,
+        600,
+        1200,
+        1000
+      ],
+      "perm_mean": 1190.0,
+      "perm_std": 740.0450436741446,
+      "perm_min": 200,
+      "perm_max": 2300
+    },
+    {
+      "run": "cdpa_desync50_s45_aug250cur",
+      "shift": "desync50",
+      "ntge_original": 200,
+      "perm_ntge": [
+        600,
+        500,
+        200,
+        500,
+        1700,
+        400,
+        200,
+        1000,
+        900,
+        700
+      ],
+      "perm_mean": 670.0,
+      "perm_std": 447.337804249888,
+      "perm_min": 200,
+      "perm_max": 1700
+    },
+    {
+      "run": "cdpa_desync50_s46_aug250cur",
+      "shift": "desync50",
+      "ntge_original": 200,
+      "perm_ntge": [
+        600,
+        500,
+        100,
+        300,
+        900,
+        400,
+        400,
+        800,
+        600,
+        300
+      ],
+      "perm_mean": 490.0,
+      "perm_std": 242.44128727957576,
+      "perm_min": 100,
+      "perm_max": 900
+    },
+    {
+      "run": "cdpa_desync100_s42_aug250cur",
+      "shift": "desync100",
+      "ntge_original": 200,
+      "perm_ntge": [
+        500,
+        600,
+        400,
+        500,
+        500,
+        600,
+        500,
+        500,
+        100,
+        600
+      ],
+      "perm_mean": 480.0,
+      "perm_std": 147.57295747452437,
+      "perm_min": 100,
+      "perm_max": 600
+    },
+    {
+      "run": "cdpa_desync100_s43_aug250cur",
+      "shift": "desync100",
+      "ntge_original": 400,
+      "perm_ntge": [
+        100,
+        400,
+        700,
+        1100,
+        200,
+        300,
+        500,
+        200,
+        100,
+        300
+      ],
+      "perm_mean": 390.0,
+      "perm_std": 310.73389830457114,
+      "perm_min": 100,
+      "perm_max": 1100
+    },
+    {
+      "run": "cdpa_desync100_s44_aug250cur",
+      "shift": "desync100",
+      "ntge_original": 600,
+      "perm_ntge": [
+        800,
+        2900,
+        800,
+        1300,
+        1000,
+        400,
+        200,
+        1000,
+        1700,
+        1000
+      ],
+      "perm_mean": 1110.0,
+      "perm_std": 756.3802688536442,
+      "perm_min": 200,
+      "perm_max": 2900
+    },
+    {
+      "run": "cdpa_desync100_s45_aug250cur",
+      "shift": "desync100",
+      "ntge_original": 200,
+      "perm_ntge": [
+        400,
+        400,
+        100,
+        1200,
+        1100,
+        800,
+        200,
+        600,
+        2600,
+        600
+      ],
+      "perm_mean": 800.0,
+      "perm_std": 725.718035235908,
+      "perm_min": 100,
+      "perm_max": 2600
+    },
+    {
+      "run": "cdpa_desync100_s46_aug250cur",
+      "shift": "desync100",
+      "ntge_original": 200,
+      "perm_ntge": [
+        600,
+        500,
+        1600,
+        300,
+        600,
+        400,
+        300,
+        300,
+        400,
+        300
+      ],
+      "perm_mean": 530.0,
+      "perm_std": 394.5461527713414,
+      "perm_min": 300,
+      "perm_max": 1600
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "shift": "desync50",
+    "pair": "curriculum vs S=100",
+    "n": 5,
+    "mean_delta": -1160.0,
+    "sd_delta": 896.1026726887941,
+    "t": -2.894577745334508,
+    "p": 0.04435857336253087,
+    "wins": 5,
+    "ties": 0,
+    "losses": 0
+  },
+  {
+    "shift": "desync50",
+    "pair": "curriculum vs S=0",
+    "n": 5,
+    "mean_delta": -6020.0,
+    "sd_delta": 2570.4085278414404,
+    "t": -5.236961003958785,
+    "p": 0.00635341996316574,
+    "wins": 5,
+    "ties": 0,
+    "losses": 0
+  },
+  {
+    "shift": "desync100",
+    "pair": "curriculum vs S=100",
+    "n": 5,
+    "mean_delta": -380.0,
+    "sd_delta": 294.95762407505254,
+    "t": -2.880772565599833,
+    "p": 0.04497813973962842,
+    "wins": 5,
+    "ties": 0,
+    "losses": 0
+  },
+  {
+    "shift": "desync100",
+    "pair": "curriculum vs S=0",
+    "n": 5,
+    "mean_delta": -8980.0,
+    "sd_delta": 1063.954886261631,
+    "t": -18.872877691743017,
+    "p": 4.642089947487322e-05,
+    "wins": 5,
+    "ties": 0,
+    "losses": 0
+  }
+]
