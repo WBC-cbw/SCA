@@ -1,0 +1,174 @@
+{
+  "runs": [
+    {
+      "run": "cdpa_desync100_s42_aug100w15",
+      "root": "a5_aug",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a5_aug/cdpa_desync100_s42_aug100w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "38011483a19a6542fbc19d3df7b09a9f48e8b7a25e5e9bf740b0dc1d0d35dad4"
+    },
+    {
+      "run": "cdpa_desync100_s42_aug150w15",
+      "root": "a8_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a8_sweep/cdpa_desync100_s42_aug150w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "3aebec77b1de6f9d0deae5d59cdb81a885d8382ca25a4aa86708339b7ad4e829"
+    },
+    {
+      "run": "cdpa_desync100_s42_aug250w15",
+      "root": "a8_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a8_sweep/cdpa_desync100_s42_aug250w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "5095216db33c9f9aa575cbc21e2b8635a0e87ba2452459a2b47d49b4bd125468"
+    },
+    {
+      "run": "cdpa_desync100_s42_aug50w15",
+      "root": "a8_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a8_sweep/cdpa_desync100_s42_aug50w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "be3f9113ad26575816c13bb798208c84c2ba50062d9d37b89e114488a1d4fe98"
+    },
+    {
+      "run": "cdpa_desync100_s43_aug100w15",
+      "root": "a5_aug",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a5_aug/cdpa_desync100_s43_aug100w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "b2cfe05493ed1e730329b527b6194616dd9ceececdc1d369e1e8fd92757d42d6"
+    },
+    {
+      "run": "cdpa_desync100_s43_aug150w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync100_s43_aug150w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "3e9375ca085a4e1636d54901328962466a110275891aad9461f82c74b7fe9c6e"
+    },
+    {
+      "run": "cdpa_desync100_s43_aug250w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync100_s43_aug250w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "35213fa5268c705c2f69a9df60092f698126d9702cfb913a6e0f79088680a3d5"
+    },
+    {
+      "run": "cdpa_desync100_s43_aug50w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync100_s43_aug50w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "8de0a793689f60572566bb93cb4e93b0cb415337ad6599b7959a2b4c78cdefde"
+    },
+    {
+      "run": "cdpa_desync100_s44_aug100w15",
+      "root": "a5_aug",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a5_aug/cdpa_desync100_s44_aug100w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "ad85b4ad6d3cd67f78a3fdfdb742c68a98de2ee8144c582e82c73fca32f5a3e8"
+    },
+    {
+      "run": "cdpa_desync100_s44_aug150w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync100_s44_aug150w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "417b13c7cfb015dc11884b843361661ac04dfd22fd4446fca060eb00851d0b06"
+    },
+    {
+      "run": "cdpa_desync100_s44_aug250w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync100_s44_aug250w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "eec5cc092c7fae0bd662272cbb9f40566a016fe000be39115a565b0a3b6c38ef"
+    },
+    {
+      "run": "cdpa_desync100_s44_aug50w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync100_s44_aug50w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "83bc70d232565094a09c5b3eb60942bc717442831863a1f2a0c8cf537d56d56b"
+    },
+    {
+      "run": "cdpa_desync50_s42_aug100w15",
+      "root": "a5_aug",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a5_aug/cdpa_desync50_s42_aug100w15/ckpt.pt",
+      "bytes": 533240305,
+      "sha256": "a133d0cd5d8f28bd74675312dee0da49b7120008b4e7d7e814f929eda39c81c2"
+    },
+    {
+      "run": "cdpa_desync50_s42_aug150w15",
+      "root": "a8_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a8_sweep/cdpa_desync50_s42_aug150w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "4284a2a44355e14816eb8f0658bfa16102fe8a5ebb54c4d13d2ffae76cf042c1"
+    },
+    {
+      "run": "cdpa_desync50_s42_aug250w15",
+      "root": "a8_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a8_sweep/cdpa_desync50_s42_aug250w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "0f0a10fa84a7385931ef9996b823d699cae36568df1a6c7ab69513b6e5b6ada9"
+    },
+    {
+      "run": "cdpa_desync50_s42_aug50w15",
+      "root": "a8_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a8_sweep/cdpa_desync50_s42_aug50w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "fbafbe19719f0c23ca9f6a4557eaf2e98fdfc330f9e8005db36bf98b0928a960"
+    },
+    {
+      "run": "cdpa_desync50_s43_aug100w15",
+      "root": "a5_aug",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a5_aug/cdpa_desync50_s43_aug100w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "4d63757061b06603b3d4b423ca6bbfad99f121f7eec1b59b7ce61daced22966b"
+    },
+    {
+      "run": "cdpa_desync50_s43_aug150w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync50_s43_aug150w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "1877d26ee92218fdfcd083e2b49e5c0493b419b4b4a5b64a5df8efafc24cc507"
+    },
+    {
+      "run": "cdpa_desync50_s43_aug250w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync50_s43_aug250w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "6274f549884af19e8afc13f2fc2bbd0dac3dbab16f5413ed4ae297ec9dfa9940"
+    },
+    {
+      "run": "cdpa_desync50_s43_aug50w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync50_s43_aug50w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "516736595247353755d2f9eb0c26e978ba64ddf7db716115590e7450164b0dc0"
+    },
+    {
+      "run": "cdpa_desync50_s44_aug100w15",
+      "root": "a5_aug",
+      "path": "/data/ai4sci4/uda_sca_2026/models/a5_aug/cdpa_desync50_s44_aug100w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "a1143e7ec426e3b40ab7fafd7112a483b9268215be9cd7764b7d3252a5f4aed7"
+    },
+    {
+      "run": "cdpa_desync50_s44_aug150w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync50_s44_aug150w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "a6288ced68c6869e71024b9219fbe391cbfb1a6366e55ef96013e682d7072e32"
+    },
+    {
+      "run": "cdpa_desync50_s44_aug250w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync50_s44_aug250w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "9d504f8ccb1af6aade46a22c4c4163617bf8fea848e3f2c31dde01301ab1ac09"
+    },
+    {
+      "run": "cdpa_desync50_s44_aug50w15",
+      "root": "c_sweep",
+      "path": "/data/ai4sci4/uda_sca_2026/models/c_sweep/cdpa_desync50_s44_aug50w15/ckpt.pt",
+      "bytes": 533239729,
+      "sha256": "d79d00f3e5eb66214d4d9bf937db1cb069b8d56d6efb804d71b9926cfd863c1b"
+    }
+  ],
+  "total_bytes": 12797754072,
+  "note": "24 checkpoints = 3 S values (50/150/250) x 2 shifts x seeds 43/44 (new, c_sweep) + seed 42 same grid (a8_sweep) + S=100 x 3 seeds x 2 shifts (a5_aug). Models stay on the GPU server, not in git."
+}
