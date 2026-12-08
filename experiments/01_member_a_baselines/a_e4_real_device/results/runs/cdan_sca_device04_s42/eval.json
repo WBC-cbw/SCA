@@ -1,0 +1,240 @@
+{
+  "run": "cdan_sca_device04_s42",
+  "method": "cdan_sca",
+  "target_device": "device04",
+  "seed": 42,
+  "key": 4,
+  "accuracy": 0.552,
+  "calibration": {
+    "accuracy": 0.552,
+    "ece_15bin": 0.016955063974857333,
+    "confident_wrong_ge_0.9": 0.0,
+    "confident_wrong_ge_0.99": 0.0,
+    "frac_conf_ge_0.9": 0.0,
+    "mean_entropy_nats": 1.0402951104401588,
+    "mean_max_softmax": 0.539537218618393,
+    "top1_share": 0.3102,
+    "unique_pred_classes": 7
+  },
+  "ge_curve": [
+    {
+      "traces": 100,
+      "ge": 0.0
+    },
+    {
+      "traces": 200,
+      "ge": 0.0
+    },
+    {
+      "traces": 300,
+      "ge": 0.0
+    },
+    {
+      "traces": 400,
+      "ge": 0.0
+    },
+    {
+      "traces": 500,
+      "ge": 0.0
+    },
+    {
+      "traces": 600,
+      "ge": 0.0
+    },
+    {
+      "traces": 700,
+      "ge": 0.0
+    },
+    {
+      "traces": 800,
+      "ge": 0.0
+    },
+    {
+      "traces": 900,
+      "ge": 0.0
+    },
+    {
+      "traces": 1000,
+      "ge": 0.0
+    },
+    {
+      "traces": 1100,
+      "ge": 0.0
+    },
+    {
+      "traces": 1200,
+      "ge": 0.0
+    },
+    {
+      "traces": 1300,
+      "ge": 0.0
+    },
+    {
+      "traces": 1400,
+      "ge": 0.0
+    },
+    {
+      "traces": 1500,
+      "ge": 0.0
+    },
+    {
+      "traces": 1600,
+      "ge": 0.0
+    },
+    {
+      "traces": 1700,
+      "ge": 0.0
+    },
+    {
+      "traces": 1800,
+      "ge": 0.0
+    },
+    {
+      "traces": 1900,
+      "ge": 0.0
+    },
+    {
+      "traces": 2000,
+      "ge": 0.0
+    },
+    {
+      "traces": 2100,
+      "ge": 0.0
+    },
+    {
+      "traces": 2200,
+      "ge": 0.0
+    },
+    {
+      "traces": 2300,
+      "ge": 0.0
+    },
+    {
+      "traces": 2400,
+      "ge": 0.0
+    },
+    {
+      "traces": 2500,
+      "ge": 0.0
+    },
+    {
+      "traces": 2600,
+      "ge": 0.0
+    },
+    {
+      "traces": 2700,
+      "ge": 0.0
+    },
+    {
+      "traces": 2800,
+      "ge": 0.0
+    },
+    {
+      "traces": 2900,
+      "ge": 0.0
+    },
+    {
+      "traces": 3000,
+      "ge": 0.0
+    },
+    {
+      "traces": 3100,
+      "ge": 0.0
+    },
+    {
+      "traces": 3200,
+      "ge": 0.0
+    },
+    {
+      "traces": 3300,
+      "ge": 0.0
+    },
+    {
+      "traces": 3400,
+      "ge": 0.0
+    },
+    {
+      "traces": 3500,
+      "ge": 0.0
+    },
+    {
+      "traces": 3600,
+      "ge": 0.0
+    },
+    {
+      "traces": 3700,
+      "ge": 0.0
+    },
+    {
+      "traces": 3800,
+      "ge": 0.0
+    },
+    {
+      "traces": 3900,
+      "ge": 0.0
+    },
+    {
+      "traces": 4000,
+      "ge": 0.0
+    },
+    {
+      "traces": 4100,
+      "ge": 0.0
+    },
+    {
+      "traces": 4200,
+      "ge": 0.0
+    },
+    {
+      "traces": 4300,
+      "ge": 0.0
+    },
+    {
+      "traces": 4400,
+      "ge": 0.0
+    },
+    {
+      "traces": 4500,
+      "ge": 0.0
+    },
+    {
+      "traces": 4600,
+      "ge": 0.0
+    },
+    {
+      "traces": 4700,
+      "ge": 0.0
+    },
+    {
+      "traces": 4800,
+      "ge": 0.0
+    },
+    {
+      "traces": 4900,
+      "ge": 0.0
+    },
+    {
+      "traces": 5000,
+      "ge": 0.0
+    }
+  ],
+  "ntge_first": 100,
+  "ntge_stable": 100,
+  "ge_at_5000": 0.0,
+  "sr_at_5000": 1,
+  "N_attack": 5000,
+  "N_total": 30000,
+  "ntge_first_total": 25100,
+  "ntge_stable_total": 25100,
+  "params": 54632586,
+  "disc_params": 1574913,
+  "train_seconds": 231.1,
+  "source_ckpt": "/data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4/source_s42/ckpt.pt",
+  "data": {
+    "norm_mean": -5390.65283203125,
+    "norm_std": 6099.64453125,
+    "target_adapt_raw_mean": -7635.03271484375,
+    "target_adapt_raw_std": 6098.1611328125,
+    "target_attack_raw_mean": -7651.90380859375
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "epochs": [
+    1
+  ],
+  "cls_loss": [
+    1.787425124645233
+  ],
+  "adapt_loss": [
+    1.395259964466095
+  ],
+  "val_acc": [
+    0.2824
+  ],
+  "attack_acc": [
+    0.277
+  ],
+  "d_acc_src": [
+    0.4
+  ],
+  "d_acc_tgt": [
+    0.3
+  ],
+  "mmd": [
+    null
+  ],
+  "w_mean": [
+    null
+  ],
+  "monitor": [
+    {
+      "accuracy": null,
+      "ece_15bin": null,
+      "mean_max_softmax": 0.2920342077761888,
+      "mean_entropy_nats": 1.6983270488327722,
+      "top1_share": 1.0,
+      "unique_pred_classes": 1
+    }
+  ],
+  "ge_probe": [
+    242
+  ],
+  "epoch_seconds": [
+    4.652251958847046
+  ],
+  "collapse_flags": [
+    "COLLAPSE"
+  ],
+  "aug_shift": [
+    0
+  ],
+  "grad_mmd_ratio": []
+}

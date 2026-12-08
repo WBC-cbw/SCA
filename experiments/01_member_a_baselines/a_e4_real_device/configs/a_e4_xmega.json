@@ -1,0 +1,105 @@
+{
+  "experiment": "A-E4 real cross-device XMEGA",
+  "dataset": {
+    "name": "XMEGA (CDPA public subset)",
+    "root": "D:/sca_project/CDPA_data/XMEGA",
+    "npz_root": "outputs/data/xmega_npz",
+    "devices": {
+      "device01": 1,
+      "device02": 2,
+      "device04": 4
+    },
+    "trace_length": 500,
+    "num_classes": 9,
+    "label": "HW(Sbox[plaintext XOR key])"
+  },
+  "protocol": {
+    "source_device": "device01",
+    "target_devices": [
+      "device02",
+      "device04"
+    ],
+    "source_train": "device01 X_train[0:20000]",
+    "source_val": "device01 X_train[20000:25000]",
+    "target_adapt": "target X_train[0:25000] (X only)",
+    "target_attack": "target X_attack[0:5000]",
+    "normalization": "global affine: (x-source_train_mean)/source_train_std; no per-device normalization",
+    "N_total_definition": "N_attack + 25000 if adaptation traces are counted"
+  },
+  "training": {
+    "optimizer": "RMSprop",
+    "lr": 0.00001,
+    "batch_size": 200,
+    "epochs": 75,
+    "input": "raw amplitude after global affine",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "num_workers": 0
+  },
+  "methods": {
+    "source_only": {
+      "note": "no target training; direct cross-device inference"
+    },
+    "cdpa_mmd": {
+      "lambda_mmd": 0.1,
+      "mmd_layers": [
+        "conv",
+        "fc1",
+        "fc2"
+      ],
+      "rbf_kernels": 5
+    },
+    "aug_only": {
+      "lambda_mmd": 0,
+      "shift_max": 100,
+      "warmup": 15,
+      "mode": "edge"
+    },
+    "aug_mmd": {
+      "lambda_mmd": 0.1,
+      "shift_max": 100,
+      "warmup": 15,
+      "mode": "edge"
+    },
+    "dann": {
+      "lambda_adv": 0.1
+    },
+    "cdan_sca": {
+      "lambda_adv": 0.1,
+      "proj_dim": 1024,
+      "entropy_weight": "w=1-H(softmax(logits_t.detach()))/log(9)"
+    }
+  },
+  "control_target_bias": {
+    "note": "no training; subtract target_adapt mean and divide by target_adapt std, then source model",
+    "uses_target_adapt": 25000,
+    "train_seconds": 0
+  },
+  "evaluation": {
+    "ge": "score(k)=sum_t log P_model(HW(plaintext_t xor k)); real key rank; ties average rank",
+    "step_primary": 100,
+    "step_fine": 10,
+    "prior_correction": "subtract log source_train HW prior",
+    "ntge": "first and stable; stable = start of final contiguous GE=0 run",
+    "censor": 10000,
+    "metrics": [
+      "GE curve",
+      "NTGE first/stable",
+      "GE@5000",
+      "SR@5000",
+      "accuracy",
+      "ECE",
+      "confident-wrong",
+      "entropy",
+      "top1 share"
+    ]
+  },
+  "notes": [
+    "XMEGA 9-class HW task, NTGE not directly comparable to ASCAD 256-class ID task",
+    "device04 has ~11-sample timing shift and different noise structure relative to device01",
+    "target labels never used for training/model selection"
+  ]
+}

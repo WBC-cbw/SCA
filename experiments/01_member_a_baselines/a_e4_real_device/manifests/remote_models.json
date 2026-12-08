@@ -1,0 +1,23 @@
+{
+  "runs": [
+    {
+      "run": "source_s42",
+      "path": "/data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4/source_s42/ckpt.pt",
+      "bytes": 424484593,
+      "sha256": "90a3c8e1be688ee5a82e8771b03966ae9c3ae9e6d783bfba6a8e57110614dc1b"
+    },
+    {
+      "run": "source_s43",
+      "path": "/data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4/source_s43/ckpt.pt",
+      "bytes": 424484593,
+      "sha256": "e8b230a75230b943b5174138c314487f9a469ecd58209a34630ca74ee56c894d"
+    },
+    {
+      "run": "source_s44",
+      "path": "/data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4/source_s44/ckpt.pt",
+      "bytes": 424484593,
+      "sha256": "ff5c5eedae281de03ac6af403af0bd7615150fcc32e00aa76551eed58c66b8b3"
+    }
+  ],
+  "note": "只有 3 个源模型 ckpt 被归档；30 个适应 run 只保存 predictions_attack.npy/run_meta/history，不保存 ckpt（可在 1.79 GPU·h 内重训）。"
+}

@@ -1,0 +1,107 @@
+{
+  "epochs": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "cls_loss": [
+    1.7825332939624787,
+    1.760362366437912,
+    1.7599082148075105,
+    1.7591679120063781,
+    1.7590298819541932
+  ],
+  "train_acc": [
+    0.26735,
+    0.27665,
+    0.2753,
+    0.27665,
+    0.2755
+  ],
+  "val_acc": [
+    0.2824,
+    0.2824,
+    0.2824,
+    0.2824,
+    0.2824
+  ],
+  "val_ce": [
+    1.749605655670166,
+    1.7482258081436157,
+    1.7493749856948853,
+    1.7497687339782715,
+    1.7504019737243652
+  ],
+  "attack_acc": [
+    0.2812,
+    0.2812,
+    0.2812,
+    0.2812,
+    0.2812
+  ],
+  "ge_probe": [
+    null,
+    5,
+    null,
+    14,
+    15
+  ],
+  "monitor": [
+    {
+      "accuracy": null,
+      "ece_15bin": null,
+      "mean_max_softmax": 0.26560369110107424,
+      "mean_entropy_nats": 1.7773520357791859,
+      "top1_share": 1.0,
+      "unique_pred_classes": 1
+    },
+    {
+      "accuracy": null,
+      "ece_15bin": null,
+      "mean_max_softmax": 0.256159889549017,
+      "mean_entropy_nats": 1.784276581461364,
+      "top1_share": 1.0,
+      "unique_pred_classes": 1
+    },
+    {
+      "accuracy": null,
+      "ece_15bin": null,
+      "mean_max_softmax": 0.29371519120037554,
+      "mean_entropy_nats": 1.695065160370642,
+      "top1_share": 1.0,
+      "unique_pred_classes": 1
+    },
+    {
+      "accuracy": null,
+      "ece_15bin": null,
+      "mean_max_softmax": 0.2692024060338736,
+      "mean_entropy_nats": 1.7748558145505862,
+      "top1_share": 1.0,
+      "unique_pred_classes": 1
+    },
+    {
+      "accuracy": null,
+      "ece_15bin": null,
+      "mean_max_softmax": 0.28144444654881956,
+      "mean_entropy_nats": 1.7834901276288788,
+      "top1_share": 1.0,
+      "unique_pred_classes": 1
+    }
+  ],
+  "epoch_seconds": [
+    9.520546674728394,
+    5.754299879074097,
+    5.2738354206085205,
+    5.3087477684021,
+    5.322668552398682
+  ],
+  "collapse_flags": [
+    "COLLAPSE",
+    "COLLAPSE",
+    "COLLAPSE",
+    "COLLAPSE",
+    "COLLAPSE"
+  ]
+}

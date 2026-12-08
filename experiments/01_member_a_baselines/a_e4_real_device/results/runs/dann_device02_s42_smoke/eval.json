@@ -1,0 +1,240 @@
+{
+  "run": "dann_device02_s42_smoke",
+  "method": "dann",
+  "target_device": "device02",
+  "seed": 42,
+  "key": 2,
+  "accuracy": 0.277,
+  "calibration": {
+    "accuracy": 0.277,
+    "ece_15bin": 0.015113942176103566,
+    "confident_wrong_ge_0.9": 0.0,
+    "confident_wrong_ge_0.99": 0.0,
+    "frac_conf_ge_0.9": 0.0,
+    "mean_entropy_nats": 1.6980455703363495,
+    "mean_max_softmax": 0.2921139421761036,
+    "top1_share": 1.0,
+    "unique_pred_classes": 1
+  },
+  "ge_curve": [
+    {
+      "traces": 100,
+      "ge": 143
+    },
+    {
+      "traces": 200,
+      "ge": 246
+    },
+    {
+      "traces": 300,
+      "ge": 250
+    },
+    {
+      "traces": 400,
+      "ge": 251
+    },
+    {
+      "traces": 500,
+      "ge": 242
+    },
+    {
+      "traces": 600,
+      "ge": 241
+    },
+    {
+      "traces": 700,
+      "ge": 232
+    },
+    {
+      "traces": 800,
+      "ge": 217
+    },
+    {
+      "traces": 900,
+      "ge": 175
+    },
+    {
+      "traces": 1000,
+      "ge": 116
+    },
+    {
+      "traces": 1100,
+      "ge": 118
+    },
+    {
+      "traces": 1200,
+      "ge": 117
+    },
+    {
+      "traces": 1300,
+      "ge": 111
+    },
+    {
+      "traces": 1400,
+      "ge": 113
+    },
+    {
+      "traces": 1500,
+      "ge": 153
+    },
+    {
+      "traces": 1600,
+      "ge": 164
+    },
+    {
+      "traces": 1700,
+      "ge": 186
+    },
+    {
+      "traces": 1800,
+      "ge": 196
+    },
+    {
+      "traces": 1900,
+      "ge": 185
+    },
+    {
+      "traces": 2000,
+      "ge": 196
+    },
+    {
+      "traces": 2100,
+      "ge": 176
+    },
+    {
+      "traces": 2200,
+      "ge": 121
+    },
+    {
+      "traces": 2300,
+      "ge": 75
+    },
+    {
+      "traces": 2400,
+      "ge": 85
+    },
+    {
+      "traces": 2500,
+      "ge": 94
+    },
+    {
+      "traces": 2600,
+      "ge": 133
+    },
+    {
+      "traces": 2700,
+      "ge": 117
+    },
+    {
+      "traces": 2800,
+      "ge": 122
+    },
+    {
+      "traces": 2900,
+      "ge": 89
+    },
+    {
+      "traces": 3000,
+      "ge": 78
+    },
+    {
+      "traces": 3100,
+      "ge": 57
+    },
+    {
+      "traces": 3200,
+      "ge": 28
+    },
+    {
+      "traces": 3300,
+      "ge": 33
+    },
+    {
+      "traces": 3400,
+      "ge": 21
+    },
+    {
+      "traces": 3500,
+      "ge": 10
+    },
+    {
+      "traces": 3600,
+      "ge": 5
+    },
+    {
+      "traces": 3700,
+      "ge": 9
+    },
+    {
+      "traces": 3800,
+      "ge": 3
+    },
+    {
+      "traces": 3900,
+      "ge": 1
+    },
+    {
+      "traces": 4000,
+      "ge": 3
+    },
+    {
+      "traces": 4100,
+      "ge": 2
+    },
+    {
+      "traces": 4200,
+      "ge": 2
+    },
+    {
+      "traces": 4300,
+      "ge": 1
+    },
+    {
+      "traces": 4400,
+      "ge": 0
+    },
+    {
+      "traces": 4500,
+      "ge": 1
+    },
+    {
+      "traces": 4600,
+      "ge": 1
+    },
+    {
+      "traces": 4700,
+      "ge": 1
+    },
+    {
+      "traces": 4800,
+      "ge": 1
+    },
+    {
+      "traces": 4900,
+      "ge": 1
+    },
+    {
+      "traces": 5000,
+      "ge": 1
+    }
+  ],
+  "ntge_first": 4400,
+  "ntge_stable": null,
+  "ge_at_5000": 1,
+  "sr_at_5000": 0,
+  "N_attack": 5000,
+  "N_total": 30000,
+  "ntge_first_total": 29400,
+  "ntge_stable_total": 35000,
+  "params": 57778314,
+  "disc_params": 4720641,
+  "train_seconds": 5.0,
+  "source_ckpt": "D:\\KimiData\\kimi\\tasks\\2026-10-09\\20-25-28-8c596874\\sca_repo\\outputs\\models\\a_e4\\source_s42\\ckpt.pt",
+  "data": {
+    "norm_mean": -5390.65478515625,
+    "norm_std": 6099.64404296875,
+    "target_adapt_raw_mean": -7446.18212890625,
+    "target_adapt_raw_std": 6241.3076171875,
+    "target_attack_raw_mean": -7446.3134765625
+  }
+}

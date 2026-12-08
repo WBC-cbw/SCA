@@ -1,0 +1,38 @@
+{
+  "run": "source_s42_pilot20",
+  "method": "source_only",
+  "source_device": "device01",
+  "seed": 42,
+  "epochs": 20,
+  "lr": 1e-05,
+  "batch_size": 200,
+  "optimizer": "RMSprop",
+  "input": "raw int8-like ADC, global affine (x-mean)/std",
+  "norm_mean": -5390.65478515625,
+  "norm_std": 6099.64404296875,
+  "num_classes": 9,
+  "params": 53057673,
+  "input_length": 500,
+  "train_seconds": 113.0,
+  "source_train": [
+    20000,
+    1,
+    500
+  ],
+  "source_val": [
+    5000,
+    1,
+    500
+  ],
+  "same_domain_attack": [
+    5000,
+    1,
+    500
+  ],
+  "key": 1,
+  "final_val_acc": 0.4688,
+  "final_attack_acc": 0.4682,
+  "final_probe_ge": 0,
+  "ckpt": "D:\\KimiData\\kimi\\tasks\\2026-10-09\\20-25-28-8c596874\\sca_repo\\outputs\\models\\a_e4\\source_s42_pilot20\\ckpt.pt",
+  "ckpt_bytes": 424477361
+}

@@ -1,0 +1,3 @@
+method,label,target,n,accuracy,ntge_stable_mean,ntge_stable_step10_mean,ntge_stable_step10_sd,ntge_stable_step10_count,stable_count,ece_15bin,confident_wrong_ge_0.9,top1_share,train_seconds_total,ntge_stable_total,ntge_stable_step10_total,note
+source_affine,Target bias removal (no training),device02,3,0.22599999999999998,100.0,20.0,0.0,3,3,0.2756649781227111,0.0,0.42873333333333336,0.0,25100.0,25020.0,仅用 target_adapt 的均值/标准差，不做训练；N_total=NTGE+25000
+source_affine,Target bias removal (no training),device04,3,0.35266666666666663,100.0,30.0,10.0,3,3,0.16147928332885106,0.0,0.4892,0.0,25100.0,25030.0,仅用 target_adapt 的均值/标准差，不做训练；N_total=NTGE+25000

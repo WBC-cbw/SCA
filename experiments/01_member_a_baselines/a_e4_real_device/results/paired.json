@@ -1,0 +1,772 @@
+{
+  "source_only->cdpa_mmd|device02": {
+    "a": "source_only",
+    "b": "cdpa_mmd",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      -200,
+      -100,
+      -400
+    ],
+    "mean": -233.33333333333334,
+    "sd": 152.75252316519467,
+    "wins_b": 3,
+    "ties": 0,
+    "losses_b": 0,
+    "p_signflip": 0.25,
+    "delta_prior": [
+      -100,
+      -100,
+      -200
+    ],
+    "mean_prior": -133.33333333333334,
+    "p_prior": 0.25,
+    "delta_step10": [
+      -210,
+      -160,
+      -460
+    ],
+    "mean_step10": -276.6666666666667,
+    "p_step10": 0.25
+  },
+  "source_only->aug_only|device02": {
+    "a": "source_only",
+    "b": "aug_only",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      -100,
+      -100,
+      -400
+    ],
+    "mean": -200.0,
+    "sd": 173.20508075688772,
+    "wins_b": 3,
+    "ties": 0,
+    "losses_b": 0,
+    "p_signflip": 0.25,
+    "delta_prior": [
+      -100,
+      -100,
+      -200
+    ],
+    "mean_prior": -133.33333333333334,
+    "p_prior": 0.25,
+    "delta_step10": [
+      -50,
+      -150,
+      -300
+    ],
+    "mean_step10": -166.66666666666666,
+    "p_step10": 0.25
+  },
+  "cdpa_mmd->aug_only|device02": {
+    "a": "cdpa_mmd",
+    "b": "aug_only",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      100,
+      0,
+      0
+    ],
+    "mean": 33.333333333333336,
+    "sd": 57.735026918962575,
+    "wins_b": 0,
+    "ties": 2,
+    "losses_b": 1,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      160,
+      10,
+      160
+    ],
+    "mean_step10": 110.0,
+    "p_step10": 0.25
+  },
+  "aug_only->aug_mmd|device02": {
+    "a": "aug_only",
+    "b": "aug_mmd",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      -100,
+      0,
+      0
+    ],
+    "mean": -33.333333333333336,
+    "sd": 57.735026918962575,
+    "wins_b": 1,
+    "ties": 2,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      -130,
+      0,
+      -140
+    ],
+    "mean_step10": -90.0,
+    "p_step10": 0.5
+  },
+  "cdpa_mmd->aug_mmd|device02": {
+    "a": "cdpa_mmd",
+    "b": "aug_mmd",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      30,
+      10,
+      20
+    ],
+    "mean_step10": 20.0,
+    "p_step10": 0.25
+  },
+  "source_only->dann|device02": {
+    "a": "source_only",
+    "b": "dann",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      -200,
+      -100,
+      -400
+    ],
+    "mean": -233.33333333333334,
+    "sd": 152.75252316519467,
+    "wins_b": 3,
+    "ties": 0,
+    "losses_b": 0,
+    "p_signflip": 0.25,
+    "delta_prior": [
+      -100,
+      -100,
+      -200
+    ],
+    "mean_prior": -133.33333333333334,
+    "p_prior": 0.25,
+    "delta_step10": [
+      -210,
+      -160,
+      -460
+    ],
+    "mean_step10": -276.6666666666667,
+    "p_step10": 0.25
+  },
+  "source_only->cdan_sca|device02": {
+    "a": "source_only",
+    "b": "cdan_sca",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      -200,
+      -100,
+      -400
+    ],
+    "mean": -233.33333333333334,
+    "sd": 152.75252316519467,
+    "wins_b": 3,
+    "ties": 0,
+    "losses_b": 0,
+    "p_signflip": 0.25,
+    "delta_prior": [
+      -100,
+      -100,
+      -200
+    ],
+    "mean_prior": -133.33333333333334,
+    "p_prior": 0.25,
+    "delta_step10": [
+      -210,
+      -160,
+      -460
+    ],
+    "mean_step10": -276.6666666666667,
+    "p_step10": 0.25
+  },
+  "dann->aug_mmd|device02": {
+    "a": "dann",
+    "b": "aug_mmd",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      30,
+      10,
+      20
+    ],
+    "mean_step10": 20.0,
+    "p_step10": 0.25
+  },
+  "cdan_sca->aug_mmd|device02": {
+    "a": "cdan_sca",
+    "b": "aug_mmd",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      30,
+      10,
+      20
+    ],
+    "mean_step10": 20.0,
+    "p_step10": 0.25
+  },
+  "cdpa_mmd->dann|device02": {
+    "a": "cdpa_mmd",
+    "b": "dann",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      0,
+      0,
+      0
+    ],
+    "mean_step10": 0.0,
+    "p_step10": 1.0
+  },
+  "cdpa_mmd->cdan_sca|device02": {
+    "a": "cdpa_mmd",
+    "b": "cdan_sca",
+    "target": "device02",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      0,
+      0,
+      0
+    ],
+    "mean_step10": 0.0,
+    "p_step10": 1.0
+  },
+  "source_only->cdpa_mmd|device04": {
+    "a": "source_only",
+    "b": "cdpa_mmd",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      -1900,
+      -600,
+      -1200
+    ],
+    "mean": -1233.3333333333333,
+    "sd": 650.6407098647711,
+    "wins_b": 3,
+    "ties": 0,
+    "losses_b": 0,
+    "p_signflip": 0.25,
+    "delta_prior": [
+      -2400,
+      -900,
+      -1900
+    ],
+    "mean_prior": -1733.3333333333333,
+    "p_prior": 0.25,
+    "delta_step10": [
+      -2430,
+      -600,
+      -1880
+    ],
+    "mean_step10": -1636.6666666666667,
+    "p_step10": 0.25
+  },
+  "source_only->aug_only|device04": {
+    "a": "source_only",
+    "b": "aug_only",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      -1900,
+      -600,
+      -1200
+    ],
+    "mean": -1233.3333333333333,
+    "sd": 650.6407098647711,
+    "wins_b": 3,
+    "ties": 0,
+    "losses_b": 0,
+    "p_signflip": 0.25,
+    "delta_prior": [
+      -1800,
+      -900,
+      -1900
+    ],
+    "mean_prior": -1533.3333333333333,
+    "p_prior": 0.25,
+    "delta_step10": [
+      -2080,
+      -580,
+      -1840
+    ],
+    "mean_step10": -1500.0,
+    "p_step10": 0.25
+  },
+  "cdpa_mmd->aug_only|device04": {
+    "a": "cdpa_mmd",
+    "b": "aug_only",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      600,
+      0,
+      0
+    ],
+    "mean_prior": 200.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      350,
+      20,
+      40
+    ],
+    "mean_step10": 136.66666666666666,
+    "p_step10": 0.25
+  },
+  "aug_only->aug_mmd|device04": {
+    "a": "aug_only",
+    "b": "aug_mmd",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      -600,
+      0,
+      0
+    ],
+    "mean_prior": -200.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      -340,
+      -10,
+      -30
+    ],
+    "mean_step10": -126.66666666666667,
+    "p_step10": 0.25
+  },
+  "cdpa_mmd->aug_mmd|device04": {
+    "a": "cdpa_mmd",
+    "b": "aug_mmd",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      10,
+      10,
+      10
+    ],
+    "mean_step10": 10.0,
+    "p_step10": 0.25
+  },
+  "source_only->dann|device04": {
+    "a": "source_only",
+    "b": "dann",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      -1900,
+      -600,
+      -1200
+    ],
+    "mean": -1233.3333333333333,
+    "sd": 650.6407098647711,
+    "wins_b": 3,
+    "ties": 0,
+    "losses_b": 0,
+    "p_signflip": 0.25,
+    "delta_prior": [
+      -2400,
+      -900,
+      -1900
+    ],
+    "mean_prior": -1733.3333333333333,
+    "p_prior": 0.25,
+    "delta_step10": [
+      -2430,
+      -600,
+      -1880
+    ],
+    "mean_step10": -1636.6666666666667,
+    "p_step10": 0.25
+  },
+  "source_only->cdan_sca|device04": {
+    "a": "source_only",
+    "b": "cdan_sca",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      -1900,
+      -600,
+      -1200
+    ],
+    "mean": -1233.3333333333333,
+    "sd": 650.6407098647711,
+    "wins_b": 3,
+    "ties": 0,
+    "losses_b": 0,
+    "p_signflip": 0.25,
+    "delta_prior": [
+      -2400,
+      -900,
+      -1900
+    ],
+    "mean_prior": -1733.3333333333333,
+    "p_prior": 0.25,
+    "delta_step10": [
+      -2430,
+      -600,
+      -1880
+    ],
+    "mean_step10": -1636.6666666666667,
+    "p_step10": 0.25
+  },
+  "dann->aug_mmd|device04": {
+    "a": "dann",
+    "b": "aug_mmd",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      10,
+      10,
+      10
+    ],
+    "mean_step10": 10.0,
+    "p_step10": 0.25
+  },
+  "cdan_sca->aug_mmd|device04": {
+    "a": "cdan_sca",
+    "b": "aug_mmd",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      10,
+      10,
+      10
+    ],
+    "mean_step10": 10.0,
+    "p_step10": 0.25
+  },
+  "cdpa_mmd->dann|device04": {
+    "a": "cdpa_mmd",
+    "b": "dann",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      0,
+      0,
+      0
+    ],
+    "mean_step10": 0.0,
+    "p_step10": 1.0
+  },
+  "cdpa_mmd->cdan_sca|device04": {
+    "a": "cdpa_mmd",
+    "b": "cdan_sca",
+    "target": "device04",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_b_minus_a": [
+      0,
+      0,
+      0
+    ],
+    "mean": 0.0,
+    "sd": 0.0,
+    "wins_b": 0,
+    "ties": 3,
+    "losses_b": 0,
+    "p_signflip": 1.0,
+    "delta_prior": [
+      0,
+      0,
+      0
+    ],
+    "mean_prior": 0.0,
+    "p_prior": 1.0,
+    "delta_step10": [
+      0,
+      0,
+      0
+    ],
+    "mean_step10": 0.0,
+    "p_step10": 1.0
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "cells": [
+    {
+      "method": "source_affine",
+      "label": "Target bias removal (no training)",
+      "target": "device02",
+      "n": 3,
+      "accuracy": 0.22599999999999998,
+      "ntge_stable_mean": 100.0,
+      "ntge_stable_step10_mean": 20.0,
+      "ntge_stable_step10_sd": 0.0,
+      "ntge_stable_step10_count": 3,
+      "stable_count": 3,
+      "ece_15bin": 0.2756649781227111,
+      "confident_wrong_ge_0.9": 0.0,
+      "top1_share": 0.42873333333333336,
+      "train_seconds_total": 0.0,
+      "ntge_stable_total": 25100.0,
+      "ntge_stable_step10_total": 25020.0,
+      "note": "仅用 target_adapt 的均值/标准差，不做训练；N_total=NTGE+25000"
+    },
+    {
+      "method": "source_affine",
+      "label": "Target bias removal (no training)",
+      "target": "device04",
+      "n": 3,
+      "accuracy": 0.35266666666666663,
+      "ntge_stable_mean": 100.0,
+      "ntge_stable_step10_mean": 30.0,
+      "ntge_stable_step10_sd": 10.0,
+      "ntge_stable_step10_count": 3,
+      "stable_count": 3,
+      "ece_15bin": 0.16147928332885106,
+      "confident_wrong_ge_0.9": 0.0,
+      "top1_share": 0.4892,
+      "train_seconds_total": 0.0,
+      "ntge_stable_total": 25100.0,
+      "ntge_stable_step10_total": 25030.0,
+      "note": "仅用 target_adapt 的均值/标准差，不做训练；N_total=NTGE+25000"
+    }
+  ]
+}

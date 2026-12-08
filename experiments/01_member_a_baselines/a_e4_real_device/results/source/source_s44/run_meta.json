@@ -1,0 +1,38 @@
+{
+  "run": "source_s44",
+  "method": "source_only",
+  "source_device": "device01",
+  "seed": 44,
+  "epochs": 75,
+  "lr": 1e-05,
+  "batch_size": 200,
+  "optimizer": "RMSprop",
+  "input": "raw int8-like ADC, global affine (x-mean)/std",
+  "norm_mean": -5390.65283203125,
+  "norm_std": 6099.64453125,
+  "num_classes": 9,
+  "params": 53057673,
+  "input_length": 500,
+  "train_seconds": 145.4,
+  "source_train": [
+    20000,
+    1,
+    500
+  ],
+  "source_val": [
+    5000,
+    1,
+    500
+  ],
+  "same_domain_attack": [
+    5000,
+    1,
+    500
+  ],
+  "key": 1,
+  "final_val_acc": 0.517,
+  "final_attack_acc": 0.5208,
+  "final_probe_ge": 0,
+  "ckpt": "/data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4/source_s44/ckpt.pt",
+  "ckpt_bytes": 424484593
+}

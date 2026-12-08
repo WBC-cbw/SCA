@@ -1,0 +1,370 @@
+{
+  "device01": {
+    "zip": "D:\\sca_project\\CDPA_data\\XMEGA\\device01_dataset.zip",
+    "zip_bytes": 9028612,
+    "X_train_shape": [
+      25000,
+      500
+    ],
+    "X_attack_shape": [
+      5000,
+      500
+    ],
+    "dtype": "float32",
+    "key": 1,
+    "train_label_match": 1.0,
+    "attack_label_match": 1.0,
+    "mean": -5392.431640625,
+    "std": 6099.27880859375,
+    "min": -11886.0,
+    "max": 30440.0,
+    "p01": -11306.0,
+    "p99": 15365.0,
+    "train_label_counts": [
+      85,
+      756,
+      2784,
+      5415,
+      6945,
+      5443,
+      2743,
+      741,
+      88
+    ],
+    "attack_label_counts": [
+      16,
+      161,
+      534,
+      1126,
+      1406,
+      1052,
+      539,
+      140,
+      26
+    ],
+    "npz": "D:\\KimiData\\kimi\\tasks\\2026-10-09\\20-25-28-8c596874\\sca_repo\\outputs\\data\\xmega_npz\\device01.npz",
+    "npz_bytes": 9041019
+  },
+  "device02": {
+    "zip": "D:\\sca_project\\CDPA_data\\XMEGA\\device02_dataset.zip",
+    "zip_bytes": 9194545,
+    "X_train_shape": [
+      25000,
+      500
+    ],
+    "X_attack_shape": [
+      5000,
+      500
+    ],
+    "dtype": "float32",
+    "key": 2,
+    "train_label_match": 1.0,
+    "attack_label_match": 1.0,
+    "mean": -7446.18212890625,
+    "std": 6241.3076171875,
+    "min": -14495.0,
+    "max": 28701.0,
+    "p01": -13915.0,
+    "p99": 13336.0,
+    "train_label_counts": [
+      89,
+      823,
+      2832,
+      5406,
+      6676,
+      5557,
+      2751,
+      763,
+      103
+    ],
+    "attack_label_counts": [
+      16,
+      141,
+      522,
+      1052,
+      1385,
+      1175,
+      549,
+      144,
+      16
+    ],
+    "npz": "D:\\KimiData\\kimi\\tasks\\2026-10-09\\20-25-28-8c596874\\sca_repo\\outputs\\data\\xmega_npz\\device02.npz",
+    "npz_bytes": 9206630
+  },
+  "device03": {
+    "zip": "D:\\sca_project\\CDPA_data\\XMEGA\\device03_dataset.zip",
+    "zip_bytes": 9124734,
+    "X_train_shape": [
+      25000,
+      500
+    ],
+    "X_attack_shape": [
+      5000,
+      500
+    ],
+    "dtype": "float32",
+    "key": 3,
+    "train_label_match": 1.0,
+    "attack_label_match": 1.0,
+    "mean": -5248.91943359375,
+    "std": 6120.51123046875,
+    "min": -12176.0,
+    "max": 30440.0,
+    "p01": -11306.0,
+    "p99": 15365.0,
+    "train_label_counts": [
+      90,
+      747,
+      2788,
+      5455,
+      6867,
+      5490,
+      2664,
+      797,
+      102
+    ],
+    "attack_label_counts": [
+      23,
+      152,
+      555,
+      1090,
+      1375,
+      1101,
+      517,
+      168,
+      19
+    ],
+    "npz": "D:\\KimiData\\kimi\\tasks\\2026-10-09\\20-25-28-8c596874\\sca_repo\\outputs\\data\\xmega_npz\\device03.npz",
+    "npz_bytes": 9137237
+  },
+  "device04": {
+    "zip": "D:\\sca_project\\CDPA_data\\XMEGA\\device04_dataset.zip",
+    "zip_bytes": 8967048,
+    "X_train_shape": [
+      25000,
+      500
+    ],
+    "X_attack_shape": [
+      5000,
+      500
+    ],
+    "dtype": "float32",
+    "key": 4,
+    "train_label_match": 1.0,
+    "attack_label_match": 1.0,
+    "mean": -7635.03173828125,
+    "std": 6098.16162109375,
+    "min": -14495.0,
+    "max": 27831.0,
+    "p01": -13915.0,
+    "p99": 13336.0,
+    "train_label_counts": [
+      96,
+      785,
+      2691,
+      5522,
+      6831,
+      5453,
+      2724,
+      807,
+      91
+    ],
+    "attack_label_counts": [
+      19,
+      155,
+      521,
+      1115,
+      1410,
+      1061,
+      547,
+      157,
+      15
+    ],
+    "npz": "D:\\KimiData\\kimi\\tasks\\2026-10-09\\20-25-28-8c596874\\sca_repo\\outputs\\data\\xmega_npz\\device04.npz",
+    "npz_bytes": 8978923
+  },
+  "device05": {
+    "zip": "D:\\sca_project\\CDPA_data\\XMEGA\\device05_dataset.zip",
+    "zip_bytes": 9573934,
+    "X_train_shape": [
+      25000,
+      500
+    ],
+    "X_attack_shape": [
+      5000,
+      500
+    ],
+    "dtype": "float32",
+    "key": 5,
+    "train_label_match": 1.0,
+    "attack_label_match": 1.0,
+    "mean": -2105.6845703125,
+    "std": 6129.05322265625,
+    "min": -8437.0,
+    "max": 32512.0,
+    "p01": -7875.0,
+    "p99": 19688.0,
+    "train_label_counts": [
+      92,
+      810,
+      2628,
+      5578,
+      6864,
+      5503,
+      2642,
+      769,
+      114
+    ],
+    "attack_label_counts": [
+      30,
+      174,
+      583,
+      1108,
+      1308,
+      1034,
+      577,
+      162,
+      24
+    ],
+    "npz": "D:\\KimiData\\kimi\\tasks\\2026-10-09\\20-25-28-8c596874\\sca_repo\\outputs\\data\\xmega_npz\\device05.npz",
+    "npz_bytes": 9586278
+  },
+  "device06": {
+    "zip": "D:\\sca_project\\CDPA_data\\XMEGA\\device06_dataset.zip",
+    "zip_bytes": 9504561,
+    "X_train_shape": [
+      25000,
+      500
+    ],
+    "X_attack_shape": [
+      5000,
+      500
+    ],
+    "dtype": "float32",
+    "key": 6,
+    "train_label_match": 1.0,
+    "attack_label_match": 1.0,
+    "mean": -1494.757568359375,
+    "std": 6167.9755859375,
+    "min": -8156.0,
+    "max": 32512.0,
+    "p01": -7593.0,
+    "p99": 19969.0,
+    "train_label_counts": [
+      78,
+      759,
+      2740,
+      5407,
+      6898,
+      5454,
+      2794,
+      773,
+      97
+    ],
+    "attack_label_counts": [
+      29,
+      136,
+      517,
+      1137,
+      1410,
+      1069,
+      539,
+      143,
+      20
+    ],
+    "npz": "D:\\KimiData\\kimi\\tasks\\2026-10-09\\20-25-28-8c596874\\sca_repo\\outputs\\data\\xmega_npz\\device06.npz",
+    "npz_bytes": 9517010
+  },
+  "device07": {
+    "zip": "D:\\sca_project\\CDPA_data\\XMEGA\\device07_dataset.zip",
+    "zip_bytes": 9490808,
+    "X_train_shape": [
+      25000,
+      500
+    ],
+    "X_attack_shape": [
+      5000,
+      500
+    ],
+    "dtype": "float32",
+    "key": 7,
+    "train_label_match": 1.0,
+    "attack_label_match": 1.0,
+    "mean": -1334.1873779296875,
+    "std": 6114.3837890625,
+    "min": -7875.0,
+    "max": 32512.0,
+    "p01": -7312.0,
+    "p99": 19969.0,
+    "train_label_counts": [
+      101,
+      794,
+      2729,
+      5514,
+      6861,
+      5420,
+      2708,
+      780,
+      93
+    ],
+    "attack_label_counts": [
+      15,
+      138,
+      556,
+      1063,
+      1393,
+      1108,
+      543,
+      161,
+      23
+    ],
+    "npz": "D:\\KimiData\\kimi\\tasks\\2026-10-09\\20-25-28-8c596874\\sca_repo\\outputs\\data\\xmega_npz\\device07.npz",
+    "npz_bytes": 9503007
+  },
+  "device08": {
+    "zip": "D:\\sca_project\\CDPA_data\\XMEGA\\device08_dataset.zip",
+    "zip_bytes": 9251286,
+    "X_train_shape": [
+      25000,
+      500
+    ],
+    "X_attack_shape": [
+      5000,
+      500
+    ],
+    "dtype": "float32",
+    "key": 8,
+    "train_label_match": 1.0,
+    "attack_label_match": 1.0,
+    "mean": -1698.0625,
+    "std": 6165.091796875,
+    "min": -8437.0,
+    "max": 32512.0,
+    "p01": -7593.0,
+    "p99": 19688.0,
+    "train_label_counts": [
+      111,
+      734,
+      2753,
+      5565,
+      6789,
+      5404,
+      2793,
+      757,
+      94
+    ],
+    "attack_label_counts": [
+      9,
+      139,
+      561,
+      1063,
+      1394,
+      1116,
+      534,
+      165,
+      19
+    ],
+    "npz": "D:\\KimiData\\kimi\\tasks\\2026-10-09\\20-25-28-8c596874\\sca_repo\\outputs\\data\\xmega_npz\\device08.npz",
+    "npz_bytes": 9263158
+  }
+}
