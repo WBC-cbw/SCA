@@ -1,0 +1,17 @@
+shift,method,budget,n_seeds,n_stable,stable_ntge_mean,stable_ntge_sd,first_ntge_mean,ge10000_mean,accuracy_mean,ece_mean,top1_share_mean
+desync50,source_only,0,3,0,,,,22.67,0.00397,0.55643,0.111
+desync50,mean_scalar,1,3,0,,,,100.67,0.00383,0.63662,0.18267
+desync50,mean_scalar,10,3,0,,,,24.0,0.00413,0.55755,0.1114
+desync50,mean_scalar,100,3,0,,,,11.0,0.00423,0.56908,0.1182
+desync50,mean_scalar,500,3,0,,,,6.0,0.00453,0.57575,0.1274
+desync50,mean_scalar,45000,3,0,,,,9.33,0.0042,0.57224,0.12187
+desync50,mean_std_affine,1,3,0,,,,111.33,0.0037,0.64868,0.1826
+desync50,mean_std_affine,45000,3,0,,,,6.0,0.00467,0.5745,0.1287
+desync100,source_only,0,3,0,,,550.0,23.0,0.00467,0.70373,0.1834
+desync100,mean_scalar,1,3,0,,,500.0,42.33,0.00427,0.71854,0.17187
+desync100,mean_scalar,10,3,0,,,,20.67,0.00477,0.70398,0.1832
+desync100,mean_scalar,100,3,0,,,,16.67,0.0048,0.71639,0.16797
+desync100,mean_scalar,500,3,0,,,600.0,15.33,0.00483,0.71942,0.16257
+desync100,mean_scalar,45000,3,0,,,,16.33,0.0048,0.71685,0.16697
+desync100,mean_std_affine,1,3,0,,,500.0,38.67,0.00413,0.70884,0.18437
+desync100,mean_std_affine,45000,3,0,,,600.0,14.67,0.00503,0.72117,0.1589

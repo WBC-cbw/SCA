@@ -1,0 +1,23 @@
+{
+  "mean_estimation_line": "mu = float(adapt[:n].mean()) if n > 0 else 0.0",
+  "mean_apply_line": "x = ((xa - mu) / src_std)[:, None, :]",
+  "attack_mean_line": "mu = attack_mean",
+  "affine_mean_line": "mu, sd = float(xtr.mean()), float(xtr.std())",
+  "affine_apply_line": "xan = ((xa - mu) / sd)[:, None, :]",
+  "sha256": {
+    "target_mean_control.py": "cb7bc2ebdcb7a7f634a70a7c1c7f021d847719346b11ab1eaec21df5b18fc87e",
+    "target_affine_control.py": "0d8801cdb5bc20487cd84a9dbbce921f8f41f6cc740c3059ed29adb41bf48a33"
+  },
+  "data_flow": [
+    "device01 X_train[:20000] -> src_mean, src_std (标量)",
+    "target_adapt X_train[:n] -> mu_t = float(array.mean()) (1 个标量 DC)",
+    "target_attack X -> (X - mu_t) / src_std -> 源模型 -> probs",
+    "target_attack plaintext/key/Y 仅用于推理后的 GE/accuracy，不进入 mu_t"
+  ],
+  "tests": {
+    "scalar_vs_vector": "pass",
+    "attack_independence": "pass",
+    "affine_order": "pass",
+    "ge_true_hw": "pass"
+  }
+}

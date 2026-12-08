@@ -1,0 +1,2342 @@
+[
+  {
+    "run": "aug_mmd_device02_s42",
+    "method": "aug_mmd",
+    "target": "device02",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.2816,
+    "ece_15bin": 0.18913757286667823,
+    "top1_share": 0.2814,
+    "mean_entropy_nats": 1.1896641605852247,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 37,
+        "stable": 44,
+        "ge_at": {
+          "1": 195.5,
+          "5": 209.0,
+          "10": 83.0,
+          "20": 5.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 40,
+        "stable": 40,
+        "ge_at": {
+          "5": 209.0,
+          "10": 83.0,
+          "20": 5.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 40,
+        "stable": 40,
+        "ge_at": {
+          "10": 83.0,
+          "20": 5.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 37,
+    "ntge_stable_step1": 44,
+    "ge1": 195.5,
+    "ge5": 209.0,
+    "ge10": 83.0,
+    "ge20": 5.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25044,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_mmd_device02_s43",
+    "method": "aug_mmd",
+    "target": "device02",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.3022,
+    "ece_15bin": 0.19022991010546686,
+    "top1_share": 0.3252,
+    "mean_entropy_nats": 1.1427835194062197,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 9,
+        "stable": 25,
+        "ge_at": {
+          "1": 195.5,
+          "5": 12.0,
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 15,
+        "stable": 15,
+        "ge_at": {
+          "5": 12.0,
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 20,
+        "stable": 20,
+        "ge_at": {
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 9,
+    "ntge_stable_step1": 25,
+    "ge1": 195.5,
+    "ge5": 12.0,
+    "ge10": 1.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25025,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_mmd_device02_s44",
+    "method": "aug_mmd",
+    "target": "device02",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.304,
+    "ece_15bin": 0.17963674209713937,
+    "top1_share": 0.2812,
+    "mean_entropy_nats": 1.1517297940315798,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 23,
+        "stable": 29,
+        "ge_at": {
+          "1": 139.5,
+          "5": 142.0,
+          "10": 35.0,
+          "20": 1.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 25,
+        "stable": 25,
+        "ge_at": {
+          "5": 142.0,
+          "10": 35.0,
+          "20": 1.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 30,
+        "stable": 30,
+        "ge_at": {
+          "10": 35.0,
+          "20": 1.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 23,
+    "ntge_stable_step1": 29,
+    "ge1": 139.5,
+    "ge5": 142.0,
+    "ge10": 35.0,
+    "ge20": 1.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25029,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_mmd_device04_s42",
+    "method": "aug_mmd",
+    "target": "device04",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.3824,
+    "ece_15bin": 0.08888037809133528,
+    "top1_share": 0.2902,
+    "mean_entropy_nats": 1.1869563583068004,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 9,
+        "stable": 29,
+        "ge_at": {
+          "1": 27.5,
+          "5": 9.0,
+          "10": 7.0,
+          "20": 5.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 30,
+        "stable": 30,
+        "ge_at": {
+          "5": 9.0,
+          "10": 7.0,
+          "20": 5.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 30,
+        "stable": 30,
+        "ge_at": {
+          "10": 7.0,
+          "20": 5.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 9,
+    "ntge_stable_step1": 29,
+    "ge1": 27.5,
+    "ge5": 9.0,
+    "ge10": 7.0,
+    "ge20": 5.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25029,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_mmd_device04_s43",
+    "method": "aug_mmd",
+    "target": "device04",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.3412,
+    "ece_15bin": 0.15442332953810692,
+    "top1_share": 0.3196,
+    "mean_entropy_nats": 1.1335783194061746,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 9,
+        "stable": 18,
+        "ge_at": {
+          "1": 27.5,
+          "5": 27.0,
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 20,
+        "stable": 20,
+        "ge_at": {
+          "5": 27.0,
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 20,
+        "stable": 20,
+        "ge_at": {
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 9,
+    "ntge_stable_step1": 18,
+    "ge1": 27.5,
+    "ge5": 27.0,
+    "ge10": 1.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25018,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_mmd_device04_s44",
+    "method": "aug_mmd",
+    "target": "device04",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.422,
+    "ece_15bin": 0.06761667352318765,
+    "top1_share": 0.291,
+    "mean_entropy_nats": 1.141073202377254,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 29,
+        "stable": 29,
+        "ge_at": {
+          "1": 153.5,
+          "5": 39.0,
+          "10": 16.0,
+          "20": 6.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 30,
+        "stable": 30,
+        "ge_at": {
+          "5": 39.0,
+          "10": 16.0,
+          "20": 6.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 30,
+        "stable": 30,
+        "ge_at": {
+          "10": 16.0,
+          "20": 6.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 29,
+    "ntge_stable_step1": 29,
+    "ge1": 153.5,
+    "ge5": 39.0,
+    "ge10": 16.0,
+    "ge20": 6.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25029,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_only_device02_s42",
+    "method": "aug_only",
+    "target": "device02",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.2318,
+    "ece_15bin": 0.5130918321371079,
+    "top1_share": 0.8574,
+    "mean_entropy_nats": 0.641167406457112,
+    "confident_wrong_ge_0.9": 0.0356,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 105,
+        "stable": 177,
+        "ge_at": {
+          "1": 223.5,
+          "5": 209.0,
+          "10": 151.0,
+          "20": 82.0,
+          "50": 21.0,
+          "100": 1.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 105,
+        "stable": 180,
+        "ge_at": {
+          "5": 209.0,
+          "10": 151.0,
+          "20": 82.0,
+          "50": 21.0,
+          "100": 1.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 110,
+        "stable": 170,
+        "ge_at": {
+          "10": 151.0,
+          "20": 82.0,
+          "50": 21.0,
+          "100": 1.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 105,
+    "ntge_stable_step1": 177,
+    "ge1": 223.5,
+    "ge5": 209.0,
+    "ge10": 151.0,
+    "ge20": 82.0,
+    "ge50": 21.0,
+    "ge100": 1.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25177,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_only_device02_s43",
+    "method": "aug_only",
+    "target": "device02",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.497,
+    "ece_15bin": 0.03761316720247269,
+    "top1_share": 0.368,
+    "mean_entropy_nats": 1.0462675645535855,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 11,
+        "stable": 11,
+        "ge_at": {
+          "1": 139.5,
+          "5": 21.0,
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 15,
+        "stable": 15,
+        "ge_at": {
+          "5": 21.0,
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 20,
+        "stable": 20,
+        "ge_at": {
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 11,
+    "ntge_stable_step1": 11,
+    "ge1": 139.5,
+    "ge5": 21.0,
+    "ge10": 1.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25011,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_only_device02_s44",
+    "method": "aug_only",
+    "target": "device02",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.1118,
+    "ece_15bin": 0.515356747198105,
+    "top1_share": 0.4554,
+    "mean_entropy_nats": 0.8564157850269577,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 96,
+        "stable": 165,
+        "ge_at": {
+          "1": 231.5,
+          "5": 211.0,
+          "10": 133.0,
+          "20": 95.0,
+          "50": 32.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 100,
+        "stable": 165,
+        "ge_at": {
+          "5": 211.0,
+          "10": 133.0,
+          "20": 95.0,
+          "50": 32.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 100,
+        "stable": 170,
+        "ge_at": {
+          "10": 133.0,
+          "20": 95.0,
+          "50": 32.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 96,
+    "ntge_stable_step1": 165,
+    "ge1": 231.5,
+    "ge5": 211.0,
+    "ge10": 133.0,
+    "ge20": 95.0,
+    "ge50": 32.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25165,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_only_device04_s42",
+    "method": "aug_only",
+    "target": "device04",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.0444,
+    "ece_15bin": 0.575189080274105,
+    "top1_share": 0.6652,
+    "mean_entropy_nats": 0.8295027345993548,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 62,
+        "stable": 362,
+        "ge_at": {
+          "1": 63.5,
+          "5": 42.0,
+          "10": 27.0,
+          "20": 26.0,
+          "50": 5.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 65,
+        "stable": 365,
+        "ge_at": {
+          "5": 42.0,
+          "10": 27.0,
+          "20": 26.0,
+          "50": 5.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 70,
+        "stable": 370,
+        "ge_at": {
+          "10": 27.0,
+          "20": 26.0,
+          "50": 5.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 62,
+    "ntge_stable_step1": 362,
+    "ge1": 63.5,
+    "ge5": 42.0,
+    "ge10": 27.0,
+    "ge20": 26.0,
+    "ge50": 5.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25362,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_only_device04_s43",
+    "method": "aug_only",
+    "target": "device04",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.0236,
+    "ece_15bin": 0.473373323315382,
+    "top1_share": 0.325,
+    "mean_entropy_nats": 1.10224557871738,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 29,
+        "stable": 38,
+        "ge_at": {
+          "1": 63.5,
+          "5": 20.0,
+          "10": 14.0,
+          "20": 8.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 30,
+        "stable": 30,
+        "ge_at": {
+          "5": 20.0,
+          "10": 14.0,
+          "20": 8.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 30,
+        "stable": 30,
+        "ge_at": {
+          "10": 14.0,
+          "20": 8.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 29,
+    "ntge_stable_step1": 38,
+    "ge1": 63.5,
+    "ge5": 20.0,
+    "ge10": 14.0,
+    "ge20": 8.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25038,
+    "sr5000": 1
+  },
+  {
+    "run": "aug_only_device04_s44",
+    "method": "aug_only",
+    "target": "device04",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.0058,
+    "ece_15bin": 0.5540688855588436,
+    "top1_share": 0.3926,
+    "mean_entropy_nats": 0.9445775843021638,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 51,
+        "stable": 59,
+        "ge_at": {
+          "1": 64.5,
+          "5": 34.0,
+          "10": 23.0,
+          "20": 21.0,
+          "50": 1.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 60,
+        "stable": 60,
+        "ge_at": {
+          "5": 34.0,
+          "10": 23.0,
+          "20": 21.0,
+          "50": 1.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 60,
+        "stable": 60,
+        "ge_at": {
+          "10": 23.0,
+          "20": 21.0,
+          "50": 1.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 51,
+    "ntge_stable_step1": 59,
+    "ge1": 64.5,
+    "ge5": 34.0,
+    "ge10": 23.0,
+    "ge20": 21.0,
+    "ge50": 1.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25059,
+    "sr5000": 1
+  },
+  {
+    "run": "cdan_sca_device02_s42",
+    "method": "cdan_sca",
+    "target": "device02",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.496,
+    "ece_15bin": 0.04186655771136286,
+    "top1_share": 0.309,
+    "mean_entropy_nats": 1.041444035516476,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 5,
+        "stable": 12,
+        "ge_at": {
+          "1": 13.5,
+          "5": 0.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 5,
+        "stable": 5,
+        "ge_at": {
+          "5": 0.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 5,
+    "ntge_stable_step1": 12,
+    "ge1": 13.5,
+    "ge5": 0.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25012,
+    "sr5000": 1
+  },
+  {
+    "run": "cdan_sca_device02_s43",
+    "method": "cdan_sca",
+    "target": "device02",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.5212,
+    "ece_15bin": 0.04945478369593622,
+    "top1_share": 0.371,
+    "mean_entropy_nats": 0.9922361144978328,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 9,
+        "stable": 9,
+        "ge_at": {
+          "1": 13.5,
+          "5": 4.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "5": 4.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 9,
+    "ntge_stable_step1": 9,
+    "ge1": 13.5,
+    "ge5": 4.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25009,
+    "sr5000": 1
+  },
+  {
+    "run": "cdan_sca_device02_s44",
+    "method": "cdan_sca",
+    "target": "device02",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.4986,
+    "ece_15bin": 0.0556650742828846,
+    "top1_share": 0.3212,
+    "mean_entropy_nats": 1.020568142070681,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 9,
+        "stable": 9,
+        "ge_at": {
+          "1": 13.5,
+          "5": 4.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "5": 4.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 9,
+    "ntge_stable_step1": 9,
+    "ge1": 13.5,
+    "ge5": 4.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25009,
+    "sr5000": 1
+  },
+  {
+    "run": "cdan_sca_device04_s42",
+    "method": "cdan_sca",
+    "target": "device04",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.552,
+    "ece_15bin": 0.016955063974857333,
+    "top1_share": 0.3102,
+    "mean_entropy_nats": 1.0402951104401588,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 11,
+        "stable": 11,
+        "ge_at": {
+          "1": 97.5,
+          "5": 21.0,
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 15,
+        "stable": 15,
+        "ge_at": {
+          "5": 21.0,
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 20,
+        "stable": 20,
+        "ge_at": {
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 11,
+    "ntge_stable_step1": 11,
+    "ge1": 97.5,
+    "ge5": 21.0,
+    "ge10": 1.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25011,
+    "sr5000": 1
+  },
+  {
+    "run": "cdan_sca_device04_s43",
+    "method": "cdan_sca",
+    "target": "device04",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.4986,
+    "ece_15bin": 0.06709569773674011,
+    "top1_share": 0.394,
+    "mean_entropy_nats": 0.9865486136157205,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 8,
+        "stable": 8,
+        "ge_at": {
+          "1": 97.5,
+          "5": 8.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "5": 8.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 8,
+    "ntge_stable_step1": 8,
+    "ge1": 97.5,
+    "ge5": 8.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25008,
+    "sr5000": 1
+  },
+  {
+    "run": "cdan_sca_device04_s44",
+    "method": "cdan_sca",
+    "target": "device04",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.4392,
+    "ece_15bin": 0.12311467022895813,
+    "top1_share": 0.3804,
+    "mean_entropy_nats": 0.9996657216989941,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 13,
+        "stable": 20,
+        "ge_at": {
+          "1": 153.5,
+          "5": 20.0,
+          "10": 4.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 15,
+        "stable": 15,
+        "ge_at": {
+          "5": 20.0,
+          "10": 4.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 20,
+        "stable": 20,
+        "ge_at": {
+          "10": 4.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 13,
+    "ntge_stable_step1": 20,
+    "ge1": 153.5,
+    "ge5": 20.0,
+    "ge10": 4.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25020,
+    "sr5000": 1
+  },
+  {
+    "run": "cdpa_mmd_device02_s42",
+    "method": "cdpa_mmd",
+    "target": "device02",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.4922,
+    "ece_15bin": 0.03838108226060866,
+    "top1_share": 0.3198,
+    "mean_entropy_nats": 1.060347651186546,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 5,
+        "stable": 12,
+        "ge_at": {
+          "1": 69.5,
+          "5": 0.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 5,
+        "stable": 5,
+        "ge_at": {
+          "5": 0.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 5,
+    "ntge_stable_step1": 12,
+    "ge1": 69.5,
+    "ge5": 0.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25012,
+    "sr5000": 1
+  },
+  {
+    "run": "cdpa_mmd_device02_s43",
+    "method": "cdpa_mmd",
+    "target": "device02",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.54,
+    "ece_15bin": 0.023397521793842312,
+    "top1_share": 0.3578,
+    "mean_entropy_nats": 1.0206579268094083,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 7,
+        "stable": 7,
+        "ge_at": {
+          "1": 69.5,
+          "5": 5.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "5": 5.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 7,
+    "ntge_stable_step1": 7,
+    "ge1": 69.5,
+    "ge5": 5.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25007,
+    "sr5000": 1
+  },
+  {
+    "run": "cdpa_mmd_device02_s44",
+    "method": "cdpa_mmd",
+    "target": "device02",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.4912,
+    "ece_15bin": 0.05884564689397814,
+    "top1_share": 0.3216,
+    "mean_entropy_nats": 1.0315120859464055,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 6,
+        "stable": 12,
+        "ge_at": {
+          "1": 13.5,
+          "5": 1.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "5": 1.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 6,
+    "ntge_stable_step1": 12,
+    "ge1": 13.5,
+    "ge5": 1.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25012,
+    "sr5000": 1
+  },
+  {
+    "run": "cdpa_mmd_device04_s42",
+    "method": "cdpa_mmd",
+    "target": "device04",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.5454,
+    "ece_15bin": 0.016730564850568768,
+    "top1_share": 0.324,
+    "mean_entropy_nats": 1.049638676762773,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 12,
+        "stable": 12,
+        "ge_at": {
+          "1": 153.5,
+          "5": 44.0,
+          "10": 4.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 15,
+        "stable": 15,
+        "ge_at": {
+          "5": 44.0,
+          "10": 4.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 20,
+        "stable": 20,
+        "ge_at": {
+          "10": 4.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 12,
+    "ntge_stable_step1": 12,
+    "ge1": 153.5,
+    "ge5": 44.0,
+    "ge10": 4.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25012,
+    "sr5000": 1
+  },
+  {
+    "run": "cdpa_mmd_device04_s43",
+    "method": "cdpa_mmd",
+    "target": "device04",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.5192,
+    "ece_15bin": 0.03042398486733436,
+    "top1_share": 0.3562,
+    "mean_entropy_nats": 1.0147231824572587,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 9,
+        "stable": 9,
+        "ge_at": {
+          "1": 97.5,
+          "5": 18.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "5": 18.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 9,
+    "ntge_stable_step1": 9,
+    "ge1": 97.5,
+    "ge5": 18.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25009,
+    "sr5000": 1
+  },
+  {
+    "run": "cdpa_mmd_device04_s44",
+    "method": "cdpa_mmd",
+    "target": "device04",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.5234,
+    "ece_15bin": 0.028316605848073998,
+    "top1_share": 0.3382,
+    "mean_entropy_nats": 1.0137615784586727,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 11,
+        "stable": 11,
+        "ge_at": {
+          "1": 153.5,
+          "5": 42.0,
+          "10": 4.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 15,
+        "stable": 15,
+        "ge_at": {
+          "5": 42.0,
+          "10": 4.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 20,
+        "stable": 20,
+        "ge_at": {
+          "10": 4.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 11,
+    "ntge_stable_step1": 11,
+    "ge1": 153.5,
+    "ge5": 42.0,
+    "ge10": 4.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25011,
+    "sr5000": 1
+  },
+  {
+    "run": "dann_device02_s42",
+    "method": "dann",
+    "target": "device02",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.5136,
+    "ece_15bin": 0.021704034364223492,
+    "top1_share": 0.3206,
+    "mean_entropy_nats": 1.0708925109614738,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 6,
+        "stable": 12,
+        "ge_at": {
+          "1": 13.5,
+          "5": 1.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "5": 1.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 6,
+    "ntge_stable_step1": 12,
+    "ge1": 13.5,
+    "ge5": 1.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25012,
+    "sr5000": 1
+  },
+  {
+    "run": "dann_device02_s43",
+    "method": "dann",
+    "target": "device02",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.5496,
+    "ece_15bin": 0.03621347464919089,
+    "top1_share": 0.3624,
+    "mean_entropy_nats": 1.0791433319460249,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 7,
+        "stable": 7,
+        "ge_at": {
+          "1": 13.5,
+          "5": 1.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "5": 1.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 7,
+    "ntge_stable_step1": 7,
+    "ge1": 13.5,
+    "ge5": 1.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25007,
+    "sr5000": 1
+  },
+  {
+    "run": "dann_device02_s44",
+    "method": "dann",
+    "target": "device02",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.502,
+    "ece_15bin": 0.02443072305917737,
+    "top1_share": 0.3284,
+    "mean_entropy_nats": 1.0703426413037966,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 9,
+        "stable": 9,
+        "ge_at": {
+          "1": 13.5,
+          "5": 3.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "5": 3.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 9,
+    "ntge_stable_step1": 9,
+    "ge1": 13.5,
+    "ge5": 3.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25009,
+    "sr5000": 1
+  },
+  {
+    "run": "dann_device04_s42",
+    "method": "dann",
+    "target": "device04",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.5192,
+    "ece_15bin": 0.048950049841403956,
+    "top1_share": 0.336,
+    "mean_entropy_nats": 1.1885650458059618,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 12,
+        "stable": 12,
+        "ge_at": {
+          "1": 97.5,
+          "5": 23.0,
+          "10": 2.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 15,
+        "stable": 15,
+        "ge_at": {
+          "5": 23.0,
+          "10": 2.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 20,
+        "stable": 20,
+        "ge_at": {
+          "10": 2.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 12,
+    "ntge_stable_step1": 12,
+    "ge1": 97.5,
+    "ge5": 23.0,
+    "ge10": 2.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25012,
+    "sr5000": 1
+  },
+  {
+    "run": "dann_device04_s43",
+    "method": "dann",
+    "target": "device04",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.5066,
+    "ece_15bin": 0.0258971656024456,
+    "top1_share": 0.3602,
+    "mean_entropy_nats": 1.1684458102814628,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 9,
+        "stable": 9,
+        "ge_at": {
+          "1": 97.5,
+          "5": 6.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "5": 6.0,
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 10,
+        "stable": 10,
+        "ge_at": {
+          "10": 0.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 9,
+    "ntge_stable_step1": 9,
+    "ge1": 97.5,
+    "ge5": 6.0,
+    "ge10": 0.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25009,
+    "sr5000": 1
+  },
+  {
+    "run": "dann_device04_s44",
+    "method": "dann",
+    "target": "device04",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.4864,
+    "ece_15bin": 0.018516099417209584,
+    "top1_share": 0.328,
+    "mean_entropy_nats": 1.1540253487729453,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 25000,
+    "curves": {
+      "step1": {
+        "first": 9,
+        "stable": 11,
+        "ge_at": {
+          "1": 97.5,
+          "5": 14.0,
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 15,
+        "stable": 15,
+        "ge_at": {
+          "5": 14.0,
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 20,
+        "stable": 20,
+        "ge_at": {
+          "10": 1.0,
+          "20": 0.0,
+          "50": 0.0,
+          "100": 0.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 9,
+    "ntge_stable_step1": 11,
+    "ge1": 97.5,
+    "ge5": 14.0,
+    "ge10": 1.0,
+    "ge20": 0.0,
+    "ge50": 0.0,
+    "ge100": 0.0,
+    "ge5000": 0.0,
+    "n_total_stable": 25011,
+    "sr5000": 1
+  },
+  {
+    "run": "source_only_device02_s42",
+    "method": "source_only",
+    "target": "device02",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.0292,
+    "ece_15bin": 0.45583137657642364,
+    "top1_share": 0.5312,
+    "mean_entropy_nats": 1.165052758071473,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 0,
+    "curves": {
+      "step1": {
+        "first": 204,
+        "stable": 216,
+        "ge_at": {
+          "1": 232.5,
+          "5": 207.0,
+          "10": 157.0,
+          "20": 144.0,
+          "50": 89.0,
+          "100": 12.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 220,
+        "stable": 220,
+        "ge_at": {
+          "5": 207.0,
+          "10": 157.0,
+          "20": 144.0,
+          "50": 89.0,
+          "100": 12.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 220,
+        "stable": 220,
+        "ge_at": {
+          "10": 157.0,
+          "20": 144.0,
+          "50": 89.0,
+          "100": 12.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 204,
+    "ntge_stable_step1": 216,
+    "ge1": 232.5,
+    "ge5": 207.0,
+    "ge10": 157.0,
+    "ge20": 144.0,
+    "ge50": 89.0,
+    "ge100": 12.0,
+    "ge5000": 0.0,
+    "n_total_stable": 216,
+    "sr5000": 1
+  },
+  {
+    "run": "source_only_device02_s43",
+    "method": "source_only",
+    "target": "device02",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.0374,
+    "ece_15bin": 0.4027389073014259,
+    "top1_share": 0.3512,
+    "mean_entropy_nats": 1.2308233177092107,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 0,
+    "curves": {
+      "step1": {
+        "first": 108,
+        "stable": 167,
+        "ge_at": {
+          "1": 232.5,
+          "5": 172.0,
+          "10": 122.0,
+          "20": 97.0,
+          "50": 48.0,
+          "100": 4.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 170,
+        "stable": 170,
+        "ge_at": {
+          "5": 172.0,
+          "10": 122.0,
+          "20": 97.0,
+          "50": 48.0,
+          "100": 4.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 170,
+        "stable": 170,
+        "ge_at": {
+          "10": 122.0,
+          "20": 97.0,
+          "50": 48.0,
+          "100": 4.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 108,
+    "ntge_stable_step1": 167,
+    "ge1": 232.5,
+    "ge5": 172.0,
+    "ge10": 122.0,
+    "ge20": 97.0,
+    "ge50": 48.0,
+    "ge100": 4.0,
+    "ge5000": 0.0,
+    "n_total_stable": 167,
+    "sr5000": 1
+  },
+  {
+    "run": "source_only_device02_s44",
+    "method": "source_only",
+    "target": "device02",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.0282,
+    "ece_15bin": 0.40654393657445903,
+    "top1_share": 0.5792,
+    "mean_entropy_nats": 1.2130241315146235,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 0,
+    "curves": {
+      "step1": {
+        "first": 223,
+        "stable": 465,
+        "ge_at": {
+          "1": 232.5,
+          "5": 210.0,
+          "10": 160.0,
+          "20": 160.0,
+          "50": 103.0,
+          "100": 25.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 235,
+        "stable": 465,
+        "ge_at": {
+          "5": 210.0,
+          "10": 160.0,
+          "20": 160.0,
+          "50": 103.0,
+          "100": 25.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 250,
+        "stable": 470,
+        "ge_at": {
+          "10": 160.0,
+          "20": 160.0,
+          "50": 103.0,
+          "100": 25.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 223,
+    "ntge_stable_step1": 465,
+    "ge1": 232.5,
+    "ge5": 210.0,
+    "ge10": 160.0,
+    "ge20": 160.0,
+    "ge50": 103.0,
+    "ge100": 25.0,
+    "ge5000": 0.0,
+    "n_total_stable": 465,
+    "sr5000": 1
+  },
+  {
+    "run": "source_only_device04_s42",
+    "method": "source_only",
+    "target": "device04",
+    "seed": 42,
+    "n_attack": 5000,
+    "accuracy": 0.031,
+    "ece_15bin": 0.4854309864640236,
+    "top1_share": 0.997,
+    "mean_entropy_nats": 1.0765203344584429,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 0,
+    "curves": {
+      "step1": {
+        "first": 64,
+        "stable": 2457,
+        "ge_at": {
+          "1": 64.5,
+          "5": 46.0,
+          "10": 32.0,
+          "20": 37.0,
+          "50": 14.0,
+          "100": 3.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 805,
+        "stable": 2460,
+        "ge_at": {
+          "5": 46.0,
+          "10": 32.0,
+          "20": 37.0,
+          "50": 14.0,
+          "100": 3.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 830,
+        "stable": 2450,
+        "ge_at": {
+          "10": 32.0,
+          "20": 37.0,
+          "50": 14.0,
+          "100": 3.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 64,
+    "ntge_stable_step1": 2457,
+    "ge1": 64.5,
+    "ge5": 46.0,
+    "ge10": 32.0,
+    "ge20": 37.0,
+    "ge50": 14.0,
+    "ge100": 3.0,
+    "ge5000": 0.0,
+    "n_total_stable": 2457,
+    "sr5000": 1
+  },
+  {
+    "run": "source_only_device04_s43",
+    "method": "source_only",
+    "target": "device04",
+    "seed": 43,
+    "n_attack": 5000,
+    "accuracy": 0.031,
+    "ece_15bin": 0.3911573451697826,
+    "top1_share": 0.7936,
+    "mean_entropy_nats": 1.177915768116656,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 0,
+    "curves": {
+      "step1": {
+        "first": 64,
+        "stable": 628,
+        "ge_at": {
+          "1": 64.5,
+          "5": 46.0,
+          "10": 31.0,
+          "20": 34.0,
+          "50": 11.0,
+          "100": 1.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 65,
+        "stable": 610,
+        "ge_at": {
+          "5": 46.0,
+          "10": 31.0,
+          "20": 34.0,
+          "50": 11.0,
+          "100": 1.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 190,
+        "stable": 610,
+        "ge_at": {
+          "10": 31.0,
+          "20": 34.0,
+          "50": 11.0,
+          "100": 1.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 64,
+    "ntge_stable_step1": 628,
+    "ge1": 64.5,
+    "ge5": 46.0,
+    "ge10": 31.0,
+    "ge20": 34.0,
+    "ge50": 11.0,
+    "ge100": 1.0,
+    "ge5000": 0.0,
+    "n_total_stable": 628,
+    "sr5000": 1
+  },
+  {
+    "run": "source_only_device04_s44",
+    "method": "source_only",
+    "target": "device04",
+    "seed": 44,
+    "n_attack": 5000,
+    "accuracy": 0.031,
+    "ece_15bin": 0.38171803962588313,
+    "top1_share": 0.9448,
+    "mean_entropy_nats": 1.1626461139102244,
+    "confident_wrong_ge_0.9": 0.0,
+    "target_adapt_used": 0,
+    "curves": {
+      "step1": {
+        "first": 64,
+        "stable": 1897,
+        "ge_at": {
+          "1": 64.5,
+          "5": 46.0,
+          "10": 32.0,
+          "20": 37.0,
+          "50": 13.0,
+          "100": 2.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 5000
+      },
+      "step5": {
+        "first": 190,
+        "stable": 1900,
+        "ge_at": {
+          "5": 46.0,
+          "10": 32.0,
+          "20": 37.0,
+          "50": 13.0,
+          "100": 2.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 1000
+      },
+      "step10": {
+        "first": 190,
+        "stable": 1900,
+        "ge_at": {
+          "10": 32.0,
+          "20": 37.0,
+          "50": 13.0,
+          "100": 2.0
+        },
+        "ge_5000": 0.0,
+        "n_points": 500
+      }
+    },
+    "ntge_first_step1": 64,
+    "ntge_stable_step1": 1897,
+    "ge1": 64.5,
+    "ge5": 46.0,
+    "ge10": 32.0,
+    "ge20": 37.0,
+    "ge50": 13.0,
+    "ge100": 2.0,
+    "ge5000": 0.0,
+    "n_total_stable": 1897,
+    "sr5000": 1
+  }
+]

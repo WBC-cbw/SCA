@@ -1,0 +1,83 @@
+{
+  "experiment": "a_e5_offset_controls",
+  "description": "A-E5 跨设备偏移类型与简单基线复核",
+  "source_device": "device01",
+  "target_devices": [
+    "device02",
+    "device04",
+    "device05",
+    "device06",
+    "device07",
+    "device08"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "xmega": {
+    "source_train": "device01 X_train[0:20000]",
+    "source_val": "device01 X_train[20000:25000]",
+    "target_adapt": "target X_train[0:25000], X only",
+    "target_attack": "target X_attack[0:5000], Y only eval",
+    "label": "HW(Sbox[p xor key]) 9 classes",
+    "ntge_censor": 5000,
+    "main_step": 1
+  },
+  "ascad": {
+    "source": "ASCAD fixed-key Profiling[:45000]",
+    "source_val": "Profiling[45000:50000]",
+    "target_adapt": "desync Profiling[:45000], X only",
+    "target_attack": "desync Attack 10000, Y only eval",
+    "label": "Sbox 256 class ID",
+    "ntge_censor": 10000,
+    "main_step": 100
+  },
+  "controls": {
+    "mean_scalar_budgets": [
+      1,
+      10,
+      100,
+      500,
+      25000
+    ],
+    "ascad_mean_budgets": [
+      1,
+      10,
+      100,
+      500,
+      45000
+    ],
+    "affine_budgets": [
+      1,
+      25000
+    ]
+  },
+  "methods": [
+    "source_only",
+    "mean_scalar",
+    "mean_std_affine",
+    "cdpa_mmd",
+    "dann",
+    "cdan_sca",
+    "aug_only",
+    "aug_mmd"
+  ],
+  "n_total_definition": "stable NTGE + target_adapt traces used; Source Only 0",
+  "new_training": {
+    "runs": 12,
+    "method": "cdpa_mmd",
+    "device": "device05-08",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "notes": [
+    "target_adapt labels never used for training/model selection/hyperparameter tuning",
+    "mean budget n is prefix, not selected by GE",
+    "3 seeds descriptive only",
+    "XMEGA 9-class HW and ASCAD 256-class ID NTGE not comparable"
+  ]
+}
