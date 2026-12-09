@@ -45,6 +45,8 @@ def main():
     files = [{"path": rel, "bytes": p.stat().st_size, "sha256": sha256(p)}
              for rel, p in iter_files(HERE)]
     remote = json.loads((HERE / "manifests/remote_models.json").read_text(encoding="utf-8"))
+    remote_hash_path = HERE / "manifests/remote_hashes_c2_lambda0.json"
+    remote_hashes = json.loads(remote_hash_path.read_text(encoding="utf-8")) if remote_hash_path.exists() else {"items": []}
     data_dir = Path("D:/sca_project/CDPA_data/XMEGA")
     datasets = []
     for p in sorted(data_dir.glob("device*_dataset.zip")):
@@ -58,6 +60,11 @@ def main():
     for pp in sorted((HERE / "results/runs").glob("*/predictions_attack.npy")):
         preds.append({"run": pp.parent.name, "bytes": pp.stat().st_size,
                       "sha256": sha256(pp)})
+    remote_items = remote_hashes.get("items", [])
+    with (HERE / "manifests/remote_artifact_hashes.csv").open("w", newline="", encoding="utf-8") as f:
+        f.write("category,path,bytes,sha256\n")
+        for r in remote_items:
+            f.write(f"{r['category']},{r['path']},{r['bytes']},{r['sha256']}\n")
     with (HERE / "manifests/prediction_hashes.csv").open("w", newline="", encoding="utf-8") as f:
         f.write("run,bytes,sha256\n")
         for r in preds:
@@ -78,14 +85,23 @@ def main():
         },
         "predictions": {"count": len(preds), "bytes": sum(p["bytes"] for p in preds),
                         "hashes_csv": "manifests/prediction_hashes.csv"},
+        "remote_artifacts": {
+            "location": "GPU server /data/ai4sci4/uda_sca_2026/repo (not in git)",
+            "count": len(remote_items),
+            "bytes": sum(r["bytes"] for r in remote_items),
+            "categories": {c: sum(1 for r in remote_items if r["category"] == c) for c in sorted({r["category"] for r in remote_items})},
+            "hashes_csv": "manifests/remote_artifact_hashes.csv",
+        },
         "datasets": datasets,
         "notes": [
-            "A-E5 只新增 12 个 CDPA-MMD 适应 run（device05-08），不保存 ckpt；predictions_attack.npy 保留用于 step1 复核，已由 .gitignore 排除。",
-            "A-E4 的 3 个源 ckpt 被复用，未复制到 A-E5；sha256 见 archived_models。",
+            "A-E5 新增 30 个训练 run：C1 12 个 CDPA-MMD（device05-08）、C2 6 个源模型 + 6 个 CDPA-MMD、λ=0 6 个；C1/λ=0 不保存 ckpt，predictions_attack.npy 保留用于 step1 复核，已由 .gitignore 排除。",
+            "A-E4 的 3 个源 ckpt 被复用；C2 的 6 个源模型 ckpt 存在服务器 outputs/models/a_e5_c2/，sha256 见 remote_artifact_hashes.csv。",
             "72 个 C1 控制、120 个 A3 单轨迹抽样与本轮 240 个 followup 单轨迹抽样都是推理，不产生训练 ckpt；240 次只保存逐 draw 指标（results/followup/*.csv|json），不保存 240 个预测矩阵；已有 mean1/MMD 预测哈希见 prediction_hashes.csv。",
             "XMEGA 8 个 zip 与 ASCAD.h5 是外部数据，不进 Git；此处只记路径、字节数与 SHA256。",
             "服务器 NVML mismatch；运行需 export LD_LIBRARY_PATH=/tmp/nv178/usr/lib/x86_64-linux-gnu。",
             "A-E4 的 target_mean_control.py docstring 写“逐点均值”，实际为全局标量；A-E5 已在 README 8.1.2 与 reports/a1_audit_mean_control.md 更正，不修改 A-E4 已提交数值。",
+            "C2 新增 6 个源模型 ckpt（424.5 MB each）与 6 个 CDPA-MMD；λ=0 新增 6 个 run（不保存 ckpt）。C2/λ=0 的 predictions 与 C2 源模型 sha256 见 remote_artifact_hashes.csv；本地只保留 CSV/JSON/图/报告，不保存大预测矩阵。",
+            "c2_curves_full.json.gz 是 120 次 mean1 抽样的原始曲线压缩包（约 0.7 MB）；c2_curves.json 只保留绘图所需的聚合曲线与逐 seed 方法曲线。",
         ],
     }
     dest = HERE / "manifests/manifest.json"

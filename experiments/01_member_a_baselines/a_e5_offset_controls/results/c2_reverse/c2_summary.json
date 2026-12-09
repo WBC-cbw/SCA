@@ -1,0 +1,168 @@
+{
+  "target_device": "device01",
+  "sources": {
+    "device02": {
+      "mean1": {
+        "source_device": "device02",
+        "target_device": "device01",
+        "scope": "pair_60draw",
+        "source_seed": "all",
+        "n_draws": 60,
+        "n_stable": 60,
+        "stable_rate": 1.0,
+        "stable_mean_censored": 33.8,
+        "stable_median_censored": 30.0,
+        "stable_std_censored": 18.0825,
+        "stable_min_censored": 7,
+        "stable_max_censored": 68,
+        "stable_mean_observed": 33.8,
+        "first_mean_censored": 23.9167,
+        "n_total_mean": 34.8,
+        "accuracy_mean": 0.352703,
+        "ece_mean": 0.169815,
+        "top1_mean": 0.41915,
+        "entropy_mean": 1.099554
+      },
+      "mmd": {
+        "stable_mean_censored": 13.6667,
+        "first_mean_censored": 6.3333,
+        "accuracy_mean": 0.461067,
+        "ece_mean": 0.078274,
+        "n_total_stable_mean": 25013.6667
+      },
+      "delta_stable_mmd_minus_mean1": -20.1333,
+      "delta_n_total_mmd_minus_mean1": 24978.8667,
+      "per_seed": [
+        {
+          "seed": 42,
+          "mmd_stable": 5,
+          "mean1_20draw_mean": 55.8,
+          "delta_stable": -50.8,
+          "mmd_accuracy": 0.5012,
+          "mmd_ece": 0.04096724021434787,
+          "n_total_mmd": 25005,
+          "n_total_mean1": 56.8
+        },
+        {
+          "seed": 43,
+          "mmd_stable": 9,
+          "mean1_20draw_mean": 26.7,
+          "delta_stable": -17.7,
+          "mmd_accuracy": 0.4998,
+          "mmd_ece": 0.043922835975885435,
+          "n_total_mmd": 25009,
+          "n_total_mean1": 27.7
+        },
+        {
+          "seed": 44,
+          "mmd_stable": 27,
+          "mean1_20draw_mean": 18.9,
+          "delta_stable": 8.100000000000001,
+          "mmd_accuracy": 0.3822,
+          "mmd_ece": 0.14993276474475864,
+          "n_total_mmd": 25027,
+          "n_total_mean1": 19.9
+        }
+      ],
+      "verdict_descriptive": "mmd_lower",
+      "seeds_mmd_better": 2,
+      "seeds_mean1_better": 1
+    },
+    "device04": {
+      "mean1": {
+        "source_device": "device04",
+        "target_device": "device01",
+        "scope": "pair_60draw",
+        "source_seed": "all",
+        "n_draws": 60,
+        "n_stable": 60,
+        "stable_rate": 1.0,
+        "stable_mean_censored": 14.4667,
+        "stable_median_censored": 10.0,
+        "stable_std_censored": 8.3615,
+        "stable_min_censored": 7,
+        "stable_max_censored": 40,
+        "stable_mean_observed": 14.4667,
+        "first_mean_censored": 12.4333,
+        "n_total_mean": 15.4667,
+        "accuracy_mean": 0.379287,
+        "ece_mean": 0.139516,
+        "top1_mean": 0.41095,
+        "entropy_mean": 1.121166
+      },
+      "mmd": {
+        "stable_mean_censored": 14.3333,
+        "first_mean_censored": 7.3333,
+        "accuracy_mean": 0.423867,
+        "ece_mean": 0.101348,
+        "n_total_stable_mean": 25014.3333
+      },
+      "delta_stable_mmd_minus_mean1": -0.1334,
+      "delta_n_total_mmd_minus_mean1": 24998.8666,
+      "per_seed": [
+        {
+          "seed": 42,
+          "mmd_stable": 30,
+          "mean1_20draw_mean": 11.45,
+          "delta_stable": 18.55,
+          "mmd_accuracy": 0.32,
+          "mmd_ece": 0.19482574734687808,
+          "n_total_mmd": 25030,
+          "n_total_mean1": 12.45
+        },
+        {
+          "seed": 43,
+          "mmd_stable": 9,
+          "mean1_20draw_mean": 11.1,
+          "delta_stable": -2.0999999999999996,
+          "mmd_accuracy": 0.4446,
+          "mmd_ece": 0.08845341235995295,
+          "n_total_mmd": 25009,
+          "n_total_mean1": 12.1
+        },
+        {
+          "seed": 44,
+          "mmd_stable": 4,
+          "mean1_20draw_mean": 20.85,
+          "delta_stable": -16.85,
+          "mmd_accuracy": 0.507,
+          "mmd_ece": 0.020764609700441368,
+          "n_total_mmd": 25004,
+          "n_total_mean1": 21.85
+        }
+      ],
+      "verdict_descriptive": "mmd_lower",
+      "seeds_mmd_better": 2,
+      "seeds_mean1_better": 1
+    }
+  },
+  "H1": {
+    "device02": {
+      "mean1_stable_mean_censored": 33.8,
+      "mean1_stable_rate": 1.0,
+      "passes_below_30": false
+    },
+    "device04": {
+      "mean1_stable_mean_censored": 14.4667,
+      "mean1_stable_rate": 1.0,
+      "passes_below_30": true
+    }
+  },
+  "H2": {
+    "device02": {
+      "delta_stable": -20.1333,
+      "delta_n_total": 24978.8667,
+      "verdict": "mmd_lower"
+    },
+    "device04": {
+      "delta_stable": -0.1334,
+      "delta_n_total": 24998.8666,
+      "verdict": "mmd_lower"
+    }
+  },
+  "notes": [
+    "3 seeds only descriptive; no significance claim.",
+    "mean1 summaries use 20 draws per seed (60 per pair); not independent training seeds.",
+    "N_total@stable = stable NTGE + actual target_adapt traces (Source=0, mean1=1, mean10=10, mean100=100, CDPA-MMD=25000)."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "run": "cdpa_mmd_device07_s42_lam0",
+ "target": "device07",
+ "seed": 42,
+ "method": "lambda0",
+ "ntge_first_step1": 382,
+ "ntge_stable_step1": 2276,
+ "accuracy": 0.2126,
+ "ece_15bin": 0.7873848132729531,
+ "confident_wrong_ge_0.9": 0.7874,
+ "confident_wrong_ge_0.99": 0.7872,
+ "frac_conf_ge_0.9": 1.0,
+ "mean_entropy_nats": 0.00011760877353577275,
+ "mean_max_softmax": 0.9999848132729531,
+ "top1_share": 1.0,
+ "unique_pred_classes": 1
+}

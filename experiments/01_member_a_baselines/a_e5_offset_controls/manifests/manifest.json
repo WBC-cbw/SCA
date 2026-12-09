@@ -1,8 +1,8 @@
 {
   "experiment": "a_e5_offset_controls",
-  "generated_at": "2026-12-09T16:45:39+08:00",
-  "git_commit": "f9393af0eed1d2732e023aeea415bcfca1cae1b9",
-  "git_status": "M experiments/01_member_a_baselines/a_e5_offset_controls/README.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/reports/a_e5_report.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/results/offset_mechanism_summary.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/results/paper_v02_evidence.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/scripts/make_manifest.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/a_e5_followup_mean_stability.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/a_e5_followup_mean_stability.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/a_e5_followup_mmd_anomaly.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/a_e5_followup_mmd_anomaly.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/reports/followup_doc_diff.txt\n?? experiments/01_member_a_baselines/a_e5_offset_controls/reports/followup_mmd_anomaly.md\n?? experiments/01_member_a_baselines/a_e5_offset_controls/results/followup/\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/12_followup_mean_stability.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/13_followup_mmd_anomaly.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/14_plot_followup_mean_stability.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/15_plot_followup_mmd_anomaly.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/test_followup_mean_stability.py",
+  "generated_at": "2026-12-09T18:30:14+08:00",
+  "git_commit": "91fd3994cf4091ac810d83c7268161bec4b574e8",
+  "git_status": "M experiments/01_member_a_baselines/a_e5_offset_controls/README.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/manifests/manifest.json\n M experiments/01_member_a_baselines/a_e5_offset_controls/reports/a_e5_report.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/results/offset_mechanism_summary.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/results/paper_v02_evidence.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/scripts/make_manifest.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_ge.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_ge.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_mean_stability.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_mean_stability.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_n_total.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_n_total.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/lambda0_vs_mmd.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/lambda0_vs_mmd.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/manifests/remote_artifact_hashes.csv\n?? experiments/01_member_a_baselines/a_e5_offset_controls/manifests/remote_hashes_c2_lambda0.json\n?? experiments/01_member_a_baselines/a_e5_offset_controls/reports/c2_reverse_report.md\n?? experiments/01_member_a_baselines/a_e5_offset_controls/reports/lambda0_anomaly_report.md\n?? experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse/\n?? experiments/01_member_a_baselines/a_e5_offset_controls/results/lambda0/\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/21_train_c2_source.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/22_train_c2_mmd.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/23_c2_controls.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/24_summarize_c2.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/25_plot_c2.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/26_report_c2.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/30_eval_lambda0.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/31_plot_lambda0.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/32_report_lambda0.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/33_mean1_5seed.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/c2_common.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_c2_all.sh\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_c2_report.sh\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_c2_source.sh\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_lambda0.sh\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_lambda0_analysis.sh",
   "host": "LAPTOP-BEAG97LG",
   "files": [
     {
@@ -81,9 +81,49 @@
       "sha256": "de06be727893a0b53c44282f49584bdea22c649faf931f3113ee23b7b2a55b92"
     },
     {
+      "path": "figures/c2_reverse_ge.pdf",
+      "bytes": 39063,
+      "sha256": "cf46625304536679583e123d67c2134aa0234ddde3d9ed5619ca6e875b7aa388"
+    },
+    {
+      "path": "figures/c2_reverse_ge.png",
+      "bytes": 122973,
+      "sha256": "c6a27918aa3194e6d182b9fc92f54b62420bf06975ce3ede0f3ebbd2b68ee929"
+    },
+    {
+      "path": "figures/c2_reverse_mean_stability.pdf",
+      "bytes": 35097,
+      "sha256": "034e43a696e43d8825cd0e9258ddfde8c5117bec849333a272db9c3c9d39d705"
+    },
+    {
+      "path": "figures/c2_reverse_mean_stability.png",
+      "bytes": 102407,
+      "sha256": "91f73c8b07bb2afe83db417e652db8f39bb4715b4608d31e84fa83d8398f3b70"
+    },
+    {
+      "path": "figures/c2_reverse_n_total.pdf",
+      "bytes": 33062,
+      "sha256": "2e128f0cd52900fb075c11d7ebba532e21d0541592fd15e27d95d5033c1818ab"
+    },
+    {
+      "path": "figures/c2_reverse_n_total.png",
+      "bytes": 81719,
+      "sha256": "aba6cb5cfe4ac000cb7b6987f53f6350456bb8d4123d0b9bca2e38baecb71ca8"
+    },
+    {
+      "path": "figures/lambda0_vs_mmd.pdf",
+      "bytes": 23174,
+      "sha256": "a4362abbcac300246619e1cc04931e96f1486b26d640605fa9f48dc08bd5b15c"
+    },
+    {
+      "path": "figures/lambda0_vs_mmd.png",
+      "bytes": 129067,
+      "sha256": "4469ad240aa39bc1e048a5461ff92202ec2616f403b90ec04bfb8486660c0440"
+    },
+    {
       "path": "README.md",
-      "bytes": 27103,
-      "sha256": "46d35a203d64cbdc1793a5e7805bb8a98071a611c5eb05f7fb0ae04c19f364a2"
+      "bytes": 35801,
+      "sha256": "0a99b5addf3540065781e68dfaeeaa91a3d741ac287d0ff56531adc886728db0"
     },
     {
       "path": "reports/a1_audit_mean_control.md",
@@ -92,8 +132,13 @@
     },
     {
       "path": "reports/a_e5_report.md",
-      "bytes": 26753,
-      "sha256": "435e46a0400e9937ed6c6afa058a75f760fe7d9a9b450d9a0e14be0fe068f4c0"
+      "bytes": 35419,
+      "sha256": "b59000ea26a2ae4a5b66defe471186cfa2eb798b09175e9c69e9156508cf5478"
+    },
+    {
+      "path": "reports/c2_reverse_report.md",
+      "bytes": 4989,
+      "sha256": "4596e400bd03ccc7998bde8c4b3d9f0352ef3121e650bbf849d977037859b4d4"
     },
     {
       "path": "reports/followup_doc_diff.txt",
@@ -104,6 +149,11 @@
       "path": "reports/followup_mmd_anomaly.md",
       "bytes": 9569,
       "sha256": "ac10ec99cea39c5ed0aeeeada1cb8bc7909819691a6b41b5aa01fc813ca93d4e"
+    },
+    {
+      "path": "reports/lambda0_anomaly_report.md",
+      "bytes": 6605,
+      "sha256": "62175949defd7b024c2010e7574b23717f558d8782ceb7af31051f285a79070d"
     },
     {
       "path": "results/a1_mean_control_audit.json",
@@ -129,6 +179,56 @@
       "path": "results/c1_mmd_step1.csv",
       "bytes": 1608,
       "sha256": "a2a8e6154f1a070566ccbdb3a873385a4fae30a3a81477d486de7cc42e499ced"
+    },
+    {
+      "path": "results/c2_reverse/C2_ALL_DONE.txt",
+      "bytes": 26,
+      "sha256": "5c3e6c7bf9df5e2527c5498a8c6be3bac98071ddd154c1ce205496a6440ac055"
+    },
+    {
+      "path": "results/c2_reverse/c2_curves.json",
+      "bytes": 1485963,
+      "sha256": "cf1da1e758929c21f7b91977f770063c6f0348f104d851724085f42d7aadb71c"
+    },
+    {
+      "path": "results/c2_reverse/c2_curves_full.json.gz",
+      "bytes": 733125,
+      "sha256": "5200a2efeba3df50cbd0751cc30056a3c1a1f9ef12839af48559dad521dde9e4"
+    },
+    {
+      "path": "results/c2_reverse/c2_mean1_curves.json",
+      "bytes": 2005892,
+      "sha256": "03aa068ef6dee5dd11830473f6dfb870083630735425aa57ae8923e62a9be2f0"
+    },
+    {
+      "path": "results/c2_reverse/c2_mean_stability.csv",
+      "bytes": 21027,
+      "sha256": "8eaf2f13d9d3dd771615c72a3edc9aa6e2156f25464d2a98fc204ed81e9c2f46"
+    },
+    {
+      "path": "results/c2_reverse/c2_mean_stability_summary.csv",
+      "bytes": 1222,
+      "sha256": "069829ce91182aa2414704eb91ee180e31b63d26fcfa02998de259e999ccefb5"
+    },
+    {
+      "path": "results/c2_reverse/c2_methods_step1.csv",
+      "bytes": 3660,
+      "sha256": "a71036a8b482c06f38e14cee8dfcdef7f7fdde380a594c690d891e115a0adcb2"
+    },
+    {
+      "path": "results/c2_reverse/C2_SOURCE_DONE.txt",
+      "bytes": 31,
+      "sha256": "dd50a0b2b8ea5debdd6a15a7000fbd326165223845394e2b2d2ca5f035d13df6"
+    },
+    {
+      "path": "results/c2_reverse/c2_source_models.csv",
+      "bytes": 2079,
+      "sha256": "2faf937e72f61b4b72b9e4669c8ad84162050d508a377f4e3205121dc1c040b4"
+    },
+    {
+      "path": "results/c2_reverse/c2_summary.json",
+      "bytes": 4841,
+      "sha256": "0b6c596c4d7a89717a89f2515b4a1d7b7a5970b4806f0584e91672cb320c49f5"
     },
     {
       "path": "results/followup/mmd_anomaly_curves.json",
@@ -161,14 +261,69 @@
       "sha256": "e1e52b65516eab4fd7f22de52f0e7deadd7acdf70cc931a5a8cfad491a4ab586"
     },
     {
+      "path": "results/lambda0/eval/cdpa_mmd_device06_s42_lam0_step1.json",
+      "bytes": 438,
+      "sha256": "471e779df3b0d38c7b8ec914457d041d0ca4a38a92ec9dbcecb3116215c339a2"
+    },
+    {
+      "path": "results/lambda0/eval/cdpa_mmd_device06_s43_lam0_step1.json",
+      "bytes": 437,
+      "sha256": "f28a4b9438f9b84ef2e46204983f53e211937becb1e05bbd755cd06051faf06c"
+    },
+    {
+      "path": "results/lambda0/eval/cdpa_mmd_device06_s44_lam0_step1.json",
+      "bytes": 439,
+      "sha256": "6dc21b5d2c2555ad5e1216ad005dd2b84067f9d6d4f236cd4f1ede8826a7b449"
+    },
+    {
+      "path": "results/lambda0/eval/cdpa_mmd_device07_s42_lam0_step1.json",
+      "bytes": 438,
+      "sha256": "cb4099b3a5a448611b5fff7d5548887ff9bd74e046dac07695a074c003e984ab"
+    },
+    {
+      "path": "results/lambda0/eval/cdpa_mmd_device07_s43_lam0_step1.json",
+      "bytes": 439,
+      "sha256": "ddab7d1c9a7830b72188327256b3d4444c87fbd1bc5b1311e7215c27c269eae9"
+    },
+    {
+      "path": "results/lambda0/eval/cdpa_mmd_device07_s44_lam0_step1.json",
+      "bytes": 437,
+      "sha256": "8c5e57c7ed73110fa87a0026ac3a48d79af731fd4a6deb39128f52f142c61044"
+    },
+    {
+      "path": "results/lambda0/LAMBDA0_ANALYSIS_FAILED.txt",
+      "bytes": 12,
+      "sha256": "45cd5b0f2da198381eece535868187c33ae8d4b6fafdc025117aa92973d5b2b6"
+    },
+    {
+      "path": "results/lambda0/lambda0_curves.json",
+      "bytes": 384120,
+      "sha256": "7491f81336bfd67d683d94fb090548869d703d51daa6edb31abce85bf64ff11e"
+    },
+    {
+      "path": "results/lambda0/LAMBDA0_DONE.txt",
+      "bytes": 31,
+      "sha256": "8a93faac5dc3993d2c2b0d80a03886155bca908c071760bde86cb5d4049fbac2"
+    },
+    {
+      "path": "results/lambda0/lambda0_step1.csv",
+      "bytes": 2193,
+      "sha256": "9ff163ec6ff1224a20c726a41afbbf1a290739cc1998b9ff78d0433e735f69cb"
+    },
+    {
+      "path": "results/lambda0/lambda0_vs_mmd.csv",
+      "bytes": 235,
+      "sha256": "41cf0dbe0baeec883e93ac96bc97fb73c889e8983176c5e04afbf7cc402136eb"
+    },
+    {
       "path": "results/new_device_controls.csv",
       "bytes": 12863,
       "sha256": "b5031ee6d61e1213e35c5f4f55246b7fd0c91a802911f43ef823493da901b52c"
     },
     {
       "path": "results/offset_mechanism_summary.md",
-      "bytes": 6098,
-      "sha256": "92595bc7049768bd1b915db0e614cc726da475ca70eb95fc6334907b2fa433ad"
+      "bytes": 6792,
+      "sha256": "7b804444e2d97513f8e433e790504f387bf9b9735463872c00104df9678213e3"
     },
     {
       "path": "results/paired_a5.csv",
@@ -177,8 +332,8 @@
     },
     {
       "path": "results/paper_v02_evidence.md",
-      "bytes": 14656,
-      "sha256": "35c9a96b2c19d0ee518c69d66fa10da1917e09cb3fd559425e9d79bd00698831"
+      "bytes": 17402,
+      "sha256": "d8ebbd1492f08773a2c65aeecaee394695b3f55944c92b9190e4872e2a824622"
     },
     {
       "path": "results/reeval_xmega_step1/all.json",
@@ -891,9 +1046,64 @@
       "sha256": "893c4287110d9bf099c603023a7bdea27748a6bdee7e07e06112450c07520896"
     },
     {
+      "path": "scripts/21_train_c2_source.py",
+      "bytes": 10456,
+      "sha256": "83d8a4f772707b61d80bd0becd9f570bfd0b5aefe5242abdd26e8adaed7d4a47"
+    },
+    {
+      "path": "scripts/22_train_c2_mmd.py",
+      "bytes": 8449,
+      "sha256": "448c6e4e530641af44ad62c8bb04a72cef04637fbf0457ec2f108891dfaf95d2"
+    },
+    {
+      "path": "scripts/23_c2_controls.py",
+      "bytes": 8758,
+      "sha256": "869c9ca77971f4feee39b25b0a38425944043d23efcaee5a5392ccd68ce8694c"
+    },
+    {
+      "path": "scripts/24_summarize_c2.py",
+      "bytes": 11129,
+      "sha256": "e22ceb2d6c92192e389dacf48c51ce25bfe7439a45a01818e110c658ee78866c"
+    },
+    {
+      "path": "scripts/25_plot_c2.py",
+      "bytes": 6697,
+      "sha256": "12a7b46452a7227cfb71ecb27f617cdc8bd8b1c8dbe303fa3c908eea744d376e"
+    },
+    {
+      "path": "scripts/26_report_c2.py",
+      "bytes": 8453,
+      "sha256": "9d61ac8a79ca57d55ed81a3ecfca5f1ab041fca9f1c285cf342846cbb5e5c137"
+    },
+    {
+      "path": "scripts/30_eval_lambda0.py",
+      "bytes": 8279,
+      "sha256": "c032fb6cd0ebf383b48c650f78ad3242deecb9db8548738c69d50f0562eed894"
+    },
+    {
+      "path": "scripts/31_plot_lambda0.py",
+      "bytes": 2987,
+      "sha256": "e9c7950464ac056ea77e2193ddcaec677a25885053e5f87e3e6c5586c6554a03"
+    },
+    {
+      "path": "scripts/32_report_lambda0.py",
+      "bytes": 8351,
+      "sha256": "70ed87136ae22a4056e5d90a08bb3cb52df3c14976ef27c5f45badf26635b504"
+    },
+    {
+      "path": "scripts/33_mean1_5seed.py",
+      "bytes": 4897,
+      "sha256": "10b26562d142d6e6b8bfeded341f40338a098220b91af9926f227ff246f0fdeb"
+    },
+    {
+      "path": "scripts/c2_common.py",
+      "bytes": 5180,
+      "sha256": "088e6e7570920b008a0d1373def928ea589e6756b733bb3b6766bb8390b978bd"
+    },
+    {
       "path": "scripts/make_manifest.py",
-      "bytes": 4547,
-      "sha256": "af7dd868fa5ce3b1d746069194d82254f7b121d6e3b0b29d05181d2160d08545"
+      "bytes": 6070,
+      "sha256": "4035399ca3788db124604a635a41668937b76dee3b00bd24a3e805f3e22db534"
     },
     {
       "path": "scripts/make_report.py",
@@ -911,6 +1121,31 @@
       "sha256": "dd47c89535d16b154d0ead245495edd72b5c14bd3346bebe5dfafc4fd0032e8d"
     },
     {
+      "path": "scripts/run_c2_all.sh",
+      "bytes": 1952,
+      "sha256": "7c3a15b2231cbba90aefa38a6b3bebb4b12988b75b3ecd6b5ca40d7fe9bc229b"
+    },
+    {
+      "path": "scripts/run_c2_report.sh",
+      "bytes": 921,
+      "sha256": "8ca73761e09bba8a7e2867239d80810097ec28ef54fbb43cd54d4f7783f61824"
+    },
+    {
+      "path": "scripts/run_c2_source.sh",
+      "bytes": 915,
+      "sha256": "735e0a00c8040a648b8a6dd87ce1078565fe5f1513494a65dda4024654938539"
+    },
+    {
+      "path": "scripts/run_lambda0.sh",
+      "bytes": 1374,
+      "sha256": "d7988267a6ebdcf680aabaed084f546a3eb71c792b48ccbe5928ce6a44934365"
+    },
+    {
+      "path": "scripts/run_lambda0_analysis.sh",
+      "bytes": 1362,
+      "sha256": "fd8caf03e11870b7db238a71edd94bb92dc87f1515101713906ac3b80fd01578"
+    },
+    {
       "path": "scripts/test_a5_controls.py",
       "bytes": 5355,
       "sha256": "81c02a4fe661a986bbef11ade237a31540b8113c63ea10aa3c298147c08de2e5"
@@ -921,8 +1156,8 @@
       "sha256": "4c8a9149f89146dda0ce334e5d9d7dfaaa445fb66fbce4c90ed7312214f91d6f"
     }
   ],
-  "files_total": 183,
-  "files_bytes": 8950891,
+  "files_total": 230,
+  "files_bytes": 14288619,
   "archived_models": {
     "location": "GPU server /data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4 (not in git)",
     "runs": [
@@ -951,6 +1186,18 @@
     "count": 84,
     "bytes": 15130752,
     "hashes_csv": "manifests/prediction_hashes.csv"
+  },
+  "remote_artifacts": {
+    "location": "GPU server /data/ai4sci4/uda_sca_2026/repo (not in git)",
+    "count": 36,
+    "bytes": 2552313318,
+    "categories": {
+      "model": 6,
+      "prediction_c2_control": 18,
+      "prediction_c2_mmd": 6,
+      "prediction_lambda0": 6
+    },
+    "hashes_csv": "manifests/remote_artifact_hashes.csv"
   },
   "datasets": [
     {
@@ -1009,11 +1256,13 @@
     }
   ],
   "notes": [
-    "A-E5 只新增 12 个 CDPA-MMD 适应 run（device05-08），不保存 ckpt；predictions_attack.npy 保留用于 step1 复核，已由 .gitignore 排除。",
-    "A-E4 的 3 个源 ckpt 被复用，未复制到 A-E5；sha256 见 archived_models。",
+    "A-E5 新增 30 个训练 run：C1 12 个 CDPA-MMD（device05-08）、C2 6 个源模型 + 6 个 CDPA-MMD、λ=0 6 个；C1/λ=0 不保存 ckpt，predictions_attack.npy 保留用于 step1 复核，已由 .gitignore 排除。",
+    "A-E4 的 3 个源 ckpt 被复用；C2 的 6 个源模型 ckpt 存在服务器 outputs/models/a_e5_c2/，sha256 见 remote_artifact_hashes.csv。",
     "72 个 C1 控制、120 个 A3 单轨迹抽样与本轮 240 个 followup 单轨迹抽样都是推理，不产生训练 ckpt；240 次只保存逐 draw 指标（results/followup/*.csv|json），不保存 240 个预测矩阵；已有 mean1/MMD 预测哈希见 prediction_hashes.csv。",
     "XMEGA 8 个 zip 与 ASCAD.h5 是外部数据，不进 Git；此处只记路径、字节数与 SHA256。",
     "服务器 NVML mismatch；运行需 export LD_LIBRARY_PATH=/tmp/nv178/usr/lib/x86_64-linux-gnu。",
-    "A-E4 的 target_mean_control.py docstring 写“逐点均值”，实际为全局标量；A-E5 已在 README 8.1.2 与 reports/a1_audit_mean_control.md 更正，不修改 A-E4 已提交数值。"
+    "A-E4 的 target_mean_control.py docstring 写“逐点均值”，实际为全局标量；A-E5 已在 README 8.1.2 与 reports/a1_audit_mean_control.md 更正，不修改 A-E4 已提交数值。",
+    "C2 新增 6 个源模型 ckpt（424.5 MB each）与 6 个 CDPA-MMD；λ=0 新增 6 个 run（不保存 ckpt）。C2/λ=0 的 predictions 与 C2 源模型 sha256 见 remote_artifact_hashes.csv；本地只保留 CSV/JSON/图/报告，不保存大预测矩阵。",
+    "c2_curves_full.json.gz 是 120 次 mean1 抽样的原始曲线压缩包（约 0.7 MB）；c2_curves.json 只保留绘图所需的聚合曲线与逐 seed 方法曲线。"
   ]
 }

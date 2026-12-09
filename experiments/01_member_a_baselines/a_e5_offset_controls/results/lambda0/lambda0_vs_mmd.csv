@@ -1,0 +1,7 @@
+target,seed,lambda0_stable,mmd_stable,delta_lambda0_minus_mmd,winner
+device06,42,324,9,315,MMD
+device06,43,31,9,22,MMD
+device06,44,113,9,104,MMD
+device07,42,2276,25,2251,MMD
+device07,43,182,25,157,MMD
+device07,44,302,22,280,MMD
