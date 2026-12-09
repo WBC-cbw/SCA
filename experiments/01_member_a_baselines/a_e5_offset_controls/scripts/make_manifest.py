@@ -82,7 +82,7 @@ def main():
         "notes": [
             "A-E5 只新增 12 个 CDPA-MMD 适应 run（device05-08），不保存 ckpt；predictions_attack.npy 保留用于 step1 复核，已由 .gitignore 排除。",
             "A-E4 的 3 个源 ckpt 被复用，未复制到 A-E5；sha256 见 archived_models。",
-            "72 个 C1 控制与 120 个 A3 单轨迹抽样都是推理，不产生训练 ckpt；预测哈希见 prediction_hashes.csv。",
+            "72 个 C1 控制、120 个 A3 单轨迹抽样与本轮 240 个 followup 单轨迹抽样都是推理，不产生训练 ckpt；240 次只保存逐 draw 指标（results/followup/*.csv|json），不保存 240 个预测矩阵；已有 mean1/MMD 预测哈希见 prediction_hashes.csv。",
             "XMEGA 8 个 zip 与 ASCAD.h5 是外部数据，不进 Git；此处只记路径、字节数与 SHA256。",
             "服务器 NVML mismatch；运行需 export LD_LIBRARY_PATH=/tmp/nv178/usr/lib/x86_64-linux-gnu。",
             "A-E4 的 target_mean_control.py docstring 写“逐点均值”，实际为全局标量；A-E5 已在 README 8.1.2 与 reports/a1_audit_mean_control.md 更正，不修改 A-E4 已提交数值。",

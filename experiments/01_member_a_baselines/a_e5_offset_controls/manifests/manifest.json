@@ -1,8 +1,8 @@
 {
   "experiment": "a_e5_offset_controls",
-  "generated_at": "2026-12-08T20:36:00+08:00",
-  "git_commit": "b60f9cb1ea1504e3197d89eb37aa5cbaad63358e",
-  "git_status": "?? experiments/01_member_a_baselines/a_e5_offset_controls/",
+  "generated_at": "2026-12-09T16:45:39+08:00",
+  "git_commit": "f9393af0eed1d2732e023aeea415bcfca1cae1b9",
+  "git_status": "M experiments/01_member_a_baselines/a_e5_offset_controls/README.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/reports/a_e5_report.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/results/offset_mechanism_summary.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/results/paper_v02_evidence.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/scripts/make_manifest.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/a_e5_followup_mean_stability.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/a_e5_followup_mean_stability.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/a_e5_followup_mmd_anomaly.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/a_e5_followup_mmd_anomaly.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/reports/followup_doc_diff.txt\n?? experiments/01_member_a_baselines/a_e5_offset_controls/reports/followup_mmd_anomaly.md\n?? experiments/01_member_a_baselines/a_e5_offset_controls/results/followup/\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/12_followup_mean_stability.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/13_followup_mmd_anomaly.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/14_plot_followup_mean_stability.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/15_plot_followup_mmd_anomaly.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/test_followup_mean_stability.py",
   "host": "LAPTOP-BEAG97LG",
   "files": [
     {
@@ -19,6 +19,26 @@
       "path": "figures/a_e5_ascad_controls.png",
       "bytes": 75237,
       "sha256": "6c738900eb565b8eb6d579b5449c5cb16194614cb830726d74a2c3dac3fa4a00"
+    },
+    {
+      "path": "figures/a_e5_followup_mean_stability.pdf",
+      "bytes": 24078,
+      "sha256": "85f5ea58b329f1b3c68fe1eb910636af2775f39fed37b19e79f5637de2f596d3"
+    },
+    {
+      "path": "figures/a_e5_followup_mean_stability.png",
+      "bytes": 197702,
+      "sha256": "a9f88a81236bc8b8a16e25e56f79e679c3f81a43d4ab1cdc9e2fe01266ca0497"
+    },
+    {
+      "path": "figures/a_e5_followup_mmd_anomaly.pdf",
+      "bytes": 20597,
+      "sha256": "da1884457c478adad20bcd821950c8993c8f8ffa137103d25664c1d29e4c26e2"
+    },
+    {
+      "path": "figures/a_e5_followup_mmd_anomaly.png",
+      "bytes": 218547,
+      "sha256": "b7e6c39acae11fdbe948e8c226cb10aacc4c04e2ee776a6075ceb5abacdd7f1a"
     },
     {
       "path": "figures/a_e5_ge_new_devices.pdf",
@@ -62,8 +82,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 22230,
-      "sha256": "242d07a20e2bf4cc92108bf5c4656fd9951ab245d30649bb8716ea75b6a9bbd9"
+      "bytes": 27103,
+      "sha256": "46d35a203d64cbdc1793a5e7805bb8a98071a611c5eb05f7fb0ae04c19f364a2"
     },
     {
       "path": "reports/a1_audit_mean_control.md",
@@ -72,8 +92,18 @@
     },
     {
       "path": "reports/a_e5_report.md",
-      "bytes": 21799,
-      "sha256": "5a978b90cda92d4ec43f4a8b9548f9c7a37e3b76d9d83ebe9eec6799f764080b"
+      "bytes": 26753,
+      "sha256": "435e46a0400e9937ed6c6afa058a75f760fe7d9a9b450d9a0e14be0fe068f4c0"
+    },
+    {
+      "path": "reports/followup_doc_diff.txt",
+      "bytes": 7766,
+      "sha256": "9c50a5c70899b65f1e920ee753040091b5afb4c837c1e83f0371d6d5e276cbb8"
+    },
+    {
+      "path": "reports/followup_mmd_anomaly.md",
+      "bytes": 9569,
+      "sha256": "ac10ec99cea39c5ed0aeeeada1cb8bc7909819691a6b41b5aa01fc813ca93d4e"
     },
     {
       "path": "results/a1_mean_control_audit.json",
@@ -101,14 +131,44 @@
       "sha256": "a2a8e6154f1a070566ccbdb3a873385a4fae30a3a81477d486de7cc42e499ced"
     },
     {
+      "path": "results/followup/mmd_anomaly_curves.json",
+      "bytes": 3505268,
+      "sha256": "5c8ef00ff459568b69fc7e640963284ab4a946281054c5940032c7b6711f1d32"
+    },
+    {
+      "path": "results/followup/mmd_anomaly_metrics.csv",
+      "bytes": 4108,
+      "sha256": "27b48106c6dbd48c01a1922cd7ff2fd12017387dea62b35d5dc8bbbd08863470"
+    },
+    {
+      "path": "results/followup/run.log",
+      "bytes": 13594,
+      "sha256": "6fabcf0a3126ab00f9ca525f051549f09866daeda0676dea1a2ca80068f665a5"
+    },
+    {
+      "path": "results/followup/xmega_mean_stability_extended.csv",
+      "bytes": 41016,
+      "sha256": "7e6e0d1e6c97f16e53d839c250506be07c66c8d89f7328fcae47209f3c209467"
+    },
+    {
+      "path": "results/followup/xmega_mean_stability_extended.json",
+      "bytes": 178008,
+      "sha256": "0cad886d422133d2d64ee562809942cfd05fc0c5e1688139fdf71815f7d4e3b0"
+    },
+    {
+      "path": "results/followup/xmega_mean_stability_summary.csv",
+      "bytes": 1794,
+      "sha256": "e1e52b65516eab4fd7f22de52f0e7deadd7acdf70cc931a5a8cfad491a4ab586"
+    },
+    {
       "path": "results/new_device_controls.csv",
       "bytes": 12863,
       "sha256": "b5031ee6d61e1213e35c5f4f55246b7fd0c91a802911f43ef823493da901b52c"
     },
     {
       "path": "results/offset_mechanism_summary.md",
-      "bytes": 6102,
-      "sha256": "bfdae726c99410cc492b5c19f532002a9eebbf779f334908bee40616fd4173f8"
+      "bytes": 6098,
+      "sha256": "92595bc7049768bd1b915db0e614cc726da475ca70eb95fc6334907b2fa433ad"
     },
     {
       "path": "results/paired_a5.csv",
@@ -117,8 +177,8 @@
     },
     {
       "path": "results/paper_v02_evidence.md",
-      "bytes": 13286,
-      "sha256": "64847a6c66d961430a5830baeb20466d811b1f856216e67045efd436b7618a07"
+      "bytes": 14656,
+      "sha256": "35c9a96b2c19d0ee518c69d66fa10da1917e09cb3fd559425e9d79bd00698831"
     },
     {
       "path": "results/reeval_xmega_step1/all.json",
@@ -811,9 +871,29 @@
       "sha256": "9e983fe2a796ee07a632f3966613762d430b693e9502371f94e556fa69d0b06b"
     },
     {
+      "path": "scripts/12_followup_mean_stability.py",
+      "bytes": 12469,
+      "sha256": "ee6307d1d2eed4f0cbeb64a12483b36e3c68042d3d1ff3ab7cdf104d23bed952"
+    },
+    {
+      "path": "scripts/13_followup_mmd_anomaly.py",
+      "bytes": 10233,
+      "sha256": "d564279895cbc10fecc4b95898183d4cd8692f4f974598d01c314e53ac1d6c02"
+    },
+    {
+      "path": "scripts/14_plot_followup_mean_stability.py",
+      "bytes": 3413,
+      "sha256": "7cd0d6339a008791d12fa8d44ceec6628a6daa965e647a6061a6000a4506f6fa"
+    },
+    {
+      "path": "scripts/15_plot_followup_mmd_anomaly.py",
+      "bytes": 4102,
+      "sha256": "893c4287110d9bf099c603023a7bdea27748a6bdee7e07e06112450c07520896"
+    },
+    {
       "path": "scripts/make_manifest.py",
-      "bytes": 4390,
-      "sha256": "82fcbecdfbd3c7ee131d4b4e98ec24c747f19c9367238ac02680c07624b055e2"
+      "bytes": 4547,
+      "sha256": "af7dd868fa5ce3b1d746069194d82254f7b121d6e3b0b29d05181d2160d08545"
     },
     {
       "path": "scripts/make_report.py",
@@ -834,10 +914,15 @@
       "path": "scripts/test_a5_controls.py",
       "bytes": 5355,
       "sha256": "81c02a4fe661a986bbef11ade237a31540b8113c63ea10aa3c298147c08de2e5"
+    },
+    {
+      "path": "scripts/test_followup_mean_stability.py",
+      "bytes": 1892,
+      "sha256": "4c8a9149f89146dda0ce334e5d9d7dfaaa445fb66fbce4c90ed7312214f91d6f"
     }
   ],
-  "files_total": 166,
-  "files_bytes": 4685385,
+  "files_total": 183,
+  "files_bytes": 8950891,
   "archived_models": {
     "location": "GPU server /data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4 (not in git)",
     "runs": [
@@ -926,7 +1011,7 @@
   "notes": [
     "A-E5 只新增 12 个 CDPA-MMD 适应 run（device05-08），不保存 ckpt；predictions_attack.npy 保留用于 step1 复核，已由 .gitignore 排除。",
     "A-E4 的 3 个源 ckpt 被复用，未复制到 A-E5；sha256 见 archived_models。",
-    "72 个 C1 控制与 120 个 A3 单轨迹抽样都是推理，不产生训练 ckpt；预测哈希见 prediction_hashes.csv。",
+    "72 个 C1 控制、120 个 A3 单轨迹抽样与本轮 240 个 followup 单轨迹抽样都是推理，不产生训练 ckpt；240 次只保存逐 draw 指标（results/followup/*.csv|json），不保存 240 个预测矩阵；已有 mean1/MMD 预测哈希见 prediction_hashes.csv。",
     "XMEGA 8 个 zip 与 ASCAD.h5 是外部数据，不进 Git；此处只记路径、字节数与 SHA256。",
     "服务器 NVML mismatch；运行需 export LD_LIBRARY_PATH=/tmp/nv178/usr/lib/x86_64-linux-gnu。",
     "A-E4 的 target_mean_control.py docstring 写“逐点均值”，实际为全局标量；A-E5 已在 README 8.1.2 与 reports/a1_audit_mean_control.md 更正，不修改 A-E4 已提交数值。"

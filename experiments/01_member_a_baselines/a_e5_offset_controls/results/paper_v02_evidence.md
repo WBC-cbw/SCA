@@ -5,9 +5,9 @@
 ## 0. 可直接写进摘要的五条
 
 1. **真实 XMEGA 设备对的主要退化可由一个全局标量 DC 偏置解释**：device01→{02,04,05,06,07,08} 的 offset 为 −0.337～+0.665 个源域标准差；Source Only 的 stable NTGE 为 282.7/1660.7 或在 5000 条内无 GE=0；只用 1 条 target_adapt 轨迹估计全局均值、不做训练，六个目标都恢复到 stable NTGE 5–27（N_total 6–28）。
-2. **CDPA-MMD 的收益是目标依赖的，不是稳定的数量级收益**：在 device02/04 上它相对 1 条均值把 stable NTGE 从 24.6/27.0 降到 10.3/10.7，accuracy 从 21–35% 提到 50–53%、ECE 从 0.16–0.29 降到 0.025–0.040；device05 只有 14.7 vs 16.3（accuracy .491 vs .296）；device06 9.0 vs 5.0、device07 24.0 vs 17.0（更差），device08 16.3 vs 17.0（持平，见 2.4）。因此不能把它写成“普遍比均值更强”，只能按目标报告，并把 accuracy 收益与 GE 收益分开。
+2. **CDPA-MMD 的收益是目标依赖的，不是稳定的数量级收益**：在 device02/04 上它相对 1 条均值把 stable NTGE 从 24.6/27.0 降到 10.3/10.7，accuracy 从 21–35% 提到 50–53%、ECE 从 0.16–0.29 降到 0.025–0.040；device05 只有 14.67 vs 16.97（accuracy .491 vs .394）；device06 9.0 vs 6.33、device07 24.0 vs 22.12、device08 16.33 vs 15.50（更差，见 2.4；d05–08 为 60 draw 均值）。因此不能把它写成“普遍比均值更强”，只能按目标报告，并把 accuracy 收益与 GE 收益分开。
 3. **ASCAD 的 desync 偏移不是全局 DC**：均值/仿射去偏最多把 GE@10000 从 22.7/23.0 降到 6.0/14.67，16 个配置中 stable GE=0 为 0 个；因此“1 条均值”不能替代平移增广/MMD。
-4. **ASCAD 上增广与 MMD 互补，但都只在 3 seeds 上成立**：desync50 的 Source/MMD/Aug/Aug+MMD stable NTGE 为 10000/6333/3233/1933；desync100 为 10000/9233/9967/1333；8 个 cell 均为 3/3 稳定 GE=0。
+4. **ASCAD 上增广与 MMD 互补，2×2 对照使用 3 seeds**：desync50 的 Source/MMD/Aug/Aug+MMD stable NTGE 为 10000/6333/3233/1933；desync100 为 10000/9233/9967/1333。**Aug+MMD 在两档均为 3/3 稳定 GE=0；Source Only 两档均为 0/3，MMD only 与 Aug only 在 desync100 上均为 1/3。稳定性并不一致，不能概括为全部配置都稳定。**
 5. **不存在一个跨偏移类型的“万能简单基线”**：XMEGA 偏置型优先目标均值校正，ASCAD 位置型优先平移增广+MMD；复杂 UDA 必须在 N_total 口径下证明相对这些简单基线的净收益。
 
 ## 1. 问题与证据边界
@@ -47,7 +47,7 @@ XMEGA 输入使用源域统计量：`x' = (x - mu_source_train) / sd_source_trai
 
 要点：
 
-- 六个设备对的 |offset| 为 0.34–0.67 个源域标准差；去均值后平均波形相关从 0.42–0.93 提升到 0.77–0.95（device08 原本已 0.933）。
+- 六个设备对的 |offset| 为 0.34–0.67 个源域标准差；去均值后平均波形相关为 0.77–0.95，其中 device04/05/06/07 明显提升，device02 仅小幅变化，device08 基本不变。
 - 标签分布几乎相同（JS 2.4e−5～1.56e−4），排除“标签定义/类别结构变化”作为主因。
 - 最佳时移在 −11～+1 个采样点；device04 有时移，但它的 1 条均值去偏仍把 stable NTGE 从 1660.7 降到 27.0。
 - device05–08 的 Source Only 在 5000 条内无稳定 GE=0，top1 类别占比 0.775–0.999（严重坍塌）；device02/04 只是靠 5000 条聚合才在 283/1661 条触底，单轨迹 accuracy 仍约 3.1%。
@@ -78,7 +78,7 @@ device02/04 每个 target × seed 随机抽 20 条 target_adapt 轨迹，独立�
 | device07 | 17.0 | 24.0 | +7.0 | .4849 | .4911 | .0314 | .0476 | 25024.0 |
 | device08 | 17.0 | 16.3 | −0.7 | .4178 | .4603 | .0698 | .0828 | 25016.3 |
 
-d02/d04 的 MMD 相对 mean1 的 stable NTGE 为 10.3/10.7 vs 24.6/27.0（−14.3/−16.3），accuracy 50–53% vs 21–35%，是 MMD 唯一明显的 key-rank 收益。新设备上：d05 小幅更好（14.7 vs 16.3），d06/d07 更差（9.0 vs 5.0、24.0 vs 17.0），d08 基本持平（16.3 vs 17.0）。12 个 MMD run 都是 3/3 稳定 GE=0，但 N_total 为 25009–25024，而 mean1 的 N_total 只有 6–18；1–16 条 key-rank 差异被 2.5 万条适应预算淹没。结论：MMD 不是“比 1 条均值更强”的通用简单基线；它只在 d02/04（以及 d05 的 accuracy）上提供分类质量，不能把 d02/04 的结果外推到 05–08。
+d02/d04 的 MMD 相对 mean1 的 stable NTGE 为 10.3/10.7 vs 24.6/27.0（−14.3/−16.3），accuracy 50–53% vs 21–35%，是 MMD 唯一明显的 key-rank 收益。新设备上：d05 小幅更好（14.67 vs 16.97），d06/d07 更差（9.0 vs 6.33、24.0 vs 22.12），d08 也略差（16.33 vs 15.50）。12 个 MMD run 都是 3/3 稳定 GE=0，但 N_total 为 25009–25024，而 mean1 的 N_total 只有 6–28；1–4 条 key-rank 差异被 2.5 万条适应预算淹没。结论：MMD 不是“比 1 条均值更强”的通用简单基线；它只在 d02/04（以及 d05 的 accuracy）上提供分类质量，不能把 d02/04 的结果外推到 05–08。注：d05–08 的 mean1 列在 2.4 表内是首条轨迹；本轮 240 次重复后的 60-draw 均值为 16.97/6.33/22.12/15.50，旧值 16.33/5.0/17.0/17.0 只作历史对照。
 
 ### 2.5 device02/04 的方法对照
 
@@ -102,7 +102,7 @@ d02/d04 的 MMD 相对 mean1 的 stable NTGE 为 10.3/10.7 vs 24.6/27.0（−14.
 | desync50 | 10000 (0/3) | 6333 (3/3) | 3233 (3/3) | 1933 (3/3) |
 | desync100 | 10000 (0/3) | 9233 (1/3) | 9967 (1/3) | 1333 (3/3) |
 
-表内为 stable NTGE（截尾 10000），括号为 3 seed 中稳定 GE=0 的个数。desync50 上增广是主增益、MMD 是加分项；desync100 上缺一不可。该 2×2 来自 A-E4 归档的 12 个 run，A-E5 统一重算 step100，未重训。
+表内为 stable NTGE（截尾 10000），括号为 3 seed 中稳定 GE=0 的个数。desync50 上增广是主增益、MMD 是加分项；desync100 上缺一不可。该 2×2 来自 `06_integrated_paper` 的统一复核，覆盖四组合 × 2 shift × 3 seeds；其中 6 个仅增广、关闭 MMD 的 run 为新增，其余复用既有结果。A-E5 引用该统一口径，未重训。
 
 ### 3.2 均值/仿射去偏不足以解决 ASCAD
 
@@ -121,23 +121,23 @@ d02/d04 的 MMD 相对 mean1 的 stable NTGE 为 10.3/10.7 vs 24.6/27.0（−14.
 
 ### 3.3 机制对照
 
-XMEGA 的偏移主要表现为全局 DC 偏置：offset 0.34–0.67 sd、去均值后相关升到 0.77–0.95、lag 最多 −11；减去 1 个标量即可恢复 GE。ASCAD desync 是确定性的时间平移（0–100 采样点），均值/仿射不改变时间对齐，所以不能恢复 GE=0；增广通过随机平移制造“已对齐”的样本，MMD 再做分布对齐。
+XMEGA 的偏移主要表现为全局 DC 偏置：offset 0.34–0.67 sd、去均值后相关为 0.77–0.95、lag 最多 −11；减去 1 个标量即可恢复 GE。ASCAD desync 是去同步造成的采样点平移，均值/仿射不改变时间对齐，所以不能恢复 GE=0；增广通过随机平移提高模型的平移鲁棒性，MMD 再补偿残余分布差。desync50 上增广是主增益、MMD 是加分项，desync100 上两者缺一不可。
 
 ## 4. 两类偏移的对照
 
 | 维度 | XMEGA | ASCAD desync50/100 |
 |---|---|---|
-| 主要偏移 | 全局 DC 偏置（部分含小 lag/形状差） | 确定性时间平移 |
-| Source Only | 3.1% accuracy；283/1661 或 >5000 | GE@10000 22.7/23.0；无 stable |
-| 1 条均值 | 5–27 条；N_total 6–28 | GE@10000 42–101/42；无 stable |
-| MMD | 10 条量级；accuracy/ECE 显著改善 | d50 6333；d100 9233 |
-| 增广 | 仅增广弱且不稳定 | 与 MMD 互补，A+M 最优 |
-| 最合适的简单基线 | 目标全局均值校正 | 平移增广（+MMD） |
+| 主要偏移 | 全局 DC 偏置（部分含小 lag/形状差） | 去同步造成的采样点平移 |
+| Source Only | d02/04 accuracy 约 3.1%，stable 283/1661；d05–08 在 5000 条内无 stable | GE@10000 22.7/23.0；无 stable |
+| 1 条均值 | 5–27 条；N_total 6–28 | d50 GE@10000=100.67，d100=42.33；无 stable |
+| MMD | stable NTGE 9–24；accuracy/ECE 仅在 d02/04 明显改善，其他目标不一致 | d50 6333；d100 9233 |
+| 增广 | 仅增广弱且不稳定 | desync50 增广主增益；desync100 增广+MMD 缺一不可 |
+| 最合适的简单基线 | 目标全局均值校正 | 平移增广与 MMD 按偏移强度组合 |
 
 ## 5. 可以写进论文的结论
 
 1. 跨设备退化必须先分型：XMEGA 的全局 DC 偏置用 1 个标量即可大幅恢复 GE；ASCAD 的 desync 不能。
-2. 在 XMEGA 上，CDPA-MMD 相对 1 条均值没有 key rank 的数量级优势，但显著改善单轨迹 accuracy/ECE；因此它的价值应写成“分类器/校准”，不是“key rank 恢复”。
+2. 在 device02/04 上，CDPA-MMD 相对 1 条均值进一步降低 key rank，并明显改善单轨迹 accuracy/ECE；device05 仅有小幅 key-rank 收益，device06/07 的 key rank 反而更差且未呈现同样的校准收益，device08 基本持平。因此，MMD 的价值必须按目标分别报告，不能概括为“在 XMEGA 上普遍改善分类器/校准”。
 3. 在 ASCAD 上，仅 MMD 或仅增广都不如增广+MMD；desync100 尤其明显（9233/9967 → 1333）。
 4. 评价必须同时报 N_total：MMD 用 25000/45000 条 target_adapt，1 条均值只用 1 条；即使 stable NTGE 只差十几条，总成本差 3–4 个数量级。
 5. 3 seeds 下所有“方法排序”只能作描述性结论；不能宣称显著优于。
@@ -151,19 +151,20 @@ XMEGA 的偏移主要表现为全局 DC 偏置：offset 0.34–0.67 sd、去均�
 - 不能写“首次提出均值去偏”：这是标准预处理；创新点只能是偏移类型诊断与收益归因。
 - 不能把 XMEGA 的 9 类 HW NTGE 与 ASCAD 的 256 类 ID NTGE 直接比大小。
 
-## 7. 仍缺的实验
+## 7. 实验状态（已完成/仍缺）
 
-1. device05–08 的 20 次 1 条均值重复，量化最坏情况（当前只有首条轨迹）。
+1. **已完成（A-E5 followup）**：device05–08 的 20 次 1 条均值重复，共 240 次推理；逐 target 60 draw 的 stable NTGE 均值为 16.97/6.33/22.12/15.50，240/240 stable，见 `results/followup/xmega_mean_stability_summary.csv`。这给出了抽样分布，但不是 worst-case 上界。
 2. 反向 device02/04→01（C2），检验“源设备选择”是否改变偏置结论。
 3. device05–08 的 DANN/CDAN-SCA full 对照；当前只有 CDPA-MMD。
 4. 按设备估计噪声/抖动，分解 device04 的 lag −11 与幅度差异。
-5. “先去均值再平移增广”的增广族 pilot；在 C2 与 20 次重复完成前不建议铺开。
+5. “先去均值再平移增广”的增广族 pilot；20 次重复已完成，但 C2 仍未做，暂不建议铺开。
 6. ASCAD 的 mean+aug 联合控制，判断均值去偏能否与增广叠加。
 
 ## 8. 产物索引
 
 - 主表：`results/xmega_step1_methods.csv`、`results/ascad_mean_controls_summary.csv`、`results/xmega_device_pairs.csv`、`results/c1_mmd_step1.csv`。
-- 稳定性：`results/xmega_mean_stability.csv`（120 draw + 18 预算 + 6 仿射）。
+- 稳定性：`results/xmega_mean_stability.csv`（120 draw + 18 预算 + 6 仿射）；`results/followup/xmega_mean_stability_extended.csv`（240 draw）。
+- MMD 反例：`results/followup/mmd_anomaly_metrics.csv`、`mmd_anomaly_curves.json`、`reports/followup_mmd_anomaly.md`。
 - 偏移统计：`results/offset_mechanism_summary.md`、`results/xmega_device_pairs.csv`。
 - 图：`figures/a_e5_mean_stability.*`、`a_e5_offset_vs_effect.*`、`a_e5_n_total.*`、`a_e5_ge_new_devices.*`。
 - 归档说明：`README.md` 8.1.1–8.1.13；报告：`reports/a_e5_report.md`。
