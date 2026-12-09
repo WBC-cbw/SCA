@@ -1,0 +1,326 @@
+{
+  "target_device": "device01",
+  "n_seeds": 5,
+  "mean1_draws": 100,
+  "sources": {
+    "device02": {
+      "source_device": "device02",
+      "target_device": "device01",
+      "mean1": {
+        "source_device": "device02",
+        "target_device": "device01",
+        "scope": "pair_100draw",
+        "source_seed": "all",
+        "n_draws": 100,
+        "n_stable": 100,
+        "stable_rate": 1.0,
+        "stable_mean_censored": 28.0,
+        "stable_median_censored": 30.0,
+        "stable_std_censored": 17.4923,
+        "stable_min_censored": 6,
+        "stable_max_censored": 68,
+        "stable_mean_observed": 28.0,
+        "first_mean_censored": 17.47,
+        "n_total_mean": 29.0,
+        "accuracy_mean": 0.36902,
+        "ece_mean": 0.158725,
+        "top1_mean": 0.417514,
+        "entropy_mean": 1.088964
+      },
+      "mmd": {
+        "stable_mean_censored": 9.8,
+        "stable_sd_censored": 9.8336,
+        "stable_min": 4,
+        "stable_max": 27,
+        "first_mean_censored": 5.4,
+        "accuracy_mean": 0.4772,
+        "ece_mean": 0.066721,
+        "n_total_stable_mean": 25009.8,
+        "per_seed": [
+          5.0,
+          9.0,
+          27.0,
+          4,
+          4
+        ]
+      },
+      "other_methods": {
+        "source_only": {
+          "stable_mean": 531.8,
+          "stable_sd": 542.3815,
+          "accuracy_mean": 0.175,
+          "ece_mean": 0.685883,
+          "n_total_mean": 531.8
+        },
+        "mean10": {
+          "stable_mean": 31.0,
+          "stable_sd": 18.4255,
+          "accuracy_mean": 0.35476,
+          "ece_mean": 0.17755,
+          "n_total_mean": 41.0
+        },
+        "mean100": {
+          "stable_mean": 26.4,
+          "stable_sd": 20.1817,
+          "accuracy_mean": 0.36832,
+          "ece_mean": 0.158484,
+          "n_total_mean": 126.4
+        },
+        "cdpa_mmd": {
+          "stable_mean": 9.8,
+          "stable_sd": 9.8336,
+          "accuracy_mean": 0.4772,
+          "ece_mean": 0.066721,
+          "n_total_mean": 25009.8
+        }
+      },
+      "delta_stable_mmd_minus_mean1": -18.2,
+      "delta_n_total_mmd_minus_mean1": 24980.8,
+      "approx_tie_abs_delta_le_2": false,
+      "verdict_descriptive": "mmd_lower",
+      "seeds_mmd_better": 4,
+      "seeds_mean1_better": 1,
+      "seeds_tied": 0,
+      "per_seed": [
+        {
+          "seed": 42,
+          "mmd_stable": 5.0,
+          "mean1_20draw_mean": 55.8,
+          "delta_stable": -50.8,
+          "mmd_accuracy": 0.5012,
+          "mmd_ece": 0.04096724021434787,
+          "mean1_accuracy": 0.1991,
+          "mean1_ece": 0.298151,
+          "n_total_mmd": 25005,
+          "n_total_mean1": 56.8
+        },
+        {
+          "seed": 43,
+          "mmd_stable": 9.0,
+          "mean1_20draw_mean": 26.7,
+          "delta_stable": -17.7,
+          "mmd_accuracy": 0.4998,
+          "mmd_ece": 0.043922835975885435,
+          "mean1_accuracy": 0.4157,
+          "mean1_ece": 0.123105,
+          "n_total_mmd": 25009,
+          "n_total_mean1": 27.7
+        },
+        {
+          "seed": 44,
+          "mmd_stable": 27.0,
+          "mean1_20draw_mean": 18.9,
+          "delta_stable": 8.1,
+          "mmd_accuracy": 0.3822,
+          "mmd_ece": 0.14993276474475864,
+          "mean1_accuracy": 0.44331,
+          "mean1_ece": 0.08819,
+          "n_total_mmd": 25027,
+          "n_total_mean1": 19.9
+        },
+        {
+          "seed": 45,
+          "mmd_stable": 4,
+          "mean1_20draw_mean": 31.05,
+          "delta_stable": -27.05,
+          "mmd_accuracy": 0.531,
+          "mmd_ece": 0.020377192926406856,
+          "mean1_accuracy": 0.33143,
+          "mean1_ece": 0.209611,
+          "n_total_mmd": 25004,
+          "n_total_mean1": 32.05
+        },
+        {
+          "seed": 46,
+          "mmd_stable": 4,
+          "mean1_20draw_mean": 7.55,
+          "delta_stable": -3.55,
+          "mmd_accuracy": 0.4718,
+          "mmd_ece": 0.07840730963945389,
+          "mean1_accuracy": 0.45556,
+          "mean1_ece": 0.074566,
+          "n_total_mmd": 25004,
+          "n_total_mean1": 8.55
+        }
+      ],
+      "seed_delta_mean": -18.2,
+      "seed_delta_sd": 22.6255,
+      "seed_delta_t_descriptive": -1.7987013192798003,
+      "H1_mean1_below_30": true
+    },
+    "device04": {
+      "source_device": "device04",
+      "target_device": "device01",
+      "mean1": {
+        "source_device": "device04",
+        "target_device": "device01",
+        "scope": "pair_100draw",
+        "source_seed": "all",
+        "n_draws": 100,
+        "n_stable": 100,
+        "stable_rate": 1.0,
+        "stable_mean_censored": 12.71,
+        "stable_median_censored": 9.0,
+        "stable_std_censored": 7.2059,
+        "stable_min_censored": 7,
+        "stable_max_censored": 40,
+        "stable_mean_observed": 12.71,
+        "first_mean_censored": 11.01,
+        "n_total_mean": 13.71,
+        "accuracy_mean": 0.395074,
+        "ece_mean": 0.120394,
+        "top1_mean": 0.411904,
+        "entropy_mean": 1.12914
+      },
+      "mmd": {
+        "stable_mean_censored": 16.2,
+        "stable_sd_censored": 12.3167,
+        "stable_min": 4,
+        "stable_max": 30,
+        "first_mean_censored": 7.2,
+        "accuracy_mean": 0.43044,
+        "ece_mean": 0.097358,
+        "n_total_stable_mean": 25016.2,
+        "per_seed": [
+          30.0,
+          9.0,
+          4.0,
+          9,
+          29
+        ]
+      },
+      "other_methods": {
+        "source_only": {
+          "stable_mean": 39.2,
+          "stable_sd": 13.3116,
+          "accuracy_mean": 0.29084,
+          "ece_mean": 0.507466,
+          "n_total_mean": 39.2
+        },
+        "mean10": {
+          "stable_mean": 12.6,
+          "stable_sd": 9.2087,
+          "accuracy_mean": 0.44528,
+          "ece_mean": 0.069006,
+          "n_total_mean": 22.6
+        },
+        "mean100": {
+          "stable_mean": 10.8,
+          "stable_sd": 4.0249,
+          "accuracy_mean": 0.4356,
+          "ece_mean": 0.078815,
+          "n_total_mean": 110.8
+        },
+        "cdpa_mmd": {
+          "stable_mean": 16.2,
+          "stable_sd": 12.3167,
+          "accuracy_mean": 0.43044,
+          "ece_mean": 0.097358,
+          "n_total_mean": 25016.2
+        }
+      },
+      "delta_stable_mmd_minus_mean1": 3.49,
+      "delta_n_total_mmd_minus_mean1": 25002.49,
+      "approx_tie_abs_delta_le_2": false,
+      "verdict_descriptive": "mmd_higher",
+      "seeds_mmd_better": 3,
+      "seeds_mean1_better": 2,
+      "seeds_tied": 0,
+      "per_seed": [
+        {
+          "seed": 42,
+          "mmd_stable": 30.0,
+          "mean1_20draw_mean": 11.45,
+          "delta_stable": 18.55,
+          "mmd_accuracy": 0.32,
+          "mmd_ece": 0.19482574734687808,
+          "mean1_accuracy": 0.38504,
+          "mean1_ece": 0.145153,
+          "n_total_mmd": 25030,
+          "n_total_mean1": 12.45
+        },
+        {
+          "seed": 43,
+          "mmd_stable": 9.0,
+          "mean1_20draw_mean": 11.1,
+          "delta_stable": -2.1,
+          "mmd_accuracy": 0.4446,
+          "mmd_ece": 0.08845341235995295,
+          "mean1_accuracy": 0.36688,
+          "mean1_ece": 0.158978,
+          "n_total_mmd": 25009,
+          "n_total_mean1": 12.1
+        },
+        {
+          "seed": 44,
+          "mmd_stable": 4.0,
+          "mean1_20draw_mean": 20.85,
+          "delta_stable": -16.85,
+          "mmd_accuracy": 0.507,
+          "mmd_ece": 0.020764609700441368,
+          "mean1_accuracy": 0.38594,
+          "mean1_ece": 0.114416,
+          "n_total_mmd": 25004,
+          "n_total_mean1": 21.85
+        },
+        {
+          "seed": 45,
+          "mmd_stable": 9,
+          "mean1_20draw_mean": 10.8,
+          "delta_stable": -1.8,
+          "mmd_accuracy": 0.4784,
+          "mmd_ece": 0.06742555486559872,
+          "mean1_accuracy": 0.40945,
+          "mean1_ece": 0.101514,
+          "n_total_mmd": 25009,
+          "n_total_mean1": 11.8
+        },
+        {
+          "seed": 46,
+          "mmd_stable": 29,
+          "mean1_20draw_mean": 9.35,
+          "delta_stable": 19.65,
+          "mmd_accuracy": 0.4022,
+          "mmd_ece": 0.11531850495338439,
+          "mean1_accuracy": 0.42806,
+          "mean1_ece": 0.08191,
+          "n_total_mmd": 25029,
+          "n_total_mean1": 10.35
+        }
+      ],
+      "seed_delta_mean": 3.49,
+      "seed_delta_sd": 15.4992,
+      "seed_delta_t_descriptive": 0.5035029345133968,
+      "H1_mean1_below_30": true
+    }
+  },
+  "three_seed_reference": {
+    "device02": {
+      "mean1": 33.8,
+      "mmd": 13.67,
+      "delta": -20.13,
+      "seeds": [
+        5,
+        9,
+        27
+      ]
+    },
+    "device04": {
+      "mean1": 14.47,
+      "mmd": 14.33,
+      "delta": -0.13,
+      "seeds": [
+        30,
+        9,
+        4
+      ]
+    },
+    "note": "These are frozen 3-seed values; the 5-seed files are additive and do not overwrite them."
+  },
+  "notes": [
+    "5 training seeds for MMD; mean1 is 100 random draws per pair (20 per source seed), not 100 independent training seeds.",
+    "N_total@stable = stable NTGE + target_adapt used (source=0, mean1=1, mean10=10, mean100=100, MMD=25000).",
+    "C2 only covers device02/04 -> device01; it does not re-interpret the d06/d07 lambda=0 anomaly.",
+    "Descriptive only; no significance claim and no target-attack labels used for adaptation or model selection."
+  ]
+}

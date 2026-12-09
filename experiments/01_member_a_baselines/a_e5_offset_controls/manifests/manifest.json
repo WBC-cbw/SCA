@@ -1,14 +1,19 @@
 {
   "experiment": "a_e5_offset_controls",
-  "generated_at": "2026-12-09T18:30:14+08:00",
-  "git_commit": "91fd3994cf4091ac810d83c7268161bec4b574e8",
-  "git_status": "M experiments/01_member_a_baselines/a_e5_offset_controls/README.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/manifests/manifest.json\n M experiments/01_member_a_baselines/a_e5_offset_controls/reports/a_e5_report.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/results/offset_mechanism_summary.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/results/paper_v02_evidence.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/scripts/make_manifest.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_ge.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_ge.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_mean_stability.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_mean_stability.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_n_total.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_n_total.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/lambda0_vs_mmd.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/lambda0_vs_mmd.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/manifests/remote_artifact_hashes.csv\n?? experiments/01_member_a_baselines/a_e5_offset_controls/manifests/remote_hashes_c2_lambda0.json\n?? experiments/01_member_a_baselines/a_e5_offset_controls/reports/c2_reverse_report.md\n?? experiments/01_member_a_baselines/a_e5_offset_controls/reports/lambda0_anomaly_report.md\n?? experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse/\n?? experiments/01_member_a_baselines/a_e5_offset_controls/results/lambda0/\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/21_train_c2_source.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/22_train_c2_mmd.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/23_c2_controls.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/24_summarize_c2.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/25_plot_c2.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/26_report_c2.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/30_eval_lambda0.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/31_plot_lambda0.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/32_report_lambda0.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/33_mean1_5seed.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/c2_common.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_c2_all.sh\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_c2_report.sh\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_c2_source.sh\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_lambda0.sh\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_lambda0_analysis.sh",
+  "generated_at": "2026-12-09T20:38:14+08:00",
+  "git_commit": "6df4e1dd2e9dedba5ffa414fd6e02e6db9141b36",
+  "git_status": "M experiments/01_member_a_baselines/a_e5_offset_controls/README.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/manifests/manifest.json\n M experiments/01_member_a_baselines/a_e5_offset_controls/manifests/remote_artifact_hashes.csv\n M experiments/01_member_a_baselines/a_e5_offset_controls/manifests/remote_hashes_c2_lambda0.json\n M experiments/01_member_a_baselines/a_e5_offset_controls/reports/a_e5_report.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/reports/c2_reverse_report.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/reports/lambda0_anomaly_report.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/results/offset_mechanism_summary.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/results/paper_v02_evidence.md\n M experiments/01_member_a_baselines/a_e5_offset_controls/scripts/make_manifest.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/configs/c2_reverse_5seed_prereg.json\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_5seed_ge.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_5seed_ge.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_5seed_n_total.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_5seed_n_total.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_5seed_paired.pdf\n?? experiments/01_member_a_baselines/a_e5_offset_controls/figures/c2_reverse_5seed_paired.png\n?? experiments/01_member_a_baselines/a_e5_offset_controls/reports/c2_reverse_5seed_report.md\n?? experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/34_c2_5seed_stage.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/35_summarize_c2_5seed.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/36_plot_c2_5seed.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/37_report_c2_5seed.py\n?? experiments/01_member_a_baselines/a_e5_offset_controls/scripts/run_c2_5seed.sh",
   "host": "LAPTOP-BEAG97LG",
   "files": [
     {
       "path": "configs/a_e5_protocol.json",
       "bytes": 1822,
       "sha256": "57e986cde806ba286cb7bcbb7a5e9ab78ca61d4cb6dd0fe81fa18b69c418600a"
+    },
+    {
+      "path": "configs/c2_reverse_5seed_prereg.json",
+      "bytes": 3015,
+      "sha256": "f66cc4b8a102f5b7c96bbcdd95a432e20fd026fd3750dab09db0d7ed2bee5025"
     },
     {
       "path": "figures/a_e5_ascad_controls.pdf",
@@ -81,6 +86,36 @@
       "sha256": "de06be727893a0b53c44282f49584bdea22c649faf931f3113ee23b7b2a55b92"
     },
     {
+      "path": "figures/c2_reverse_5seed_ge.pdf",
+      "bytes": 38718,
+      "sha256": "5eb7ea315c527e435d79226d745afb28b2699fc4610c50e1295ce0b77f97988a"
+    },
+    {
+      "path": "figures/c2_reverse_5seed_ge.png",
+      "bytes": 155380,
+      "sha256": "1487b2624b865dd2935a3c2fcd57c204916b211b82621427e9acaf0468659142"
+    },
+    {
+      "path": "figures/c2_reverse_5seed_n_total.pdf",
+      "bytes": 35323,
+      "sha256": "11c087ce56d46845c301afef76b6718f69c5d64f5430b34bdd4f653fe13adf19"
+    },
+    {
+      "path": "figures/c2_reverse_5seed_n_total.png",
+      "bytes": 97345,
+      "sha256": "abf9d0935e55b80bc8503f3a0de4fd9fb990ab6125f071a92b9917c719839689"
+    },
+    {
+      "path": "figures/c2_reverse_5seed_paired.pdf",
+      "bytes": 37904,
+      "sha256": "56fd59527aa390d69fd9d5c94ceee92cf439188d2deda4a7d5be5d8bac9aa113"
+    },
+    {
+      "path": "figures/c2_reverse_5seed_paired.png",
+      "bytes": 121087,
+      "sha256": "be71644f39fe9093230d9342a9ab79e1f96df6f16008474f6c0477bd85a7e8a9"
+    },
+    {
       "path": "figures/c2_reverse_ge.pdf",
       "bytes": 39063,
       "sha256": "cf46625304536679583e123d67c2134aa0234ddde3d9ed5619ca6e875b7aa388"
@@ -122,8 +157,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 35801,
-      "sha256": "0a99b5addf3540065781e68dfaeeaa91a3d741ac287d0ff56531adc886728db0"
+      "bytes": 40281,
+      "sha256": "fc611c264959b0f15527fac0c31e694d6c6b2eacc7c28585bb641449b2dacff5"
     },
     {
       "path": "reports/a1_audit_mean_control.md",
@@ -132,13 +167,18 @@
     },
     {
       "path": "reports/a_e5_report.md",
-      "bytes": 35419,
-      "sha256": "b59000ea26a2ae4a5b66defe471186cfa2eb798b09175e9c69e9156508cf5478"
+      "bytes": 39718,
+      "sha256": "f2600537391a5695ea36f8e7de74f621c070d0a5a0954861ae541bff2c0fe081"
+    },
+    {
+      "path": "reports/c2_reverse_5seed_report.md",
+      "bytes": 8710,
+      "sha256": "6ccf6f196ded96207bdbb03012496711dcd8ec8c9717cb804405bb96d78bc551"
     },
     {
       "path": "reports/c2_reverse_report.md",
-      "bytes": 4989,
-      "sha256": "4596e400bd03ccc7998bde8c4b3d9f0352ef3121e650bbf849d977037859b4d4"
+      "bytes": 6237,
+      "sha256": "649b1e0f76a3f1fa3916280449569a514bee61e6fb375830ec637f95244fb4f8"
     },
     {
       "path": "reports/followup_doc_diff.txt",
@@ -147,13 +187,13 @@
     },
     {
       "path": "reports/followup_mmd_anomaly.md",
-      "bytes": 9569,
-      "sha256": "ac10ec99cea39c5ed0aeeeada1cb8bc7909819691a6b41b5aa01fc813ca93d4e"
+      "bytes": 9943,
+      "sha256": "6e5b94f5c85c03398ed90dfac0175de792a31985cd17b661e2f6f2978c3ea956"
     },
     {
       "path": "reports/lambda0_anomaly_report.md",
-      "bytes": 6605,
-      "sha256": "62175949defd7b024c2010e7574b23717f558d8782ceb7af31051f285a79070d"
+      "bytes": 6917,
+      "sha256": "748985187db1f5cb9f0ddacdb2f100090acf53ca903d8e6403fb97d62d3c94e8"
     },
     {
       "path": "results/a1_mean_control_audit.json",
@@ -229,6 +269,46 @@
       "path": "results/c2_reverse/c2_summary.json",
       "bytes": 4841,
       "sha256": "0b6c596c4d7a89717a89f2515b4a1d7b7a5970b4806f0584e91672cb320c49f5"
+    },
+    {
+      "path": "results/c2_reverse_5seed/C2_5SEED_DONE.txt",
+      "bytes": 29,
+      "sha256": "70c50c25fa5dd4bc85d59e9184217dcb4cd5bf0590d81e76d5edb3e10a24bd66"
+    },
+    {
+      "path": "results/c2_reverse_5seed/c2_curves.json.gz",
+      "bytes": 1137850,
+      "sha256": "bf432494234cca35816f2a0a4cc31befd009a39c0d1bb5d3108ac5cd0ad9d40a"
+    },
+    {
+      "path": "results/c2_reverse_5seed/c2_mean_stability.csv",
+      "bytes": 36296,
+      "sha256": "96c0672f2dd6791287553b66bd100173555ff9d5fc13a2ff7e74aa3dde94c8aa"
+    },
+    {
+      "path": "results/c2_reverse_5seed/c2_mean_stability_summary.csv",
+      "bytes": 1674,
+      "sha256": "0d93260e754fffaf9d1bb0d2139eee6a6222fa4ae6453a5a0b4b0724663986f9"
+    },
+    {
+      "path": "results/c2_reverse_5seed/c2_methods_step1.csv",
+      "bytes": 6020,
+      "sha256": "4513408e69e59ad294c46e250f23620ccb13c8aadfbbb95505d9e29003c3a813"
+    },
+    {
+      "path": "results/c2_reverse_5seed/c2_paired.csv",
+      "bytes": 1072,
+      "sha256": "d5fe0b0106dc6cbf1602b81baa8c519c24250fb586af11dd965201098898ae24"
+    },
+    {
+      "path": "results/c2_reverse_5seed/c2_source_models.csv",
+      "bytes": 3279,
+      "sha256": "c696c48c6ae2f0e6e00bfc5d4d2a78eaf9f2770fd35d095888652345fa125b5e"
+    },
+    {
+      "path": "results/c2_reverse_5seed/c2_summary.json",
+      "bytes": 9313,
+      "sha256": "5ac9a31bf025e1eccb9394bd223a555ac6d3050622068a6edd48ad3268eb4921"
     },
     {
       "path": "results/followup/mmd_anomaly_curves.json",
@@ -322,8 +402,8 @@
     },
     {
       "path": "results/offset_mechanism_summary.md",
-      "bytes": 6792,
-      "sha256": "7b804444e2d97513f8e433e790504f387bf9b9735463872c00104df9678213e3"
+      "bytes": 7330,
+      "sha256": "5d32a514760398a4affa2b2a8d6eebf2fe3ad7f58feca505ac57d2b09f6f2e3a"
     },
     {
       "path": "results/paired_a5.csv",
@@ -332,8 +412,8 @@
     },
     {
       "path": "results/paper_v02_evidence.md",
-      "bytes": 17402,
-      "sha256": "d8ebbd1492f08773a2c65aeecaee394695b3f55944c92b9190e4872e2a824622"
+      "bytes": 20151,
+      "sha256": "ba7fa9059d11766ff42407cc558bda33088b25609bb74e556584d51289dd04d7"
     },
     {
       "path": "results/reeval_xmega_step1/all.json",
@@ -1096,14 +1176,34 @@
       "sha256": "10b26562d142d6e6b8bfeded341f40338a098220b91af9926f227ff246f0fdeb"
     },
     {
+      "path": "scripts/34_c2_5seed_stage.py",
+      "bytes": 1491,
+      "sha256": "6125e3d127d86545a64a4930d2e16c11ddf5f20428c6f5e857a0572cf06830ce"
+    },
+    {
+      "path": "scripts/35_summarize_c2_5seed.py",
+      "bytes": 16409,
+      "sha256": "659f9a0f16357039b35222880cb9f4d4daad7fdd402a671dd5dcb6d25aa42b70"
+    },
+    {
+      "path": "scripts/36_plot_c2_5seed.py",
+      "bytes": 7286,
+      "sha256": "2d0ef2875cecbfe7168d66900af254afde3c5ece03bd1bbbc2200eb4106f6899"
+    },
+    {
+      "path": "scripts/37_report_c2_5seed.py",
+      "bytes": 11412,
+      "sha256": "bd232db033fa3681767d03de221edbdf6b6cbe7550f32a2706c37130dec31e59"
+    },
+    {
       "path": "scripts/c2_common.py",
       "bytes": 5180,
       "sha256": "088e6e7570920b008a0d1373def928ea589e6756b733bb3b6766bb8390b978bd"
     },
     {
       "path": "scripts/make_manifest.py",
-      "bytes": 6070,
-      "sha256": "4035399ca3788db124604a635a41668937b76dee3b00bd24a3e805f3e22db534"
+      "bytes": 6313,
+      "sha256": "bb32209feefce0fd58d0e7c0cd5ef77000170055e357d5a53596c736840212ad"
     },
     {
       "path": "scripts/make_report.py",
@@ -1119,6 +1219,11 @@
       "path": "scripts/run_c1_mmd_rest.sh",
       "bytes": 458,
       "sha256": "dd47c89535d16b154d0ead245495edd72b5c14bd3346bebe5dfafc4fd0032e8d"
+    },
+    {
+      "path": "scripts/run_c2_5seed.sh",
+      "bytes": 1612,
+      "sha256": "90ecbd2f7c58d81342bbf14932394ae699e5949183b49bf413de8f5619d4e959"
     },
     {
       "path": "scripts/run_c2_all.sh",
@@ -1156,10 +1261,10 @@
       "sha256": "4c8a9149f89146dda0ce334e5d9d7dfaaa445fb66fbce4c90ed7312214f91d6f"
     }
   ],
-  "files_total": 230,
-  "files_bytes": 14288619,
+  "files_total": 251,
+  "files_bytes": 16034087,
   "archived_models": {
-    "location": "GPU server /data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4 (not in git)",
+    "location": "GPU server /data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4 and a_e5_c2 (not in git)",
     "runs": [
       {
         "run": "source_s42",
@@ -1189,12 +1294,15 @@
   },
   "remote_artifacts": {
     "location": "GPU server /data/ai4sci4/uda_sca_2026/repo (not in git)",
-    "count": 36,
-    "bytes": 2552313318,
+    "count": 60,
+    "bytes": 4253855530,
     "categories": {
-      "model": 6,
+      "model": 10,
       "prediction_c2_control": 18,
+      "prediction_c2_control_5seed": 12,
       "prediction_c2_mmd": 6,
+      "prediction_c2_mmd_5seed": 4,
+      "prediction_c2_source_5seed": 4,
       "prediction_lambda0": 6
     },
     "hashes_csv": "manifests/remote_artifact_hashes.csv"
@@ -1256,13 +1364,13 @@
     }
   ],
   "notes": [
-    "A-E5 新增 30 个训练 run：C1 12 个 CDPA-MMD（device05-08）、C2 6 个源模型 + 6 个 CDPA-MMD、λ=0 6 个；C1/λ=0 不保存 ckpt，predictions_attack.npy 保留用于 step1 复核，已由 .gitignore 排除。",
-    "A-E4 的 3 个源 ckpt 被复用；C2 的 6 个源模型 ckpt 存在服务器 outputs/models/a_e5_c2/，sha256 见 remote_artifact_hashes.csv。",
+    "A-E5 新增 38 个训练 run：C1 12 个 CDPA-MMD（device05-08）、C2 3-seed 6 个源模型 + 6 个 CDPA-MMD、C2 5-seed 4 个源模型 + 4 个 CDPA-MMD、λ=0 6 个；C1/λ=0 不保存 ckpt，predictions_attack.npy 保留用于 step1 复核，已由 .gitignore 排除。",
+    "A-E4 的 3 个源 ckpt 被复用；C2 的 10 个源模型 ckpt（3-seed 6 个 + 5-seed 4 个）存在服务器 outputs/models/a_e5_c2/，sha256 见 remote_artifact_hashes.csv。",
     "72 个 C1 控制、120 个 A3 单轨迹抽样与本轮 240 个 followup 单轨迹抽样都是推理，不产生训练 ckpt；240 次只保存逐 draw 指标（results/followup/*.csv|json），不保存 240 个预测矩阵；已有 mean1/MMD 预测哈希见 prediction_hashes.csv。",
     "XMEGA 8 个 zip 与 ASCAD.h5 是外部数据，不进 Git；此处只记路径、字节数与 SHA256。",
     "服务器 NVML mismatch；运行需 export LD_LIBRARY_PATH=/tmp/nv178/usr/lib/x86_64-linux-gnu。",
     "A-E4 的 target_mean_control.py docstring 写“逐点均值”，实际为全局标量；A-E5 已在 README 8.1.2 与 reports/a1_audit_mean_control.md 更正，不修改 A-E4 已提交数值。",
-    "C2 新增 6 个源模型 ckpt（424.5 MB each）与 6 个 CDPA-MMD；λ=0 新增 6 个 run（不保存 ckpt）。C2/λ=0 的 predictions 与 C2 源模型 sha256 见 remote_artifact_hashes.csv；本地只保留 CSV/JSON/图/报告，不保存大预测矩阵。",
-    "c2_curves_full.json.gz 是 120 次 mean1 抽样的原始曲线压缩包（约 0.7 MB）；c2_curves.json 只保留绘图所需的聚合曲线与逐 seed 方法曲线。"
+    "C2 新增 10 个源模型 ckpt（424.5 MB each）与 10 个 CDPA-MMD；λ=0 新增 6 个 run（不保存 ckpt）。C2/λ=0 的 predictions 与 C2 源模型 sha256 见 remote_artifact_hashes.csv；本地只保留 CSV/JSON/图/报告，不保存大预测矩阵。",
+    "c2_curves_full.json.gz 是 120 次 mean1 抽样的原始曲线压缩包（约 0.7 MB）；c2_curves.json 只保留绘图所需的聚合曲线与逐 seed 方法曲线。c2_reverse_5seed/c2_curves.json.gz 是 5-seed 的 20 条方法曲线 + 100-draw mean1 聚合曲线（原 JSON 23.2 MB，压缩后约 1.1 MB）。"
   ]
 }

@@ -1,5 +1,7 @@
 # A-E5 C2：device02/04 → device01 反向设备验证
 
+> **历史说明（后补）**：本文记录 C2 的 3-seed 阶段。后续已定向补 seeds 45/46，5-seed 结果为 device02→device01 MMD 9.80 vs mean1 28.00（4 胜 1 负），device04→device01 16.20 vs 12.71（3 胜 2 负）；本文 d04 的 −0.13“近似打平”没有在 5-seed 保持。5-seed 的完整报告见 `reports/c2_reverse_5seed_report.md`。本文正文与 3-seed 数值保留，不删除、不改写。
+
 ## 1. 目的与设置
 
 只回答两个问题：(1) 换用 device02、device04 作为源设备后，目标全局标量均值去偏是否仍有效；(2) MMD 相对 mean 控制的收益是否随源—目标设备对改变。
@@ -9,7 +11,7 @@ C2 的目标固定为 device01；不能用它复现 device06/07 的 MMD 反例�
 - 每个源设备：source_train=源 X_train 前 20000，source_val=后 5000；target_adapt=device01 X_train 全部 25000（只用 X）；target_attack=device01 X_attack 5000。
 - 源归一化只用该源设备自己的 source_train mean/std，未套用 device01 统计量。
 - 训练：2 源 × 3 seeds = 6 个源模型；2 设备对 × 3 seeds = 6 个 CDPA-MMD；共 12 个训练 run。
-- 目标攻击集预测计数（3-seed 阶段，统一口径）：mean1 重复抽样 120 次 + Source Only 6 次 + mean10 6 次 + mean100 6 次 + CDPA-MMD 6 次 = **144 次**。其中 Source Only 与 CDPA-MMD 的预测直接复用训练产物，不是新增的独立推理；不能把 138 与 144 同时当作总数。
+- 目标攻击集预测计数（3-seed 阶段，统一口径）：mean1 重复抽样 120 次 + Source Only 6 次 + mean10 6 次 + mean100 6 次 + CDPA-MMD 6 次 = **144 次**。其中 Source Only 与 CDPA-MMD 的预测直接复用训练产物，不是新增的独立推理；不能把 138 与 144 同时当作总数。5-seed 全矩阵为 **240 次**（mean1 200 + Source 10 + mean10 10 + mean100 10 + CDPA-MMD 10），训练累计 20 run。
 - 统一 step1、5000 条截尾、first/stable NTGE、N_total@stable；3 seeds 只作描述性统计。
 
 ## 2. 源模型（反向源设备，同域训练）

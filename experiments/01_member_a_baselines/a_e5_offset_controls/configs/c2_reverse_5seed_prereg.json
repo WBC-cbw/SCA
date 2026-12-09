@@ -1,0 +1,70 @@
+{
+  "experiment": "A-E5 C2 reverse-device 5-seed extension",
+  "preregistered_before_seeds_45_46": true,
+  "scope": {
+    "device_pairs": [
+      [
+        "device02",
+        "device01"
+      ],
+      [
+        "device04",
+        "device01"
+      ]
+    ],
+    "new_seeds": [
+      45,
+      46
+    ],
+    "combined_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "new_training_runs": {
+      "source_models": 4,
+      "cdpa_mmd": 4,
+      "total": 8
+    },
+    "mean1_draws_new": 80,
+    "mean1_draws_total": 200,
+    "other_predictions_new": {
+      "source_only": 4,
+      "mean10": 4,
+      "mean100": 4,
+      "cdpa_mmd": 4,
+      "total": 16
+    },
+    "other_predictions_total": {
+      "source_only": 10,
+      "mean10": 10,
+      "mean100": 10,
+      "cdpa_mmd": 10,
+      "total": 40
+    },
+    "target_attack_predictions_total": 240
+  },
+  "protocol": {
+    "source_train": "source X_train[:20000] with labels",
+    "source_val": "source X_train[20000:25000], monitoring only",
+    "target_adapt": "device01 X_train all 25000, X only",
+    "target_attack": "device01 X_attack all 5000, Y evaluation only",
+    "source_model": "Official CNN / XMEGACNN 9-class HW; RMSprop lr=1e-5; batch 200; 75 epochs; source-only mean/std",
+    "cdpa_mmd": "initialized from same source seed checkpoint; target_adapt=25000; lambda_MMD=0.1; 75 epochs; no augmentation/adversarial module",
+    "source_ok": "final_val_acc>=0.20 and source attack stable GE=0; failures retained, no target tuning, no seed substitution",
+    "mean1": "mu=float(target_adapt_X[adapt_index].mean()); attack_corrected=(target_attack_X-mu)/source_std; 20 draws per source x seed; sampling seed formula 900000+source_num*1000+seed*100; no target_attack mean/Y; no per-trace centering; no GE-based draw selection",
+    "target_adapt_not_in_attack_cost": "reported separately; N_total@stable = stable NTGE + target_adapt used"
+  },
+  "primary_metric": "step1 stable NTGE, censored at 5000 traces",
+  "mean1_reporting": "100 draws per pair: mean/median/sd/min/max/stable rate; not 100 training seeds",
+  "mmd_reporting": "all five per-seed values; mean and sd; not only mean",
+  "paired_delta": "Delta = MMD stable NTGE - mean1 100-draw stable mean; negative means MMD needs fewer attack traces",
+  "approx_tie_rule": "label approximate tie only when abs(Delta)<=2 traces; otherwise report Delta without forced winner",
+  "variance_rule": "report per-seed MMD sd and mean1 draw sd separately; do not attribute ranking change to one side only",
+  "accuracy_ece_rule": "report 5-seed means separately from GE; do not claim every seed improves; no significance claim",
+  "n_total_rule": "N_total@stable = stable NTGE + target_adapt used (Source=0, mean1=1, mean10=10, mean100=100, CDPA-MMD=25000)",
+  "statistics": "descriptive; optional two-sided paired t-test with small-n caveat; not targeting p<0.05",
+  "stopping_rule": "no additional seeds after 45/46 regardless of direction; no seed substitution; failed runs retained"
+}

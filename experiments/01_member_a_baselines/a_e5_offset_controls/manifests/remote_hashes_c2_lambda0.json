@@ -215,6 +215,150 @@
    "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/runs/cdpa_mmd_device07_s44_lam0/predictions_attack.npy",
    "bytes": 180128,
    "sha256": "fbab47b34e21cf764f19e4a89804d1a869b3adf84850be1b6848165803ef5ad4"
+  },
+  {
+   "category": "model",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e5_c2/source_rev_device02_s45/ckpt.pt",
+   "bytes": 424484913,
+   "sha256": "22a92671f498a2b3fe4fd9bc743151b5e3c30806d3987dc54368debb91eec33f"
+  },
+  {
+   "category": "model",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e5_c2/source_rev_device02_s46/ckpt.pt",
+   "bytes": 424484913,
+   "sha256": "1617a11b14b945830d0576351b4ad084d5dc64012bcd253414fefedddd275045"
+  },
+  {
+   "category": "model",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e5_c2/source_rev_device04_s45/ckpt.pt",
+   "bytes": 424484913,
+   "sha256": "5d5ba261a60a29c8953b451a53b7e1b6fb5d674a214b0dec759a3c7542c33cef"
+  },
+  {
+   "category": "model",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e5_c2/source_rev_device04_s46/ckpt.pt",
+   "bytes": 424484913,
+   "sha256": "de63a71fb0ec73f67a5abbbf0b45452054b262af35c5ed8ec98833e4d6f3349e"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/mean100_rev_device02_s45/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "eae158e5ff5f52115736976333b5ac1ef0a3474bf8087d23ed9c6e2316dcd062"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/mean100_rev_device02_s46/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "72ad8f2cabc8e89d4456de0c22e9c46fa2e9cea24e04913bfa37d6487c927af6"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/mean100_rev_device04_s45/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "dc50f7603b3ce5a4e318920d974e268a1cf786fa025a011369b5587c4373f761"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/mean100_rev_device04_s46/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "fe22baab033bf1e6ac4d7892e14060697bbf78893db50989b85358250c41c556"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/mean10_rev_device02_s45/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "46e0ca811f7409731e964a3458326034426292762200d4246d142801ffc70c37"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/mean10_rev_device02_s46/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "18a30de1057414afa40d48b754b9fc036f87836b24b16529088eecce557b8033"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/mean10_rev_device04_s45/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "8634852de3f2334ac8f7eafe93f527b9e951e6101d39245bdac0617537aca70b"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/mean10_rev_device04_s46/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "023171dec0ef81c8c7fc8b245a441ed5ecb3e2b542343b5210f36106edcc2471"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/source_only_rev_device02_s45/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "556983575705543380e330c1c5a4c533b1aaa2105dce96e548735ea797f908ca"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/source_only_rev_device02_s46/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "6958938bb1347d62b39abeec89e2c414a0df899245dbde013f8b1e1e3c04f8e2"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/source_only_rev_device04_s45/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "b205daa9b5a20abeb526a6bfa689213a496d672d2d8ea9eb888d33f50aeeb4e4"
+  },
+  {
+   "category": "prediction_c2_control_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/controls/source_only_rev_device04_s46/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "f4c95b9b169d37781e2e7c3d1b4ce947de5433532018d58842231f8bdd8f58d7"
+  },
+  {
+   "category": "prediction_c2_mmd_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/runs/cdpa_mmd_rev_device02_s45/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "1ee2cfb43a3abb792787ddd99cbf14fafe19a78bd4e9a35566dea8c5c06934db"
+  },
+  {
+   "category": "prediction_c2_mmd_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/runs/cdpa_mmd_rev_device02_s46/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "5df73fee1d13f842cc5b37690032543ff8077a3b6f539af3caa1587eb245972a"
+  },
+  {
+   "category": "prediction_c2_mmd_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/runs/cdpa_mmd_rev_device04_s45/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "7a1f6d6d030f3f3d97fe43fc20808f8040dc0c2a711c233d6696ec92f19f56a9"
+  },
+  {
+   "category": "prediction_c2_mmd_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/runs/cdpa_mmd_rev_device04_s46/predictions_attack.npy",
+   "bytes": 180128,
+   "sha256": "abe4ecb0ceb122ecf895c827a898954877c610679715527dea48ef4add33dec5"
+  },
+  {
+   "category": "prediction_c2_source_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/source_models/source_rev_device02_s45/predictions_source_attack.npy",
+   "bytes": 180128,
+   "sha256": "da3631b572327c7957b04084eb14532cd6fcdd5790f64d304a281d1b4004d350"
+  },
+  {
+   "category": "prediction_c2_source_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/source_models/source_rev_device02_s46/predictions_source_attack.npy",
+   "bytes": 180128,
+   "sha256": "6e98cf6a728e2eca79f35fc6c57a3715473ef36b2fe15e1ab4f77a154c16b544"
+  },
+  {
+   "category": "prediction_c2_source_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/source_models/source_rev_device04_s45/predictions_source_attack.npy",
+   "bytes": 180128,
+   "sha256": "2e1f954f1619fcea0393c7b53781173574fa63405102e2c0fdf0d54236efab05"
+  },
+  {
+   "category": "prediction_c2_source_5seed",
+   "path": "/data/ai4sci4/uda_sca_2026/repo/experiments/01_member_a_baselines/a_e5_offset_controls/results/c2_reverse_5seed/source_models/source_rev_device04_s46/predictions_source_attack.npy",
+   "bytes": 180128,
+   "sha256": "fc7e452b8989d15688d8715994a65653dea28ec3b3aeb7e16fcdcfcc4292f123"
   }
  ]
 }

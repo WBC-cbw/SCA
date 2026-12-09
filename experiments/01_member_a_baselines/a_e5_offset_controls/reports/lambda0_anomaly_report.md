@@ -52,15 +52,15 @@ This is not 'MMD is useless'; it is 'MMD fixes the more severe collapse but not 
 
 ### 4.3 Relation to C2
 
-C2 (device02/04 to device01) found MMD 13.67 vs mean1 33.80 on d02, MMD better; on d04 MMD 14.33 vs mean1 14.47, essentially a tie. Across the two C2 reverse-transfer pairs, the gain/loss of MMD relative to mean1 depends on the source device; the per-seed direction is 2 wins/1 loss in both pairs. Neither 'MMD universally beats the mean' nor 'MMD universally causes negative transfer' is supported.
+C2 (device02/04 to device01) was extended to 5 seeds (seeds 45/46 added). On d02, MMD 9.80 vs mean1 28.00 (delta -18.20; 4 wins/1 loss); on d04, MMD 16.20 vs mean1 12.71 (delta +3.49; 3 wins/2 losses). The 3-seed d04 tie (14.33 vs 14.47) did not persist, and the per-seed direction is not stable. Across the two C2 reverse-transfer pairs, the gain/loss of MMD relative to mean1 depends on the source device; neither 'MMD universally beats the mean' nor 'MMD universally causes negative transfer' is supported.
 
 ## 5. Five-seed decision
 
-No five-seed extension for d06/d07 in this round. Whether to add seeds is a scope decision; before running new seeds one cannot assert that the conclusion would not change. lambda=0 vs MMD is 6/6 in one direction with a minimum gap of 22 traces, while C2's attack NTGE ranking still has per-seed reversals. C2 seeds 45/46 are handled separately and are not used to re-interpret this lambda=0 anomaly. A full d06/d07 five-seed matrix would add 14 training runs and 160 mean1 draws, with no pre-registered evidence that it would change the qualitative result; if a reviewer requests significance, use a pre-registered two-sided paired test for mean1 vs MMD.
+No five-seed extension for d06/d07 in this round. Whether to add seeds is a scope decision; before running new seeds one cannot assert that the conclusion would not change. lambda=0 vs MMD is 6/6 in one direction with a minimum gap of 22 traces. C2 seeds 45/46 are now complete and change the C2 picture: d02 MMD is still lower (4/5 seeds), while d04 MMD is now higher on average (3/5 seeds lower); C2 is not used to re-interpret this lambda=0 anomaly. A full d06/d07 five-seed matrix would add 14 training runs and 160 mean1 draws, with no pre-registered evidence that it would change the qualitative result; if a reviewer requests significance, use a pre-registered two-sided paired test for mean1 vs MMD.
 
 ## 6. What can and cannot be claimed
 
-Can claim: on XMEGA device06/07, same-budget lambda=0 training suffers severe single-class collapse; CDPA-MMD clearly mitigates collapse (6/6 seeds) but still does not beat one-trace mean debiasing (5/6 lower, one tie). Together with C2's d02/d04 reversal, the win/loss of MMD relative to mean1 depends on the source device.
+Can claim: on XMEGA device06/07, same-budget lambda=0 training suffers severe single-class collapse; CDPA-MMD clearly mitigates collapse (6/6 seeds) but still does not beat one-trace mean debiasing (5/6 lower, one tie). Together with C2's device-dependent d02/d04 results (5 seeds: 4/5 vs 3/5 seeds MMD lower), the win/loss of MMD relative to mean1 depends on the source device.
 
 Cannot claim: MMD causes negative transfer on all devices; MMD is universally better than mean1; lambda=0 equals Source Only; the benefit of MMD has a proven mechanism; these results generalise to eight devices or ASCAD. The evidence is four XMEGA targets, three seeds, with no feature-norm or layer-wise MMD mechanism data.
 

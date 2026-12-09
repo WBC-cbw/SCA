@@ -1,11 +1,11 @@
 # 论文 v0.2 证据包：偏移类型决定“简单基线”是否有效
 
-> 状态：A-E5 证据整理，2026-12-09 更新（device05–08 已补 240 次重复；C2 反向实验与 d06/d07 λ=0 对照已完成）。所有数字来自本仓库 3 个 seed 的归档结果；XMEGA 为 9 类 HW，ASCAD 为 256 类 ID，二者 NTGE 不可横比。3 seeds 只作描述性统计，不做显著性宣称。
+> 状态：A-E5 证据整理，2026-12-09 更新（device05–08 已补 240 次重复；C2 反向实验已完成 3+5 seeds；d06/d07 λ=0 对照已完成）。除 C2 的 seeds 45/46 定向补充外，其余实验为 3 seeds；C2 的 5 seeds 也只作描述性统计，不做显著性宣称。所有数字来自本仓库归档结果；XMEGA 为 9 类 HW，ASCAD 为 256 类 ID，二者 NTGE 不可横比。
 
 ## 0. 可直接写进摘要的五条
 
 1. **真实 XMEGA 设备对的主要退化可由一个全局标量 DC 偏置解释**：device01→{02,04,05,06,07,08} 的 offset 为 −0.337～+0.665 个源域标准差；Source Only 的 stable NTGE 为 282.7/1660.7 或在 5000 条内无 GE=0；只用 1 条 target_adapt 轨迹估计全局均值、不做训练，六个目标都恢复到 stable NTGE 6.33–27.0（N_total 7.33–28.0）。
-2. **CDPA-MMD 的收益是目标依赖的，不是稳定的数量级收益**：在 device02/04 上它相对 1 条均值把 stable NTGE 从 24.6/27.0 降到 10.3/10.7，accuracy 从 21–35% 提到 50–53%、ECE 从 0.16–0.29 降到 0.025–0.040；device05 只有 14.67 vs 16.97（accuracy .491 vs .394）；device06 9.0 vs 6.33、device07 24.0 vs 22.12、device08 16.33 vs 15.50（略差 0.83，见 2.4；d05–08 为 60 draw 均值）；C2 反向 d02→01 为 13.7 vs 33.8、d04→01 为 14.3 vs 14.5。但 d06/d07 的同预算 λ=0 为 156/920，MMD 6/6 更好。因此不能把它写成“普遍比均值更强”，也不能写成“MMD 相对无 MMD 训练负迁移”。
+2. **CDPA-MMD 的收益是目标依赖的，不是稳定的数量级收益**：在 device02/04 上它相对 1 条均值把 stable NTGE 从 24.6/27.0 降到 10.3/10.7，accuracy 从 21–35% 提到 50–53%、ECE 从 0.16–0.29 降到 0.025–0.040；device05 只有 14.67 vs 16.97（accuracy .491 vs .394）；device06 9.0 vs 6.33、device07 24.0 vs 22.12、device08 16.33 vs 15.50（略差 0.83，见 2.4；d05–08 为 60 draw 均值）；C2 反向（5 seeds）d02→01 为 9.8 vs 28.0（Δ −18.2，4/5 seeds MMD 更低）、d04→01 为 16.2 vs 12.7（Δ +3.5，但 3/5 seeds MMD 更低，方向不稳定）。但 d06/d07 的同预算 λ=0 为 156/920，MMD 6/6 更好。因此不能把它写成“普遍比均值更强”，也不能写成“MMD 相对无 MMD 训练负迁移”。
 3. **ASCAD 的 desync 偏移不是全局 DC**：均值/仿射去偏最多把 GE@10000 从 22.7/23.0 降到 6.0/14.67，16 个配置中 stable GE=0 为 0 个；因此“1 条均值”不能替代平移增广/MMD。
 4. **ASCAD 上增广与 MMD 互补，2×2 对照使用 3 seeds**：desync50 的 Source/MMD/Aug/Aug+MMD stable NTGE 为 10000/6333/3233/1933；desync100 为 10000/9233/9967/1333。**Aug+MMD 在两档均为 3/3 稳定 GE=0；Source Only 两档均为 0/3，MMD only 与 Aug only 在 desync100 上均为 1/3。稳定性并不一致，不能概括为全部配置都稳定。**
 5. **不存在一个跨偏移类型的“万能简单基线”**：XMEGA 偏置型优先目标均值校正，ASCAD 位置型优先平移增广+MMD；复杂 UDA 必须在 N_total 口径下证明相对这些简单基线的净收益。
@@ -23,7 +23,7 @@
 
 - XMEGA 只有 device01→{02,04,05,06,07,08} 六个有向设备对；device03 未进入矩阵，因此不是“8 台全面验证”。
 - XMEGA 目标是 9 类 HW；ASCAD 是 256 类 ID；NTGE 数字不能直接比大小。
-- 3 seeds（42/43/44）；device02/04 和 device05–08 的 1 条均值均有 20 次随机抽样 × 3 seed = 60 draw（device05–08 共 240 次推理）。60 draw 是重复抽样分布，不是 240 个独立训练 seed，也不是 worst-case 上界。
+- 除 C2 的 seeds 45/46 定向补充外，主实验为 3 seeds（42/43/44）；device02/04 和 device05–08 的 1 条均值均有 20 次随机抽样 × 3 seed = 60 draw（device05–08 共 240 次推理）。C2 的 mean1 为 100 draw（20 × 5 seeds）。60/100 draw 都是重复抽样分布，不是独立训练 seed，也不是 worst-case 上界。
 - 所有 target_adapt 的 Y 未参与训练、模型选择或超参调整；均值预算 n 只决定用前 n 条，不按 GE 挑。
 
 ## 2. XMEGA：偏置型偏移
@@ -89,7 +89,7 @@ device05–08 的 240 次重复（每 target 60 draw，step1）如下：
 | device07 | 22.12 | 24.00 | +1.88 | .4849 / .0314 | .4911 / .0476 | 25024.0 |
 | device08 | 15.50 | 16.33 | +0.83 | .4178 / .0698 | .4603 / .0828 | 25016.3 |
 
-在 **device01 作为源设备的初始设备对**（device01→device02/04）中，MMD 的 stable NTGE 为 10.3/10.7，60-draw mean1 为 24.6/27.0（Δ −14.3/−16.3）；这是该两个初始对的描述性结果，不能外推到反向对。**C2 反向设备对**：device02→device01 为 13.67 vs 33.80（Δ −20.13，逐 seed 2 胜 1 负）；device04→device01 为 14.33 vs 14.47（Δ −0.13，|Δ|≤2，**近似打平**，逐 seed 2 胜 1 负）。C2 的 accuracy/ECE 改善只成立在 **3 seeds 均值层面**（d02 acc .4611/ECE .0783，d04 .4239/.1013），不能写成每个 seed 都改善。新设备上：d05 小幅更好（14.67 vs 16.97），d06/d07 更差（9.0 vs 6.33、24.0 vs 22.12），d08 略差（16.33 vs 15.50，Δ **+0.83**）。device01→05–08 的 12 个 MMD run 都是 3/3 稳定 GE=0，但 N_total 为 25009–25024，而 mean1 的 N_total 只有 7.33–23.12；1–4 条 key-rank 差异被 2.5 万条适应预算淹没。结论：MMD 不是“比 1 条均值更强”的通用简单基线；device01 初始对 d02/d04 的收益不能外推到 C2 反向对或 05–08。
+在 **device01 作为源设备的初始设备对**（device01→device02/04）中，MMD 的 stable NTGE 为 10.3/10.7，60-draw mean1 为 24.6/27.0（Δ −14.3/−16.3）；这是该两个初始对的描述性结果，不能外推到反向对。**C2 反向设备对（5 seeds；seeds 45/46 为定向补充）**：device02→device01 的 MMD 为 5/9/27/4/4，均值 9.80；mean1 为 100 draws，均值 28.00、median 30、sd 17.49、min 6、max 68；Δ −18.20，逐 seed 4 胜 1 负。device04→device01 的 MMD 为 30/9/4/9/29，均值 16.20；mean1 为 12.71、median 9、sd 7.21、min 7、max 40；Δ +3.49，逐 seed 3 胜 2 负，|Δ|>2，不能称近似打平。C2 的 accuracy/ECE 只在 5-seed 均值层面：d02 MMD .4772/.0667 vs mean1 .3690/.1587，d04 .4304/.0974 vs .3951/.1204；不能写成每个 seed 都改善。3-seed 的 d04 −0.13“近似打平”在 5-seed 变为 +3.49，说明该打平不稳定；d02 的 H1 也从 3-seed 的 False 变为 5-seed 的 True（28.00<30），但 100-draw 分布横跨 6–68，均值仍受 seed 组成影响。新设备上：d05 小幅更好（14.67 vs 16.97），d06/d07 更差（9.0 vs 6.33、24.0 vs 22.12），d08 略差（16.33 vs 15.50，Δ **+0.83**）。device01→05–08 的 12 个 MMD run 都是 3/3 稳定 GE=0，但 N_total 为 25009–25024，而 mean1 的 N_total 只有 7.33–23.12；1–4 条 key-rank 差异被 2.5 万条适应预算淹没。结论：MMD 不是“比 1 条均值更强”的通用简单基线；device01 初始对 d02/d04 的收益不能外推到 C2 反向对或 05–08；C2 的 d02 方向较一致、d04 仍随 seed 反转。
 
 同预算 λ=0 对照（同 checkpoint、同 25000 条 target_adapt、同 75 epoch，只把 λ_MMD 从 0.1 改为 0）：d06 的 λ=0 stable 为 324/31/113（mean 156），d07 为 2276/182/302（mean 920）；MMD 为 9.0/24.0，6/6 个 seed 都是 λ=0 更差（差 22–2251 条）。λ=0 的 target top1 占比 0.72–1.00、accuracy 0.19–0.31，说明去掉 MMD 后会严重单类坍塌。因此 MMD 至少抑制了坍塌；但仍未追上 mean1（d06 6.33、d07 22.12）。
 
@@ -152,10 +152,10 @@ XMEGA 的偏移主要表现为全局 DC 偏置：offset 0.34–0.67 sd、去均�
 ## 5. 可以写进论文的结论
 
 1. 跨设备退化必须先分型：XMEGA 的全局 DC 偏置用 1 个标量即可大幅恢复 GE；ASCAD 的 desync 不能。
-2. 在 device01 作为源设备的初始对 device02/04 上，CDPA-MMD 相对 1 条均值进一步降低 key rank；在 3 seeds 均值层面也改善单轨迹 accuracy/ECE，但不能写成每个 seed 都改善。C2 反向对中，device02→device01 的 MMD 仍更低，device04→device01 为 14.33 vs 14.47，只能称近似打平。device05 仅有小幅 key-rank 收益，device06/07 的 key rank 反而更差，device08 的 MMD 比 mean1 多 0.83 条。d06/d07 的同预算 λ=0 为 156/920，MMD 6/6 更好，说明 MMD 不是相对无 MMD 训练的负迁移，而是没有追上 1 条均值。因此，MMD 的价值必须按目标、源设备和 seed 分别报告，不能概括为“在 XMEGA 上普遍改善分类器/校准”或“MMD 普遍负迁移”。
+2. 在 device01 作为源设备的初始对 device02/04 上，CDPA-MMD 相对 1 条均值进一步降低 key rank；在 3 seeds 均值层面也改善单轨迹 accuracy/ECE，但不能写成每个 seed 都改善。C2 反向对 5 seeds 中，device02→device01 的 MMD 仍更低（9.8 vs 28.0，4/5 seeds），device04→device01 的均值反而更高（16.2 vs 12.7，Δ +3.5，3/5 seeds MMD 更低），因此不能称 d04 稳定打平或胜出。device05 仅有小幅 key-rank 收益，device06/07 的 key rank 反而更差，device08 的 MMD 比 mean1 多 0.83 条。d06/d07 的同预算 λ=0 为 156/920，MMD 6/6 更好，说明 MMD 不是相对无 MMD 训练的负迁移，而是没有追上 1 条均值。因此，MMD 的价值必须按目标、源设备和 seed 分别报告，不能概括为“在 XMEGA 上普遍改善分类器/校准”或“MMD 普遍负迁移”。
 3. 在 ASCAD 上，仅 MMD 或仅增广都不如增广+MMD；desync100 尤其明显（9233/9967 → 1333）。
 4. 评价必须同时报 N_total：MMD 用 25000/45000 条 target_adapt，1 条均值只用 1 条；即使 stable NTGE 只差十几条，总成本差 3–4 个数量级。
-5. 3 seeds 下所有“方法排序”只能作描述性结论；不能宣称显著优于。
+5. 除 C2 的 5-seed 定向补充外，3 seeds 下所有“方法排序”只能作描述性结论；C2 的 5 seeds 也只作描述性统计，不能宣称显著优于。
 
 ## 6. 不能写的结论
 
@@ -170,21 +170,22 @@ XMEGA 的偏移主要表现为全局 DC 偏置：offset 0.34–0.67 sd、去均�
 ## 7. 实验状态（已完成/仍缺）
 
 1. **已完成（A-E5 followup）**：device05–08 的 20 次 1 条均值重复，共 240 次推理；逐 target 60 draw 的 stable NTGE 均值为 16.97/6.33/22.12/15.50，240/240 stable，见 `results/followup/xmega_mean_stability_summary.csv`。这给出了抽样分布，但不是 worst-case 上界。
-2. **已完成（C2，3-seed 阶段）**：device02/04→device01，6 源模型 + 6 MMD；目标攻击集预测共 144 次 = 120 次 mean1 重复抽样 + 6 次 Source Only + 6 次 mean10 + 6 次 mean100 + 6 次 CDPA-MMD（Source/MMD 是训练产物，不计为独立新增推理）。d02 上 MMD 13.7 vs mean1 33.8，d04 上 14.3 vs 14.5（近似打平）；H1 在 d02 为 False、d04 为 True。C2 的逐 seed 为 2 胜 1 负，排名变化由 mean1 的源设备依赖与 MMD 的逐 seed 方差共同造成。见 `results/c2_reverse/` 与 `reports/c2_reverse_report.md`。不能用来复核 d06/d07 的 MMD 反例。
+2. **已完成（C2，3-seed + 5-seed 定向）**：device02/04→device01；3-seed 为 6 源模型 + 6 MMD、144 次目标攻击集预测（120 mean1 + 6 Source + 6 mean10 + 6 mean100 + 6 MMD）；5-seed 新增 4 源 + 4 MMD、80 次 mean1 draws、Source/mean10/mean100/MMD 各 4 次目标攻击集预测；合计 20 个训练 run 与 240 次目标攻击集预测（200 mean1 + 10 Source + 10 mean10 + 10 mean100 + 10 MMD；Source/MMD 复用训练产物）。d02 上 5-seed MMD 9.8 vs mean1 28.0（Δ −18.2，4 胜 1 负），d04 上 16.2 vs 12.7（Δ +3.5，3 胜 2 负）；3-seed 的 d04 近似打平（−0.13）没有在 5-seed 保持，d02 的 H1 也从 False 变为 True。C2 的逐 seed 反转必须保留；排名变化由 mean1 的源设备依赖与 MMD 的逐 seed 方差共同造成。见 `results/c2_reverse/`、`results/c2_reverse_5seed/` 与 `reports/c2_reverse_5seed_report.md`。不能用来复核 d06/d07 的 MMD 反例。
 3. **已完成（λ=0 对照）**：d06/d07 × 3 seeds，同 checkpoint、同数据、同 75 epoch，只把 λ_MMD 从 0.1 改为 0；λ=0 的 stable 为 156/920，MMD 为 9.0/24.0，6/6 MMD 更好；λ=0 严重坍塌。见 `results/lambda0/` 与 `reports/lambda0_anomaly_report.md`。
 4. device05–08 的 DANN/CDAN-SCA full 对照；当前只有 CDPA-MMD。
 5. 按设备估计噪声/抖动，分解 device04 的 lag −11 与幅度差异。
 6. “先去均值再平移增广”的增广族 pilot；C2/λ0 已完成，但该 pilot 尚未做。
 7. ASCAD 的 mean+aug 联合控制，判断均值去偏能否与增广叠加。
-8. seeds：是否补 seed 是实验范围决策。未执行前不能断言新 seed 不会改变结论；λ=0 vs MMD 的 6/6 方向较一致，而 C2 的 attack NTGE 排名仍存在逐 seed 反转。C2 的 seeds 45/46 仅作定向补充；d06/d07 不补 5 seeds。
+8. seeds：是否补 seed 是实验范围决策。未执行前不能断言新 seed 不会改变结论；λ=0 vs MMD 的 6/6 方向较一致，而 C2 的 attack NTGE 排名仍存在逐 seed 反转。C2 的 seeds 45/46 已完成定向补充；5-seed 后 d02 方向仍一致（4/5），d04 仍无稳定方向。d06/d07 不补 5 seeds。
 
 ## 8. 产物索引
 
 - 主表：`results/xmega_step1_methods.csv`、`results/ascad_mean_controls_summary.csv`、`results/xmega_device_pairs.csv`、`results/c1_mmd_step1.csv`。
 - 稳定性：`results/xmega_mean_stability.csv`（120 draw + 18 预算 + 6 仿射）；`results/followup/xmega_mean_stability_extended.csv`（240 draw）。
 - MMD 反例：`results/followup/mmd_anomaly_metrics.csv`、`mmd_anomaly_curves.json`、`reports/followup_mmd_anomaly.md`。
-- C2：`results/c2_reverse/c2_methods_step1.csv`、`c2_mean_stability_summary.csv`、`c2_curves.json`（聚合）、`c2_curves_full.json.gz`（原始 120 draw 曲线）、`reports/c2_reverse_report.md`。
+- C2 3-seed：`results/c2_reverse/c2_methods_step1.csv`、`c2_mean_stability_summary.csv`、`c2_curves.json`（聚合）、`c2_curves_full.json.gz`（原始 120 draw 曲线）、`reports/c2_reverse_report.md`。
+- C2 5-seed：`results/c2_reverse_5seed/c2_methods_step1.csv`、`c2_mean_stability_summary.csv`、`c2_paired.csv`、`c2_summary.json`、`reports/c2_reverse_5seed_report.md`。
 - λ=0：`results/lambda0/lambda0_step1.csv`、`lambda0_vs_mmd.csv`、`reports/lambda0_anomaly_report.md`。
 - 偏移统计：`results/offset_mechanism_summary.md`、`results/xmega_device_pairs.csv`。
-- 图：`figures/a_e5_mean_stability.*`、`a_e5_offset_vs_effect.*`、`a_e5_n_total.*`、`a_e5_ge_new_devices.*`。
-- 归档说明：`README.md` 8.1.1–8.1.13；报告：`reports/a_e5_report.md`。
+- 图：`figures/a_e5_mean_stability.*`、`a_e5_offset_vs_effect.*`、`a_e5_n_total.*`、`a_e5_ge_new_devices.*`、`figures/c2_reverse_5seed_ge.*`、`c2_reverse_5seed_paired.*`、`c2_reverse_5seed_n_total.*`。
+- 归档说明：`README.md` 8.1.1–8.1.17；报告：`reports/a_e5_report.md`。

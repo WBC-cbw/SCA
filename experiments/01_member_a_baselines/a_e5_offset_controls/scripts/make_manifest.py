@@ -79,7 +79,7 @@ def main():
         "files_total": len(files),
         "files_bytes": sum(f["bytes"] for f in files),
         "archived_models": {
-            "location": "GPU server /data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4 (not in git)",
+            "location": "GPU server /data/ai4sci4/uda_sca_2026/repo/outputs/models/a_e4 and a_e5_c2 (not in git)",
             "runs": remote.get("runs", []),
             "total_bytes": sum(m["bytes"] for m in remote.get("runs", [])),
         },
@@ -94,14 +94,14 @@ def main():
         },
         "datasets": datasets,
         "notes": [
-            "A-E5 新增 30 个训练 run：C1 12 个 CDPA-MMD（device05-08）、C2 6 个源模型 + 6 个 CDPA-MMD、λ=0 6 个；C1/λ=0 不保存 ckpt，predictions_attack.npy 保留用于 step1 复核，已由 .gitignore 排除。",
-            "A-E4 的 3 个源 ckpt 被复用；C2 的 6 个源模型 ckpt 存在服务器 outputs/models/a_e5_c2/，sha256 见 remote_artifact_hashes.csv。",
+            "A-E5 新增 38 个训练 run：C1 12 个 CDPA-MMD（device05-08）、C2 3-seed 6 个源模型 + 6 个 CDPA-MMD、C2 5-seed 4 个源模型 + 4 个 CDPA-MMD、λ=0 6 个；C1/λ=0 不保存 ckpt，predictions_attack.npy 保留用于 step1 复核，已由 .gitignore 排除。",
+            "A-E4 的 3 个源 ckpt 被复用；C2 的 10 个源模型 ckpt（3-seed 6 个 + 5-seed 4 个）存在服务器 outputs/models/a_e5_c2/，sha256 见 remote_artifact_hashes.csv。",
             "72 个 C1 控制、120 个 A3 单轨迹抽样与本轮 240 个 followup 单轨迹抽样都是推理，不产生训练 ckpt；240 次只保存逐 draw 指标（results/followup/*.csv|json），不保存 240 个预测矩阵；已有 mean1/MMD 预测哈希见 prediction_hashes.csv。",
             "XMEGA 8 个 zip 与 ASCAD.h5 是外部数据，不进 Git；此处只记路径、字节数与 SHA256。",
             "服务器 NVML mismatch；运行需 export LD_LIBRARY_PATH=/tmp/nv178/usr/lib/x86_64-linux-gnu。",
             "A-E4 的 target_mean_control.py docstring 写“逐点均值”，实际为全局标量；A-E5 已在 README 8.1.2 与 reports/a1_audit_mean_control.md 更正，不修改 A-E4 已提交数值。",
-            "C2 新增 6 个源模型 ckpt（424.5 MB each）与 6 个 CDPA-MMD；λ=0 新增 6 个 run（不保存 ckpt）。C2/λ=0 的 predictions 与 C2 源模型 sha256 见 remote_artifact_hashes.csv；本地只保留 CSV/JSON/图/报告，不保存大预测矩阵。",
-            "c2_curves_full.json.gz 是 120 次 mean1 抽样的原始曲线压缩包（约 0.7 MB）；c2_curves.json 只保留绘图所需的聚合曲线与逐 seed 方法曲线。",
+            "C2 新增 10 个源模型 ckpt（424.5 MB each）与 10 个 CDPA-MMD；λ=0 新增 6 个 run（不保存 ckpt）。C2/λ=0 的 predictions 与 C2 源模型 sha256 见 remote_artifact_hashes.csv；本地只保留 CSV/JSON/图/报告，不保存大预测矩阵。",
+            "c2_curves_full.json.gz 是 120 次 mean1 抽样的原始曲线压缩包（约 0.7 MB）；c2_curves.json 只保留绘图所需的聚合曲线与逐 seed 方法曲线。c2_reverse_5seed/c2_curves.json.gz 是 5-seed 的 20 条方法曲线 + 100-draw mean1 聚合曲线（原 JSON 23.2 MB，压缩后约 1.1 MB）。",
         ],
     }
     dest = HERE / "manifests/manifest.json"
