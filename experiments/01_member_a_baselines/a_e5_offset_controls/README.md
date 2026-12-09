@@ -23,7 +23,7 @@
 | B ASCAD | fixed→desync50/100 × 3 seeds；Source、mean 1/10/100/500/45000、affine 1/45000 | 否 | 48 个推理配置 |
 | C1 新设备 | device01→05/06/07/08 × 3 seeds；Source、mean 1/10/100/25000、affine 25000 | 否 | 72 个推理配置 |
 | C1 MMD | 同上 4 目标 × 3 seeds，CDPA-MMD（λ_MMD=0.1，75 epoch） | 是 | 12 个新 run |
-| C2 反向 | device02/04→device01 × 3 seeds；Source/mean1/10/100/CDPA-MMD | 是 | 12 个训练 run + 138 次推理 |
+| C2 反向 | device02/04→device01 × 3 seeds；Source/mean1/10/100/CDPA-MMD | 是 | 12 个训练 run；3-seed 阶段 144 次目标攻击集预测 |
 | C3 λ=0 | device06/07 × 3 seeds；同 checkpoint 同预算，只把 λ_MMD 设为 0 | 是 | 6 个新 run |
 
 没有新增 DANN / CDAN-SCA full 的 05–08 run；它们在 device02/04 的旧结果只用于 A2 的 step1 复核，不能外推到 05–08。C2 与 λ=0 见 8.1.16/8.1.17；C2 只作方向性检验，不替代 d06/d07 反例。
@@ -177,7 +177,7 @@ NTGE 同时报 first/stable：first 是首次 GE=0 的轨迹数；stable 是末�
 ## 8.1.10 成本与 N_attack/N_total
 
 - 本轮三批新增训练：C1 12 个 CDPA-MMD 4677.6 s=1.30 GPU·h；C2 6 源模型 + 6 MMD 1905.6 s=0.53 GPU·h；λ=0 6 run 693.7 s=0.19 GPU·h；合计 7276.9 s=**2.02 GPU·h**。A-E4 的 36 个 run 与 B-E1 的源模型复用，不重复计费；A-E4 训练成本 2.20 GPU·h。
-- A3 的 120 draw + 18 预算 + 6 仿射、B 的 48 个推理配置、C1 的 72 个控制配置、C2 的 138 次推理、240 次 followup 都是推理，不计训练 GPU·h；推理时间与预测哈希见 manifest。
+- A3 的 120 draw + 18 预算 + 6 仿射、B 的 48 个推理配置、C1 的 72 个控制配置、C2 的 144 次目标攻击集预测（120 mean1 + 6 Source + 6 mean10 + 6 mean100 + 6 MMD）、240 次 followup 都是推理；其中 Source/MMD 复用训练产物。推理时间与预测哈希见 manifest。
 - **N_attack@GE=1**：本实验统一用 stable NTGE 作为攻击轨迹数；**N_total@stable = stable NTGE + 实际 target_adapt 条数**。Source Only 用 0；mean n 用 n；affine 用 n；MMD 用 25000（XMEGA）或 45000（ASCAD）。
 - 例：d05 mean1（60 draw）stable 16.97、N_total 17.97；d05 MMD stable 14.67、N_total 25014.67。key rank 只差 2.3 条，总成本多 25000 条。
 - **N_attack@GE=1 与 N_total@GE=1 必须同时报**：若只报 N_attack，MMD 看起来“更好”；加上适应预算后，1 条均值在总成本上低 3–4 个数量级。
@@ -192,7 +192,7 @@ NTGE 同时报 first/stable：first 是首次 GE=0 的轨迹数；stable 是末�
 | F4 | device05–08 Source Only 5000 内无 GE=0、top1 .775–.999 | 保留；作为“Source Only 严重退化/坍塌”的证据，不隐藏 |
 | F5 | C1 MMD 在 GPU1 上从 2.6 s/ep 降到 5.7 s/ep（共享机占用） | 只影响墙钟/成本，不影响数值；实际 train_seconds 逐 run 记录，按实际值报告 |
 | F6 | device05–08 的 mean 1 只有首条轨迹，没有 20 次重复 | 原为存在性证据；本轮已补 240 次（8.1.15），仍不写“最坏情况上界” |
-| F7 | 反向 device02/04→01（C2）原未做 | 已完成（2026-12-09）：6 源模型 + 6 MMD + 138 次推理；见 8.1.16；不外推“8 台全面验证” |
+| F7 | 反向 device02/04→01（C2）原未做 | 已完成（2026-12-09）：6 源模型 + 6 MMD；3-seed 阶段 144 次目标攻击集预测；见 8.1.16；不外推“8 台全面验证” |
 | F8 | 3 seeds 无显著性 | 只报均值±sd/逐 seed；不写“显著优于” |
 | F9 | device06/07 的 CDPA-MMD step1 stable NTGE 9.0/24.0，反而比 60 draw 的 1 条均值 6.33/22.12 更差；device08 16.33 vs 15.50 也略差；5/6 个 seed 的 MMD 更差 | 保留为“MMD 未超过 mean1”的反例；但 λ=0 对照（8.1.17）为 d06 156、d07 920，6/6 差于 MMD。因此不能写成“MMD 相对同预算训练负迁移”；准确表述是“MMD 缓解坍塌，但未追上 1 条均值” |
 | F10 | 训练日志 `RESULT` 的 step10 对 d06–08 都是 100，但 A-E5 主表用 step1 重算为 9.0/24.0/16.3；若直接抄 `RESULT` 会把 MMD 误判成“100 条” | 主表统一 step1，日志只作训练参考；README/报告明确标注，避免混用 |
@@ -212,13 +212,13 @@ NTGE 同时报 first/stable：first 是首次 GE=0 的轨迹数；stable 是末�
 ## 8.1.13 下一步
 
 1. **已完成（本轮）**：device05–08 的 20 次 1 条均值重复，240 次推理；结果见 8.1.15。它是抽样分布，不是 worst-case 上界。
-2. **C2 反向设备对（device02/04→01）已完成（8.1.16）**：6 源模型 + 6 MMD + 138 推理；d02 上 MMD 13.7 vs mean1 33.8，d04 上 14.3 vs 14.5。它表明（描述性，3 seeds）“MMD 相对 mean1 的胜负随源设备改变”，但不替代 d06/d07 反例。
+2. **C2 反向设备对（device02/04→01）已完成（8.1.16）**：6 源模型 + 6 MMD；3-seed 阶段 144 次目标攻击集预测。d02 上 MMD 13.7 vs mean1 33.8，d04 上 14.3 vs 14.5（近似打平）。逐 seed 均为 2 胜 1 负，排名变化由 mean1 的源设备依赖与 MMD 的逐 seed 方差共同造成，不替代 d06/d07 反例。
 3. **device05–08 的 DANN/CDAN-SCA full**：确认“MMD 的剩余价值”是否被对抗方法复制；只在有 GPU 预算时做。
 4. **噪声/抖动分解**：按设备估计噪声水平与 lag，解释 device04 的 −11 与 device05–08 的差异；不做则不能宣称“只有 DC”。
 5. **增广族 pilot**：不建议现在铺开。240 次重复与 C2 已完成；若 device04 的 lag 是稳定主因，再做“先去均值再平移/循环平移”的小 pilot（2 目标×2 seed）即可，不需要全矩阵。
 6. **ASCAD mean+aug 联合控制**：检验均值去偏能否与增广叠加；这是唯一可能把“简单基线”与“位置型偏移”连接的实验。
 7. **d06/d07 的 MMD 反例 + λ=0 对照已完成（本轮）**：λ=0 与 MMD 使用同一 checkpoint、同一 25000 条 target_adapt、同一 75 epoch，只关掉 MMD。λ=0 的 stable 为 d06 31/113/324、d07 182/302/2276，MMD 为 d06 9/9/9、d07 25/25/22；6/6 λ=0 更差。故 MMD 不是相对无 MMD 训练的负迁移；但它仍不及 mean1（d06 6.33、d07 22.12）。机制（feature norm/层间 MMD/中间表示）未保存，仍不能分解。
-8. **5 seeds 暂不补**：λ=0 vs MMD 已 6/6 同方向；mean1 vs MMD 为 5/6 更低 + 1 个 0.1 条打平，方向稳定。补 5 seeds 需新增 14 个训练 run 和 160 次 mean1 推理，不改变“MMD 缓解坍塌但未追上 mean1”的结论。若审稿人要求显著性，再按预注册双侧配对检验补 5 seeds。
+8. **d06/d07 的 5 seeds 暂不补**：是否补 seed 是实验范围决策，未执行前不能断言新 seed 不会改变结论。λ=0 vs MMD 为 6/6 同方向，而 C2 的 attack NTGE 排名存在逐 seed 反转；C2 的 seeds 45/46 另做定向补充。补 d06/d07 5 seeds 需新增 14 个训练 run 和 160 次 mean1 推理；若审稿人要求显著性，再按预注册双侧配对检验补。
 
 ## 8.1.14 复现命令（摘要）
 
@@ -228,7 +228,7 @@ export LD_LIBRARY_PATH=/tmp/nv178/usr/lib/x86_64-linux-gnu
 python scripts/05_train_mmd.py --method cdpa_mmd --target device05 --seed 42
 python scripts/06_eval_c1_mmd.py
 python scripts/07_summarize_a5.py
-# C2：6 源模型 + 6 MMD + 138 推理
+# C2：6 源模型 + 6 MMD；3-seed 阶段 144 次目标攻击集预测
 bash scripts/run_c2_source.sh && bash scripts/run_c2_all.sh && bash scripts/run_c2_report.sh
 # λ=0：6 run + 评估
 bash scripts/run_lambda0.sh && bash scripts/run_lambda0_analysis.sh
@@ -327,7 +327,7 @@ C2 只回答两个问题：换用 device02/04 作为源设备后，目标全局�
 - 设备对：device02→device01、device04→device01；源归一化只用该源设备自己的 source_train mean/std，未套用 device01 统计量。
 - 划分：source_train 前 20000、source_val 后 5000；target_adapt=device01 X_train 全部 25000（只用 X）；target_attack=device01 X_attack 5000。
 - 训练：2 源 × 3 seeds = 6 个源模型；2 设备对 × 3 seeds = 6 个 CDPA-MMD；共 12 个训练 run。
-- 推理：每个源×seed 的 Source Only、mean10、mean100 各 1 次（18 次），mean1 20 draws（120 次），合计 138 次推理；240 次补证与 A-E4 均不重跑。
+- 目标攻击集预测计数：mean1 20 draws × 6 个源×seed = 120 次；Source Only、mean10、mean100、CDPA-MMD 各 6 次，共 24 次；合计 144 次。Source Only 与 CDPA-MMD 的预测复用训练产物，不是新增独立推理；240 次补证与 A-E4 均不重跑。
 - 统一 step1、5000 条截尾、first/stable NTGE、N_total@stable；3 seeds 只作描述性统计。
 
 源模型 6/6 status=ok，final val acc 0.395–0.521，源攻击集 stable NTGE 5–12。
@@ -382,6 +382,6 @@ mean1 的 60 draw 分布：d02 均值 33.80、median 30、sd 18.08、min 7、max
 1. **λ=0 严重坍塌，MMD 显著缓解**：λ=0 的 target top-1 占比 0.72–1.00，熵 0.0001–0.334 nats，accuracy 0.19–0.31，ECE 0.56–0.79；MMD 的 top-1 占比 0.33–0.39，ECE 0.04–0.09。6/6 个 seed 的 λ=0 都差于 MMD，最小差值 22 条（d06 s43 31 vs 9），最大 2251 条（d07 s42 2276 vs 25）。
 2. **MMD 不是“相对无 MMD 训练的负迁移”**：同预算、同初始化、同数据下，去掉 MMD 会把模型推向更严重的单类坍塌；MMD 至少抑制了坍塌。
 3. **MMD 仍不及 1 条均值**：mean1 为 d06 6.33、d07 22.12，MMD 为 9.00/24.00；d06 三 seed 全部 mean1 更低，d07 为 2 低 1 打平（s44 22.1 vs 22，差 0.1）。因此准确表述是“MMD 缓解坍塌，但没有追上简单均值基线”，不是“MMD 普遍负迁移”。
-4. **5 seeds 暂不补**：λ=0 vs MMD 已 6/6 同方向；mean1 vs MMD 为 5/6 更低 + 1 个打平，方向稳定。补 5 seeds 需 14 个训练 run + 160 次 mean1 推理，不改变定性结论；若审稿人要求显著性，再按预注册双侧配对检验补。
+4. **d06/d07 的 5 seeds 暂不补**：是否补 seed 是实验范围决策，未执行前不能断言新 seed 不会改变结论。λ=0 vs MMD 为 6/6 同方向；C2 的 seeds 45/46 另做定向补充。补 d06/d07 5 seeds 需 14 个训练 run + 160 次 mean1 推理；若审稿人要求显著性，再按预注册双侧配对检验补。
 
 产物：results/lambda0/lambda0_step1.csv（24 行）、lambda0_vs_mmd.csv（6 行配对）、eval/*_step1.json（6 个 λ=0 run）、lambda0_curves.json；reports/lambda0_anomaly_report.md；figures/lambda0_vs_mmd.{png,pdf}；scripts/30_eval_lambda0.py、31_plot_lambda0.py、32_report_lambda0.py。

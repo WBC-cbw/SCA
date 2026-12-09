@@ -52,11 +52,11 @@ This is not 'MMD is useless'; it is 'MMD fixes the more severe collapse but not 
 
 ### 4.3 Relation to C2
 
-C2 (device02/04 to device01) found MMD 13.67 vs mean1 33.80 on d02, MMD better; on d04 MMD 14.33 vs mean1 14.47, essentially a tie. d06/d07 go the other way: mean1 is better. Across the three reverse-transfer pairs, the gain/loss of MMD relative to mean1 depends on the source device. Neither 'MMD universally beats the mean' nor 'MMD universally causes negative transfer' is supported.
+C2 (device02/04 to device01) found MMD 13.67 vs mean1 33.80 on d02, MMD better; on d04 MMD 14.33 vs mean1 14.47, essentially a tie. Across the two C2 reverse-transfer pairs, the gain/loss of MMD relative to mean1 depends on the source device; the per-seed direction is 2 wins/1 loss in both pairs. Neither 'MMD universally beats the mean' nor 'MMD universally causes negative transfer' is supported.
 
 ## 5. Five-seed decision
 
-No five-seed extension in this round. Reasons: (i) lambda=0 vs MMD is already 6/6 in one direction, with a minimum gap of 22 traces; more seeds cannot change the qualitative result. (ii) mean1 vs MMD is 5/6 lower plus one 0.1-trace tie; the direction is stable, and more seeds would only narrow the interval, not turn MMD into the winner. (iii) A full five-seed matrix would add 14 training runs and 160 mean1 inferences, with no change to the paper's claim. If a reviewer requests significance, add five seeds with a pre-registered two-sided paired test for mean1 vs MMD.
+No five-seed extension for d06/d07 in this round. Whether to add seeds is a scope decision; before running new seeds one cannot assert that the conclusion would not change. lambda=0 vs MMD is 6/6 in one direction with a minimum gap of 22 traces, while C2's attack NTGE ranking still has per-seed reversals. C2 seeds 45/46 are handled separately and are not used to re-interpret this lambda=0 anomaly. A full d06/d07 five-seed matrix would add 14 training runs and 160 mean1 draws, with no pre-registered evidence that it would change the qualitative result; if a reviewer requests significance, use a pre-registered two-sided paired test for mean1 vs MMD.
 
 ## 6. What can and cannot be claimed
 

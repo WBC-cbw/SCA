@@ -1,5 +1,7 @@
 # A-E5 补证：device06/device07 的 CDPA-MMD 反例分析
 
+> **历史说明（后补）**：本文是 λ=0 对照前的历史分析。其中关于“MMD 造成真实负迁移”的解释，已被后续同预算 λ=0 实验修正。当前结论以 `reports/lambda0_anomaly_report.md` 为准：MMD 相对同预算 λ=0 明显有益，但在部分设备上仍不及 mean1。本文正文与历史数值保留，不删除、不改写。
+
 ## 1. 范围与口径
 
 本报告只分析已有产物，不重训、不调 `lambda_mmd`、不改数据划分，训练 run 数为 0。对象是 device01→device06、device01→device07 的 CDPA-MMD 与 1 条全局均值（mean1）对照，seeds 42/43/44，共 6 个 MMD run + 6 个 mean1 预测。
